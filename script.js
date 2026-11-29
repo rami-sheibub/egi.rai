@@ -935,6 +935,27 @@ renderProducts();
 updateCartUI();
 
 // ==========================================
+// ПЛАШКА ДОСТАВКИ (КЛИК НА ТЕЛЕФОНЕ)
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const deliveryInfo = document.getElementById("deliveryInfo");
+  if (deliveryInfo) {
+    // Клик по иконке — переключаем активный класс
+    deliveryInfo.addEventListener("click", (e) => {
+      e.stopPropagation();
+      deliveryInfo.classList.toggle("active");
+    });
+
+    // Клик в любом другом месте — закрываем
+    document.addEventListener("click", (e) => {
+      if (!deliveryInfo.contains(e.target)) {
+        deliveryInfo.classList.remove("active");
+      }
+    });
+  }
+});
+
+// ==========================================
 // COOKIE-БАННЕР
 // ==========================================
 (function initCookieBanner() {
