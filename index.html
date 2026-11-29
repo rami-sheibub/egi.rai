@@ -62,7 +62,7 @@
     <section class="hero" id="home">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> АРОМАТ — ЭТО ВАША ИСТОРИЯ <span></span></p>
-        <h1 class="hero-title"> EGI<em>.</em>RAI<br></em></h1>
+         <h1 class="hero-title">EGI<em>.</em>RAI</h1>
         <p class="eyebrow"><span></span> ИСКУССТВО В КАЖДОМ АРОМАТЕ <span></span></p>
         <p class="hero-text">EGI.RAI — это не просто магазин, а результат более чем 30-летнего опыта в мире парфюмерии и тщательного подбора масел.</p>
         <a class="hero-btn" href="#catalog">
@@ -111,6 +111,7 @@
           </div>
         </div>
 
+        <div class="hero-tooltip">Натуральные масла · Стойкость до 12 часов</div>
         <div class="art-caption"><span>01 / SIGNATURE</span><span>EAU DE PARFUM</span></div>
         <div class="floating-note note-a">✦ <span>Твой характер.<br>Твой аромат.</span></div>
         <div class="floating-note note-b">EST. WITH LOVE</div>
@@ -163,6 +164,23 @@
             <li class="custom-select-option selected" data-value="Все">Все бренды</li>
           </ul>
         </div>
+
+        <div class="custom-select" id="familyFilter" data-value="Все">
+          <button type="button" class="custom-select-trigger">
+            <span class="custom-select-label">Все ароматы</span>
+            <span class="custom-select-arrow"></span>
+          </button>
+          <ul class="custom-select-options">
+            <li class="custom-select-option selected" data-value="Все">Все ароматы</li>
+            <li class="custom-select-option" data-value="fresh">Свежий / Морской</li>
+            <li class="custom-select-option" data-value="floral">Цветочный</li>
+            <li class="custom-select-option" data-value="amber">Амбровый / Восточный</li>
+            <li class="custom-select-option" data-value="woody">Древесный</li>
+            <li class="custom-select-option" data-value="gourmand">Гурманский / Сладкий</li>
+            <li class="custom-select-option" data-value="fruity">Фруктовый</li>
+            <li class="custom-select-option" data-value="leather">Кожаный / Шипровый</li>
+          </ul>
+        </div>
       </div>
             
             <label class="search">
@@ -179,12 +197,30 @@
           <div class="product-grid" id="productGrid"></div>
           <div class="empty-state" id="emptyState" hidden>Ничего не найдено. Попробуйте изменить запрос.</div>
           
-          <div style="text-align: center; margin-top: 40px; display: none;" id="expandWrapper">
+          <div id="expandWrapper" style="display: none;">
             <button class="button button-outline" id="expandBtn">
               Развернуть каталог
             </button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="color-legend section" id="colorLegend">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ЦВЕТОВОЙ КОД</p>
+          <h2>Что означают <em>цвета</em></h2>
+        </div>
+      </div>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="legend-dot" style="background:#4a90e2;"></span><span>Свежий / Морской</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#ff69b4;"></span><span>Цветочный</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#d4af37;"></span><span>Амбровый / Восточный</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#8b4513;"></span><span>Древесный</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#e67e22;"></span><span>Гурманский / Сладкий</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#e74c3c;"></span><span>Фруктовый</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#6c3483;"></span><span>Кожаный / Шипровый</span></div>
       </div>
     </section>
 
@@ -218,6 +254,29 @@
           <span>100 мл — 10 000 ₽</span>
         </div>
         <p class="note">* Наличие конкретного аромата и объёма уточняйте перед заказом.</p>
+      </div>
+    </section>
+
+    <section class="delivery section" id="delivery">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ДОСТАВКА И ОПЛАТА</p>
+          <h2>Быстро и <em>удобно</em></h2>
+        </div>
+      </div>
+      <div class="delivery-grid">
+        <div class="delivery-card">
+          <h3>Доставка из бутика</h3>
+          <p>Курьером из бутика в течение недели. Срок зависит от региона. Самовывоз — бесплатно.</p>
+        </div>
+        <div class="delivery-card">
+          <h3>Самовывоз</h3>
+          <p>Заберите заказ в бутике: Новочеркасский бульвар, 20к1 или Прокатная ул., д. 2. Время визита уточните в Telegram.</p>
+        </div>
+        <div class="delivery-card">
+          <h3>Оплата</h3>
+          <p>Наличными при получении или переводом на карту курьеру. Для объёмов от 30 мл — предоплата 40% от стоимости заказа.</p>
+        </div>
       </div>
     </section>
 
@@ -275,6 +334,11 @@
       </div>
     </section>
   </main>
+ 
+
+
+
+
 
   <!-- ПОДВАЛ -->
   <footer class="footer">
@@ -388,7 +452,7 @@
     </div>
   </div>
   
-  <div id="cookieBanner" class="cookie-banner" hidden style="position:fixed; bottom:0; left:0; right:0; z-index:10000; display:flex; gap:16px; align-items:center; justify-content:center; flex-wrap:wrap; padding:16px 20px; background:var(--dark); color:var(--ink); border-top:1px solid var(--gold); font-size:12px; line-height:1.5;">
+  <div id="cookieBanner" class="cookie-banner" hidden style="position:fixed; bottom:0; left:0; right:0; z-index:10000; gap:16px; align-items:center; justify-content:center; flex-wrap:wrap; padding:16px 20px; background:var(--dark); color:var(--ink); border-top:1px solid var(--gold); font-size:12px; line-height:1.5;">
     <p style="margin:0; max-width:720px;">Мы используем cookie для работы сайта. Продолжая, вы соглашаетесь с <a href="privacy.html" style="color:var(--gold); text-decoration:underline;">политикой конфиденциальности</a>.</p>
     <button id="cookieAccept" class="button button-gold" type="button" style="padding:10px 22px; font-size:12px;">Принять</button>
   </div>
