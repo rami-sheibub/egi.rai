@@ -3011,3 +3011,111 @@ html.light-theme .product-type {
     font-size: 9px;
   }
 }
+
+/* ============================================
+   ПЛАШКА ДОСТАВКИ С ИНФОРМАЦИЕЙ
+   ============================================ */
+.delivery-info {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.delivery-info-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: var(--island-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  font-style: normal; /* Убрали курсив */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.delivery-info:hover .delivery-info-icon,
+.delivery-info.active .delivery-info-icon {
+  background: var(--gold);
+  color: var(--paper);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(201, 169, 110, 0.5);
+}
+
+html.light-theme .delivery-info:hover .delivery-info-icon,
+html.light-theme .delivery-info.active .delivery-info-icon {
+  color: #fdf6e3;
+}
+
+.delivery-info-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 300px;
+  background: var(--dark);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 30;
+  pointer-events: none;
+}
+
+html.light-theme .delivery-info-tooltip {
+  background: #fdfaf3;
+  box-shadow: 0 15px 35px rgba(90, 60, 15, 0.25);
+}
+
+.delivery-info:hover .delivery-info-tooltip,
+.delivery-info.active .delivery-info-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.delivery-info-tooltip p {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.delivery-info-tooltip p:last-child {
+  margin-bottom: 0;
+}
+
+.delivery-info-tooltip strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.delivery-info-note {
+  font-size: 11px !important;
+  color: var(--muted) !important;
+  font-style: italic;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px !important;
+}
+
+/* На мобильных тултип не должен вылезать за экран */
+@media (max-width: 720px) {
+  .delivery-info-tooltip {
+    right: -10px;
+    width: 260px;
+  }
+}
