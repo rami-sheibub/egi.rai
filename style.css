@@ -3119,3 +3119,123 @@ html.light-theme .delivery-info-tooltip {
     width: 260px;
   }
 }
+
+/* ============================================
+   МАТОВАЯ МАТРИЦА АРОМАТОВ
+   ============================================ */
+.scent-matrix {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 60px; /* Отступы между строками и колонками */
+  margin-top: 40px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 20px;
+}
+
+.matrix-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 120px;
+}
+
+.matrix-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* --- МАТОВЫЕ СФЕРЫ --- */
+.matrix-orb {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: relative;
+  /* Мягкая, матовая тень (без жесткого блика) */
+  box-shadow: 
+    inset 0 0 15px rgba(255, 255, 255, 0.15), /* Легкий внутренний свет */
+    0 15px 25px rgba(0, 0, 0, 0.4); /* Внешняя тень (для объема) */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Легкая текстура внутри сферы для матовости */
+.matrix-orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05); /* Легкая дымка */
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.matrix-item:hover .matrix-orb {
+  transform: translateY(-5px);
+  box-shadow: 
+    inset 0 0 20px rgba(255, 255, 255, 0.25),
+    0 20px 35px rgba(0, 0, 0, 0.5);
+}
+
+html.light-theme .matrix-orb {
+  box-shadow: 
+    inset 0 0 15px rgba(255, 255, 255, 0.4),
+    0 10px 20px rgba(90, 60, 15, 0.2);
+}
+html.light-theme .matrix-item:hover .matrix-orb {
+  box-shadow: 
+    inset 0 0 20px rgba(255, 255, 255, 0.6),
+    0 15px 25px rgba(90, 60, 15, 0.3);
+}
+
+/* --- ЦВЕТА СФЕР (в тон полоскам на карточках) --- */
+.orb-fresh {
+  background: radial-gradient(circle at 30% 30%, #60a5fa 0%, #2563eb 100%);
+}
+.orb-floral {
+  background: radial-gradient(circle at 30% 30%, #f9a8d4 0%, #db2777 100%);
+}
+.orb-amber {
+  background: radial-gradient(circle at 30% 30%, #78350f 0%, #451a03 100%);
+}
+.orb-woody {
+  background: radial-gradient(circle at 30% 30%, #b45309 0%, #78350f 100%);
+}
+.orb-gourmand {
+  background: radial-gradient(circle at 30% 30%, #fcd34d 0%, #d97706 100%);
+}
+.orb-fruity {
+  background: radial-gradient(circle at 30% 30%, #f87171 0%, #b91c1c 100%);
+}
+.orb-leather {
+  background: radial-gradient(circle at 30% 30%, #c084fc 0%, #6b21a8 100%);
+}
+
+/* --- АДАПТИВ --- */
+@media (max-width: 720px) {
+  .scent-matrix {
+    gap: 25px 20px; /* Уменьшаем отступы на телефонах */
+  }
+  .matrix-item {
+    width: calc(33.333% - 15px); /* По 3 штуки в ряд на планшетах */
+  }
+}
+
+@media (max-width: 480px) {
+  .matrix-item {
+    width: calc(50% - 10px); /* По 2 штуки в ряд на узких телефонах */
+  }
+  .matrix-orb {
+    width: 60px;
+    height: 60px; /* Чуть уменьшаем сферы */
+  }
+  .matrix-label {
+    font-size: 12px;
+  }
+}
