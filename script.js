@@ -289,13 +289,28 @@ function renderProducts() {
     const notes = item.notes || "Информация о нотах временно отсутствует.";
     const accentColor = familyColors[item.family] || "#c9a96e";
     const familyName = familyNames[item.family] || "Другой";
+        const isFav = favorites.some(f => f.name === item.name && f.brand === item.brand);
+    const favIconFill = isFav ? "var(--gold)" : "none";
 
-    return `<article class="product-card" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name || "—")}">
+       return `<article class="product-card visible" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name || "—")}">
       <div class="card-inner">
         
         <div class="card-front">
           <span class="card-accent" style="background: ${accentColor};"></span>
-          <button class="btn-info" title="Узнать ноты">i</button>
+          <!-- Кнопка сердечка (Избранное) -->
+          <button class="btn-fav" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name)}" title="В избранное" style="position: absolute; top: 10px; right: 45px; width: 26px; height: 26px; border-radius: 50%; background: rgba(20,17,14,0.8); border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: all 0.2s;">
+            <svg viewBox="0 0 24 24" fill="${isFav ? 'var(--gold)' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+
+          <!-- Кнопка лупы (Узнать ноты) -->
+          <button class="btn-info" title="Узнать ноты">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
           <div class="product-visual">
             <span class="product-category">${escapeHtml(categoryLabel)}</span>
             <div class="mini-perfume" aria-hidden="true">
@@ -463,6 +478,28 @@ if (grid) {
     const card = e.target.closest(".product-card");
     if (!card) return;
 
+    if (e.target.closest(".btn-fav")) {
+      e.stopPropagation();
+      const btn = e.target.closest(".btn-fav");
+      const fBrand = btn.getAttribute("data-brand");
+      const fName = btn.getAttribute("data-name");
+      
+      const index = favorites.findIndex(f => f.name === fName && f.brand === fBrand);
+      
+      if (index === -1) {
+        // Добавляем
+        favorites.push({ brand: fBrand, name: fName });
+      } else {
+        // Удаляем
+        favorites.splice(index, 1);
+      }
+      
+      localStorage.setItem("egi_favorites", JSON.stringify(favorites));
+      updateFavUI();
+      renderProducts(); // Перерисовываем, чтобы сердечко закрасилось/раззакрасилось
+      return;
+    }
+
     if (e.target.closest(".btn-info")) {
       e.stopPropagation(); 
       card.classList.add("flipped");
@@ -538,6 +575,99 @@ if (modal) {
 // ==========================================
 
 let cart = JSON.parse(localStorage.getItem("egi_cart")) || [];
+
+// ==========================================
+// ИЗБРАННОЕ
+// ==========================================
+let favorites = JSON.parse(localStorage.getItem("egi_favorites")) || [];
+
+const favBtn = document.getElementById("favBtn");
+const favModal = document.getElementById("favModal");
+const closeFavBtn = document.getElementById("closeFav");
+const favItemsList = document.getElementById("favItemsList");
+const favEmptyMsg = document.getElementById("favEmptyMsg");
+const favCount = document.getElementById("favCount");
+const favActions = document.getElementById("favActions");
+const shareFavBtn = document.getElementById("shareFavBtn");
+
+// Обновление UI избранного
+function updateFavUI() {
+  if (favCount) favCount.textContent = favorites.length;
+  
+  // Показываем кнопку избранного в углу, если есть хоть один аромат
+  if (favBtn) {
+    favBtn.style.display = favorites.length > 0 ? "flex" : "none";
+  }
+
+  if (favorites.length === 0) {
+    if (favEmptyMsg) favEmptyMsg.style.display = "block";
+    if (favItemsList) favItemsList.innerHTML = "";
+    if (favActions) favActions.style.display = "none";
+    return;
+  }
+
+  if (favEmptyMsg) favEmptyMsg.style.display = "none";
+  if (favActions) favActions.style.display = "flex";
+
+  if (favItemsList) {
+    favItemsList.innerHTML = favorites.map((item, index) => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <h5>${escapeHtml(item.name)}</h5>
+          <span>${escapeHtml(item.brand)}</span>
+        </div>
+        <button class="fav-item-remove" data-index="${index}" title="Удалить из избранного" style="background: transparent; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 5px;">✕</button>
+      </div>
+    `).join("");
+
+    document.querySelectorAll(".fav-item-remove").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const idx = parseInt(e.target.getAttribute("data-index"));
+        favorites.splice(idx, 1);
+        localStorage.setItem("egi_favorites", JSON.stringify(favorites));
+        updateFavUI();
+        // Обновляем иконки на карточках
+        renderProducts();
+      });
+    });
+  }
+}
+
+// Открытие модалки избранного
+if (favBtn) {
+  favBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    updateFavUI();
+    openModalEl(favModal);
+  });
+}
+if (closeFavBtn) {
+  closeFavBtn.addEventListener("click", () => closeModalEl(favModal));
+}
+if (favModal) {
+  favModal.addEventListener("click", (e) => {
+    if (e.target === favModal) closeModalEl(favModal);
+  });
+}
+
+// Отправка списка избранного в Telegram
+if (shareFavBtn) {
+  shareFavBtn.addEventListener("click", () => {
+    if (favorites.length === 0) return;
+    
+    let text = "Здравствуйте! Мне понравились эти ароматы из EGI.RAI:\n\n";
+    favorites.forEach((item, i) => {
+      text += `${i + 1}. ${item.brand} — ${item.name}\n`;
+    });
+    text += "\nПодскажите, пожалуйста, наличие и способы заказа.";
+    
+    const tgUrl = `https://t.me/Faputa_void?text=${encodeURIComponent(text)}`;
+    window.open(tgUrl, "_blank");
+  });
+}
+
+// Инициализация при старте
+updateFavUI();
 
 const cartBtn = document.getElementById("cartBtn");
 const cartModal = document.getElementById("cartModal");
@@ -917,6 +1047,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+// Мобильные фильтры
+document.addEventListener("DOMContentLoaded", () => {
+  const mobileFilterBtn = document.getElementById("mobileFilterBtn");
+  const filtersContainer = document.getElementById("filtersContainer");
+  
+  if (mobileFilterBtn && filtersContainer) {
+    mobileFilterBtn.addEventListener("click", () => {
+      filtersContainer.classList.toggle("active");
+    });
+  }
+});
+
 // Клик по большому флакону — дрожь
 const heroBottle = document.querySelector(".hero .bottle");
 if (heroBottle) {
@@ -980,3 +1122,63 @@ document.addEventListener("DOMContentLoaded", () => {
     banner.style.display = "none"; // Полностью скрываем баннер через CSS
   });
 })();
+
+// ==========================================
+// КНОПКА "ПОДЕЛИТЬСЯ" В МОДАЛКЕ
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const shareBtn = document.getElementById("shareProductBtn");
+  
+  if (shareBtn) {
+    shareBtn.addEventListener("click", async () => {
+      // Формируем текст для шаринга
+      const productName = document.getElementById("modalProductName").textContent;
+      const productBrand = document.getElementById("modalProductBrand").textContent;
+      
+      // Ссылка на главную страницу каталога (можно сделать глубже, если нужно)
+      const shareUrl = window.location.origin + window.location.pathname + "#catalog";
+      
+      const shareText = `Посмотри этот аромат в EGI.RAI: ${productBrand} — ${productName}`;
+
+      // 1. Пробуем Web Share API (телефоны, Safari, некоторые браузеры)
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'EGI.RAI — Ароматы',
+            text: shareText,
+            url: shareUrl,
+          });
+          return; // Успешно поделились, выходим
+        } catch (err) {
+          // Если пользователь отменил — просто игнорируем
+          if (err.name !== 'AbortError') {
+            console.error('Ошибка при попытке поделиться:', err);
+          }
+        }
+      }
+
+      // 2. Если Web Share API нет (или произошла ошибка) — копируем в буфер обмена
+      const fallbackText = `${shareText}\n${shareUrl}`;
+      
+      try {
+        await navigator.clipboard.writeText(fallbackText);
+        
+        // Визуальный фидбек: меняем иконку на галочку
+        const originalHTML = shareBtn.innerHTML;
+        shareBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        shareBtn.style.borderColor = "#10b981"; // Зеленый цвет
+        shareBtn.style.color = "#10b981";
+        
+        setTimeout(() => {
+          shareBtn.innerHTML = originalHTML;
+          shareBtn.style.borderColor = "";
+          shareBtn.style.color = "";
+        }, 2000);
+        
+      } catch (err) {
+        // Если и буфер обмена недоступен — показываем алерт
+        alert(`Скопируйте ссылку вручную:\n${fallbackText}`);
+      }
+    });
+  }
+});
