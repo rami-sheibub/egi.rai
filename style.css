@@ -1243,11 +1243,32 @@ html.light-theme .card-back {
 }
 .card-back h4 { font-family: "DM Sans", sans-serif; color: var(--gold); font-size: 18px; margin-bottom: 15px; }
 .card-back p { font-size: 13px; color: var(--muted); line-height: 1.6; }
-.btn-info { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%; background: rgba(20,17,14,0.8); border: 1px solid var(--gold); color: var(--gold); font-family: "DM Sans", sans-serif; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: all 0.2s; }
+.btn-info {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(20,17,14,0.8);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s;
+  padding: 0; /* Убираем внутренние отступы для SVG */
+}
 html.light-theme .btn-info { background: rgba(242, 220, 176, 0.85); }
 .btn-info:hover { background: var(--gold); color: #000; }
 html.light-theme .btn-info:hover { color: #fdf6e3; }
 
+/* Центрируем SVG внутри кнопки */
+.btn-info svg {
+  display: block;
+}
 .product-category { position: absolute; top: 12px; left: 12px; font-size: 9px; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; z-index: 10; }
 .product-info {
   flex: 0 0 auto;
@@ -2879,7 +2900,24 @@ html.light-theme .hero-tooltip {
   height: 4px;
   z-index: 12;
   border-radius: 12px 12px 0 0;
+  opacity: 0;
+  transform: scaleX(0.8); /* Чуть сжата для эффекта */
+  transform-origin: center;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Появление при наведении на карточку (плавно выезжает) */
+.product-card:hover .card-accent {
   opacity: 0.9;
+  transform: scaleX(1);
+}
+
+/* Или если вы хотите, чтобы она появлялась сразу при загрузке, 
+   добавьте класс .visible в JS (см. ниже) и используйте это: */
+.product-card.visible .card-accent {
+  opacity: 0.9;
+  transform: scaleX(1);
+  transition-delay: 0.2s;
 }
 
 /* Семейство на обратной стороне */
@@ -3238,4 +3276,296 @@ html.light-theme .matrix-item:hover .matrix-orb {
   .matrix-label {
     font-size: 12px;
   }
+}
+
+/* Анимация "дыхания" для цены */
+@keyframes priceBreath {
+  0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(201, 169, 110, 0); }
+  50% { transform: scale(1.03); text-shadow: 0 0 15px rgba(201, 169, 110, 0.4); }
+}
+
+.price-unified .big {
+  animation: priceBreath 5s ease-in-out infinite;
+  display: inline-block; /* Чтобы transform работал корректно */
+}
+
+/* Кнопка фильтров скрыта на ПК */
+.mobile-filter-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: var(--island-bg);
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+/* Мобильная логика */
+@media (max-width: 720px) {
+  .mobile-filter-btn {
+    display: flex;
+  }
+
+  .filters {
+    display: none; /* Прячем по умолчанию */
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    padding: 15px;
+    background: var(--island-bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    margin-top: 10px;
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .filters.active {
+    display: flex; /* Показываем при клике */
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ============================================
+   ФИНАЛЬНЫЕ ПРАВКИ (ПОЛОСКИ, ЦЕНА, ФИЛЬТРЫ)
+   ============================================ */
+
+/* 1. Починка полосок на карточках */
+.card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 12;
+  border-radius: 12px 12px 0 0;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.product-card.visible .card-accent {
+  opacity: 0.9;
+  transform: scaleX(1);
+  transition-delay: 0.2s;
+}
+
+/* 2. Анимация "дыхания" цены */
+@keyframes priceBreath {
+  0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(201, 169, 110, 0); }
+  50% { transform: scale(1.03); text-shadow: 0 0 15px rgba(201, 169, 110, 0.4); }
+}
+.price-unified .big {
+  animation: priceBreath 5s ease-in-out infinite;
+  display: inline-block;
+}
+html.light-theme .price-unified .big {
+  text-shadow: 0 0 15px rgba(138, 90, 18, 0.3);
+}
+
+/* 3. Мобильные фильтры */
+.mobile-filter-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: var(--island-bg);
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 720px) {
+  .mobile-filter-btn {
+    display: flex;
+  }
+  .filters {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    padding: 15px;
+    background: var(--island-bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    margin-top: 10px;
+    animation: slideDown 0.3s ease-out;
+  }
+  .filters.active {
+    display: flex;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* 4. Матрица ароматов (если ещё не добавлена) */
+.scent-matrix {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 60px;
+  margin-top: 40px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 20px;
+}
+.matrix-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 120px;
+}
+.matrix-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  text-align: center;
+}
+.matrix-orb {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 
+    inset 0 0 15px rgba(255, 255, 255, 0.15),
+    0 15px 25px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.matrix-orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.matrix-item:hover .matrix-orb {
+  transform: translateY(-5px);
+  box-shadow: 
+    inset 0 0 20px rgba(255, 255, 255, 0.25),
+    0 20px 35px rgba(0, 0, 0, 0.5);
+}
+html.light-theme .matrix-orb {
+  box-shadow: 
+    inset 0 0 15px rgba(255, 255, 255, 0.4),
+    0 10px 20px rgba(90, 60, 15, 0.2);
+}
+html.light-theme .matrix-item:hover .matrix-orb {
+  box-shadow: 
+    inset 0 0 20px rgba(255, 255, 255, 0.6),
+    0 15px 25px rgba(90, 60, 15, 0.3);
+}
+
+/* Цвета сфер (в тон полоскам на карточках) */
+.orb-fresh { background: radial-gradient(circle at 30% 30%, #60a5fa 0%, #2563eb 100%); }
+.orb-floral { background: radial-gradient(circle at 30% 30%, #f9a8d4 0%, #db2777 100%); }
+.orb-amber { background: radial-gradient(circle at 30% 30%, #78350f 0%, #451a03 100%); }
+.orb-woody { background: radial-gradient(circle at 30% 30%, #b45309 0%, #78350f 100%); }
+.orb-gourmand { background: radial-gradient(circle at 30% 30%, #fcd34d 0%, #d97706 100%); }
+.orb-fruity { background: radial-gradient(circle at 30% 30%, #f87171 0%, #b91c1c 100%); }
+.orb-leather { background: radial-gradient(circle at 30% 30%, #c084fc 0%, #6b21a8 100%); }
+
+@media (max-width: 720px) {
+  .scent-matrix { gap: 25px 20px; }
+  .matrix-item { width: calc(33.333% - 15px); }
+}
+@media (max-width: 480px) {
+  .matrix-item { width: calc(50% - 10px); }
+  .matrix-orb { width: 60px; height: 60px; }
+  .matrix-label { font-size: 12px; }
+}
+
+.share-btn-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  background: transparent;
+  border: 1px dashed var(--gold);
+  border-radius: 8px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.share-btn-text:hover {
+  background: rgba(201, 169, 110, 0.1);
+  border-style: solid;
+}
+html.light-theme .share-btn-text:hover {
+  background: rgba(138, 90, 18, 0.05);
+}
+
+/* Кнопка сердечка на карточке */
+.btn-fav:hover {
+  background: var(--gold) !important;
+  color: #0d0b0a !important;
+  transform: scale(1.1);
+}
+html.light-theme .btn-fav {
+  background: rgba(242, 220, 176, 0.85) !important;
+}
+html.light-theme .btn-fav:hover {
+  color: #fdf6e3 !important;
+}
+
+/* Кнопка избранного (плавающая) — в стиле корзины */
+.fav-btn {
+  /* Наследует стили от .cart-btn, мы просто дублируем их для надежности */
+  background: linear-gradient(180deg, rgba(30, 24, 20, 0.85) 0%, rgba(15, 12, 10, 0.95) 100%);
+  color: var(--gold-light);
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 4px 15px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(201, 169, 110, 0.2);
+}
+
+html.light-theme .fav-btn {
+  background: linear-gradient(180deg, rgba(253, 250, 243, 0.9) 0%, rgba(242, 220, 176, 1) 100%);
+  color: #b86b1f;
+  border-color: #b86b1f;
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 4px 15px rgba(90, 60, 15, 0.15),
+    0 0 15px rgba(184, 107, 31, 0.2);
+}
+
+/* Счетчик избранного — делаем как у корзины, но с легким отличием (чтобы не путать) */
+.fav-btn .cart-count {
+  background: #0d0b0a;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+html.light-theme .fav-btn .cart-count {
+  background: #b86b1f;
+  color: #fdf6e3;
+  border-color: #fdf6e3;
 }
