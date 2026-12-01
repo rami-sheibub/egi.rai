@@ -146,7 +146,7 @@ const familyColors = {
   "fresh": "#2563eb",     // Синий
   "floral": "#db2777",    // Розовый
   "amber": "#451a03",     // Темно-коричневый (амбра)
-  "woody": "#78350f",     // Средне-коричневый (дерево)
+  "woody": "#4d7c3a",     // Моховой зелёный (древесный)    
   "gourmand": "#d97706",  // Золотисто-карамельный
   "fruity": "#b91c1c",    // Ярко-красный (ягоды)
   "leather": "#6b21a8"    // Фиолетовый
@@ -312,7 +312,10 @@ function renderProducts() {
             </svg>
           </button>
           <div class="product-visual">
-            <span class="product-category">${escapeHtml(categoryLabel)}</span>
+            <div class="product-category-wrap">
+              <span class="product-family-dot" style="background: ${accentColor};"></span>
+              <span class="product-category">${escapeHtml(categoryLabel)}</span>
+            </div>
             <div class="mini-perfume" aria-hidden="true">
               <div class="mini-cap"></div>
               <div class="mini-neck"></div>
@@ -1182,3 +1185,86 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// ==========================================
+// ПАРАЛЛАКС ПРИ СКРОЛЛЕ: фон еле-еле вниз, звёзды тоже вниз
+// ==========================================
+(function initScrollParallax() {
+  const starsContainer = document.querySelector(".bg-stars");
+  const sandBg = document.querySelector(".sand-bg-image");
+  if (!starsContainer || !sandBg) return;
+
+  const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
+
+  // Внутренний слой для фона
+  let sandLayer = sandBg.querySelector(".sand-parallax-layer");
+  if (!sandLayer) {
+    sandLayer = document.createElement("div");
+    sandLayer.className = "sand-parallax-layer";
+    sandBg.appendChild(sandLayer);
+  }
+
+  // Звёзды: запоминаем ИСХОДНЫЕ позиции ОДИН РАЗ
+  let stars = [];
+  function collectStars() {
+    stars = Array.from(starsContainer.querySelectorAll(".star")).map(el => {
+      const rect = el.getBoundingClientRect();
+      return {
+        el,
+        baseX: rect.left + rect.width / 2 - window.innerWidth / 2,
+        baseY: rect.top + rect.height / 2 - window.innerHeight / 2,
+        depth: 0.35 + Math.random() * 0.85,
+      };
+    });
+  }
+  collectStars();
+
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+
+    if (isMobile()) {
+      sandLayer.style.transform = "";
+      stars.forEach(s => { s.el.style.transform = ""; s.el.style.opacity = ""; });
+      return;
+    }
+
+    const scrollY = window.scrollY;
+    const vh = window.innerHeight;
+
+    // ФОН: едет всю страницу, но общий сдвиг ограничен долей вьюпорта
+    // (всегда меньше запаса inset: -25% — обрыва не будет)
+    const docHeight = document.documentElement.scrollHeight - vh;
+    const progress = docHeight > 0 ? scrollY / docHeight : 0; // 0..1
+        const bgShift = -progress * vh * 0.18;
+    sandLayer.style.transform = `translate3d(0, ${bgShift}px, 0)`;
+
+    // ЗВЁЗДЫ: двигаем от ИСХОДНОЙ позиции + scrollY * speed
+    // скролл вниз → звёзды вниз; скролл вверх → обратно вверх
+    const starProgress = Math.min(scrollY / (vh * 2), 1);
+    const shrink = 1 - starProgress * 0.55;
+
+    for (const s of stars) {
+      const ty = s.baseY + scrollY * 0.35 * s.depth;
+      s.el.style.transform = `translate3d(0, ${ty}px, 0) scale(${shrink})`;
+      s.el.style.opacity = String(Math.max(0, 1 - starProgress * 0.5 * s.depth));
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    collectStars();
+    stars.forEach(s => (s.el.style.transform = ""));
+    update();
+  });
+
+  update();
+})();
