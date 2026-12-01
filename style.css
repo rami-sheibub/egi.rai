@@ -1269,7 +1269,52 @@ html.light-theme .btn-info:hover { color: #fdf6e3; }
 .btn-info svg {
   display: block;
 }
-.product-category { position: absolute; top: 12px; left: 12px; font-size: 9px; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; z-index: 10; }
+/* Категория + шарик слева вверху карточки */
+.product-category-wrap {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  z-index: 10;
+}
+
+.product-family-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+  /* цвет задаётся inline через style="background: ..." */
+  box-shadow:
+    inset 0 0 5px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35),
+    0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+/* Лёгкая матовая дымка сверху, как у матрицы */
+.product-family-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html.light-theme .product-family-dot {
+  box-shadow:
+    inset 0 0 5px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 4px rgba(90, 60, 15, 0.25),
+    0 2px 5px rgba(90, 60, 15, 0.25);
+}
+
+.product-category {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
 .product-info {
   flex: 0 0 auto;
   display: flex;
@@ -2718,35 +2763,41 @@ html.light-theme .scent-particles span {
 /* ============================================
    ФОН ИЗ ПЕСКА (картинки для тем)
    ============================================ */
+/* ============================================
+   ФОН ИЗ ПЕСКА — контейнер + внутренний слой
+   ============================================ */
 .sand-bg-image {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
+  inset: 0;
   z-index: -3;
   pointer-events: none;
+  overflow: hidden;
+}
 
-  /* Тёмная тема: тёмный песок */
+/* Внутренний слой — картинка и параллакс тут */
+.sand-bg-image .sand-parallax-layer {
+  position: absolute;
+  inset: -25%;                     /* большой запас — обрыва не будет */
   background-image: url('dark-sand-bg.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  opacity: 0.45;                     /* виден только в тёмной теме */
+  opacity: 0.45;
   transition: opacity 0.5s ease;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
-/* В светлой теме показываем твой светлый песок */
-html.light-theme .sand-bg-image {
+html.light-theme .sand-bg-image .sand-parallax-layer {
   background-image: url('sand-bg.jpg');
   opacity: 0.6;
 }
 
-/* Мягкая верхняя шторка для тёмной темы — чтобы шапка/hero читались */
 .sand-bg-image::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(180deg,
     rgba(13, 11, 10, 0.95) 0%,
     rgba(13, 11, 10, 0.6) 40%,
@@ -2754,8 +2805,6 @@ html.light-theme .sand-bg-image {
   );
   transition: background 0.5s ease;
 }
-
-/* В светлой теме шторка светлая (как было) */
 html.light-theme .sand-bg-image::before {
   background: linear-gradient(180deg,
     rgba(253, 246, 227, 1) 0%,
@@ -2763,13 +2812,19 @@ html.light-theme .sand-bg-image::before {
     rgba(253, 246, 227, 0) 70%
   );
 }
-
 .sand-bg-image::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: radial-gradient(ellipse at 50% 40%, transparent 0%, rgba(13, 11, 10, 0.55) 100%);
   pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .sand-bg-image .sand-parallax-layer {
+    transform: none !important;
+  }
 }
 
 /* Кнопка "Оформить заказ" в состоянии disabled */
@@ -3243,7 +3298,7 @@ html.light-theme .matrix-item:hover .matrix-orb {
   background: radial-gradient(circle at 30% 30%, #78350f 0%, #451a03 100%);
 }
 .orb-woody {
-  background: radial-gradient(circle at 30% 30%, #b45309 0%, #78350f 100%);
+  background: radial-gradient(circle at 30% 30%, #7fb85f 0%, #4d7c3a 100%);
 }
 .orb-gourmand {
   background: radial-gradient(circle at 30% 30%, #fcd34d 0%, #d97706 100%);
@@ -3483,7 +3538,7 @@ html.light-theme .matrix-item:hover .matrix-orb {
 .orb-fresh { background: radial-gradient(circle at 30% 30%, #60a5fa 0%, #2563eb 100%); }
 .orb-floral { background: radial-gradient(circle at 30% 30%, #f9a8d4 0%, #db2777 100%); }
 .orb-amber { background: radial-gradient(circle at 30% 30%, #78350f 0%, #451a03 100%); }
-.orb-woody { background: radial-gradient(circle at 30% 30%, #b45309 0%, #78350f 100%); }
+.orb-woody {background: radial-gradient(circle at 30% 30%, #7fb85f 0%, #4d7c3a 100%);}
 .orb-gourmand { background: radial-gradient(circle at 30% 30%, #fcd34d 0%, #d97706 100%); }
 .orb-fruity { background: radial-gradient(circle at 30% 30%, #f87171 0%, #b91c1c 100%); }
 .orb-leather { background: radial-gradient(circle at 30% 30%, #c084fc 0%, #6b21a8 100%); }
