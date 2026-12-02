@@ -32,6 +32,12 @@ html.light-theme {
 }
 
 * { box-sizing: border-box; }
+/* Плавная смена цветов при переключении темы */
+body, .header, .section, .card-front, .card-back, .modal-content, 
+.matrix-orb, .product-family-icon, .announcement, .footer, 
+.sand-bg-image::before, .sand-bg-image::after, .bottle-body, .bottle-liquid {
+  transition: background-color 0.5s ease, background 0.5s ease, border-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+}
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 body {
@@ -105,6 +111,33 @@ html.light-theme .header {
   border-radius: 12px;
   transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  
+  /* ДОБАВЛЯЕМ ЭТО */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Пейзаж на фоне всего логотипа */
+.logo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('theme-night.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.85;
+  transition: opacity 0.3s ease, background-image 0.3s ease;
+}
+
+html.light-theme .logo::before {
+  background-image: url('theme-day.jpg');
+}
+
+/* Весь текст и маркер поднимаем поверх пейзажа */
+.logo > * {
+  position: relative;
+  z-index: 1;
 }
 html.light-theme .logo {
   background: #fdfaf3;
@@ -131,6 +164,15 @@ html.light-theme .logo:hover {
   color: var(--gold);
   font-size: 25px;
   font-weight: 500;
+  
+  /* ВОЗВРАЩАЕМ ФОН */
+  background: var(--paper); 
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); /* Тень, чтобы выделялся */
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+html.light-theme .logo-mark {
+  background: #fdfaf3;
 }
 .logo small { display: block; font-size: 8px; letter-spacing: 2px; color: var(--muted); margin-top: 3px; font-weight: 500; }
 .gold { color: var(--gold); }
@@ -206,21 +248,27 @@ html.light-theme .theme-bg-day {
   left: 3px;
   width: 28px;
   height: 28px;
-  background: radial-gradient(circle at 35% 30%, #f0d9a8 0%, #c9a96e 55%, #8a5a12 100%);
-  border: 1px solid rgba(255, 245, 220, 0.35);
+  background: transparent; /* Полностью прозрачная заливка */
+  border: 1.5px solid var(--gold-light); /* Оставляем только рамку */
   border-radius: 50%;
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.45),
-    0 0 6px 1px rgba(201, 169, 110, 0.35),
-    inset 0 1px 0 rgba(255, 245, 220, 0.5);
+    0 2px 6px rgba(0, 0, 0, 0.25),
+    0 0 8px 1px rgba(201, 169, 110, 0.4),
+    inset 0 1px 0 rgba(255, 245, 220, 0.3);
+  backdrop-filter: blur(2px); /* Легкое размытие фона под шариком */
+  -webkit-backdrop-filter: blur(2px);
   transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1), background 0.4s ease, width 0.2s ease;
   z-index: 2;
 }
-
 /* В светлой теме шарик СВЕТЛЫЙ */
 html.light-theme .theme-slider-knob {
   transform: translateX(38px);
-  background: #fdfaf3; /* СВЕТЛЫЙ шарик для светлой темы */
+  background: transparent;
+  border-color: #b07d1e; /* Темно-золотая рамка для светлой темы */
+  box-shadow:
+    0 2px 6px rgba(90, 60, 15, 0.15),
+    0 0 8px 1px rgba(176, 125, 30, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 /* При наведении чуть подсвечиваем */
@@ -1273,7 +1321,7 @@ html.light-theme .btn-info:hover { color: #fdf6e3; }
 .product-category-wrap {
   position: absolute;
   top: 0px; /* Поднимаем на уровень кнопок */
-  left: 12px;
+  left: 5px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2450,11 +2498,13 @@ html.light-theme .cart-total strong { color: var(--gold); }
   .header {
     height: 70px;
     padding: 0 12px;
-    margin: 8px 10px 0;
+    margin: 8px auto 0; /* auto центрирует по горизонтали */
+    width: 92%;
+    max-width: 1400px; /* Ограничение, как у секций */
     border-radius: 14px;
     border: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
     top: 8px;
+    box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
   }
   .header-actions { gap: 10px; }
   .logo { font-size: 16px; }
@@ -2468,11 +2518,53 @@ html.light-theme .cart-total strong { color: var(--gold); }
     height: 32px;
   }
   .theme-slider-knob {
+    display: flex;
     width: 24px;
     height: 24px;
     top: 2.5px;
     left: 2.5px;
   }
+
+  /* Кружок-ползунок */
+.theme-slider-knob {
+  /* ... твой старый код ... */
+  z-index: 2;
+  display: flex; /* ДОБАВИТЬ ЭТО */
+  align-items: center; /* ДОБАВИТЬ ЭТО */
+  justify-content: center; /* ДОБАВИТЬ ЭТО */
+}
+
+/* Стили для иконок внутри ползунка */
+.knob-icon {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.icon-moon {
+  color: #1c1714;
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.icon-sun {
+  color: #fdfaf3;
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+/* Меняем иконки местами в светлой теме */
+html.light-theme .icon-moon {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+html.light-theme .icon-sun {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
   html.light-theme .theme-slider-knob {
     transform: translateX(32px);
   }
@@ -2569,7 +2661,12 @@ html.light-theme .cart-total strong { color: var(--gold); }
   .note-a { right: 0; font-size: 9px; }
   .note-b { display: none; }
 
-  .section { padding: 30px 15px; margin: 15px 10px; }
+  .section { 
+  padding: 30px 15px; 
+  margin: 15px auto; /* auto вместо 10px */
+  width: 92%; /* Жестко задаем ширину, как у десктопа */
+  box-sizing: border-box;
+}
   .section-heading { flex-direction: column; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
   .section-heading h2 { font-size: 28px; }
   .section-sub { max-width: 100%; font-size: 12px; }
