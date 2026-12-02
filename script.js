@@ -1061,11 +1061,11 @@ if (themeToggle) {
       overlay.classList.add("active");
     });
 
-    // Меняем тему
+    // Меняем тему (чуть позже, чтобы оверлей успел проявиться)
     setTimeout(() => {
       document.documentElement.classList.toggle("light-theme", goingLight);
       localStorage.setItem("theme", goingLight ? "light" : "dark");
-    }, 250);
+    }, 350);
 
     // Убираем оверлей
     setTimeout(() => {
