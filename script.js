@@ -282,6 +282,16 @@ function renderProducts() {
   }
 
   const visibleProducts = isExpanded ? products : products.slice(0, currentLimit);
+// Внутри функции renderProducts, перед grid.innerHTML
+const familyIcons = {
+  "fresh": "icon-fresh.png",
+  "floral": "icon-floral.png",
+  "amber": "icon-amber.png",
+  "woody": "icon-woody.png",
+  "gourmand": "icon-gourmand.png",
+  "fruity": "icon-fruity.png",
+  "leather": "icon-leather.png"
+};
 
   grid.innerHTML = visibleProducts.map((item) => {
     const brand = item.brand || "Коллекция EGI.RAI";
@@ -297,23 +307,38 @@ function renderProducts() {
         
         <div class="card-front">
           <span class="card-accent" style="background: ${accentColor};"></span>
-          <!-- Кнопка сердечка (Избранное) -->
-          <button class="btn-fav" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name)}" title="В избранное" style="position: absolute; top: 10px; right: 45px; width: 26px; height: 26px; border-radius: 50%; background: rgba(20,17,14,0.8); border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: all 0.2s;">
-            <svg viewBox="0 0 24 24" fill="${isFav ? 'var(--gold)' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-            </svg>
-          </button>
-
-          <!-- Кнопка лупы (Узнать ноты) -->
-          <button class="btn-info" title="Узнать ноты">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </button>
+          <!-- Контейнер для действий (избранное, лупа) -->
+          <div class="card-actions-wrap">
+            <!-- Кнопка для мобильных (3 точки) -->
+            <button class="btn-more" title="Действия">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width: 16px; height: 16px;">
+                <circle cx="12" cy="5" r="2"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="12" cy="19" r="2"></circle>
+              </svg>
+            </button>
+            
+            <!-- Выпадающий список -->
+            <div class="card-actions-menu">
+              <!-- Кнопка сердечка (Избранное) -->
+              <button class="btn-fav" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name)}" title="В избранное">
+                <svg viewBox="0 0 24 24" fill="${isFav ? 'var(--gold)' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+              
+              <!-- Кнопка лупы (Узнать ноты) -->
+              <button class="btn-info" title="Узнать ноты">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
           <div class="product-visual">
             <div class="product-category-wrap">
-              <span class="product-family-dot" style="background: ${accentColor};"></span>
+              <span class="product-family-icon" style="background-image: url('${familyIcons[item.family] || 'icon-fresh.png'}');"></span>
               <span class="product-category">${escapeHtml(categoryLabel)}</span>
             </div>
             <div class="mini-perfume" aria-hidden="true">
@@ -478,9 +503,30 @@ let currentProduct = { brand: "", name: "" };
 
 if (grid) {
   grid.addEventListener("click", (e) => {
+
+    // --- ЛОГИКА ДЛЯ 3 ТОЧЕК НА МОБИЛКАХ ---
+    const moreBtn = e.target.closest(".btn-more");
+    if (moreBtn) {
+      e.stopPropagation();
+      const wrap = moreBtn.closest(".card-actions-wrap");
+      
+      // Закрываем все другие открытые меню
+      document.querySelectorAll(".card-actions-wrap.open").forEach(el => {
+        if (el !== wrap) el.classList.remove("open");
+      });
+      
+      // Переключаем текущее
+      wrap.classList.toggle("open");
+      return; // Выходим
+    }
+
+    // Закрываем меню, если кликнули мимо него или на одну из кнопок внутри
+    document.querySelectorAll(".card-actions-wrap.open").forEach(el => el.classList.remove("open"));
+
     const card = e.target.closest(".product-card");
     if (!card) return;
 
+    // --- СЕРДЕЧКО (ИЗБРАННОЕ) ---
     if (e.target.closest(".btn-fav")) {
       e.stopPropagation();
       const btn = e.target.closest(".btn-fav");
@@ -490,10 +536,8 @@ if (grid) {
       const index = favorites.findIndex(f => f.name === fName && f.brand === fBrand);
       
       if (index === -1) {
-        // Добавляем
         favorites.push({ brand: fBrand, name: fName });
       } else {
-        // Удаляем
         favorites.splice(index, 1);
       }
       
@@ -503,12 +547,14 @@ if (grid) {
       return;
     }
 
+    // --- ЛУПА (УЗНАТЬ НОТЫ) ---
     if (e.target.closest(".btn-info")) {
       e.stopPropagation(); 
       card.classList.add("flipped");
       return;
     }
 
+    // --- КНОПКА "В КОРЗИНУ" (НА ЛИЦЕВОЙ СТОРОНЕ) ---
     if (e.target.closest(".card-add-btn")) {
       e.stopPropagation();
       currentProduct.brand = card.getAttribute("data-brand");
@@ -528,6 +574,7 @@ if (grid) {
       return;
     }
 
+    // --- КНОПКА "ЧТО ОЗНАЧАЮТ ЦВЕТА" (НА ОБОРОТЕ) ---
     if (e.target.closest(".card-legend-btn")) {
       e.stopPropagation();
       const legend = document.getElementById("colorLegend");
@@ -537,18 +584,20 @@ if (grid) {
       return;
     }
 
+    // --- КЛИК ПО ПЕРЕВЕРНУТОЙ КАРТОЧКЕ (ЗАКРЫВАЕМ) ---
     if (card.classList.contains("flipped")) {
       card.classList.remove("flipped");
       return; 
     }
 
+    // --- КЛИК ПО ЛИЦЕВОЙ СТОРОНЕ (ОТКРЫВАЕМ МОДАЛКУ) ---
     currentProduct.brand = card.getAttribute("data-brand");
     currentProduct.name = card.getAttribute("data-name");
     
     modalProductName.textContent = currentProduct.name;
     modalProductBrand.textContent = currentProduct.brand;
 
-    // сброс объёма на 5 мл
+    // Сброс объёма на 5 мл
     if (modalVolume) {
       modalVolume.setAttribute("data-value", "5");
       const volLabel = modalVolume.querySelector(".custom-select-label");
@@ -562,7 +611,6 @@ if (grid) {
     openModalEl(modal);
   });
 }
-
 function closeModal() {
   closeModalEl(modal);
 }
@@ -1187,7 +1235,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ==========================================
-// ПАРАЛЛАКС ПРИ СКРОЛЛЕ: фон еле-еле вниз, звёзды тоже вниз
+// ПАРАЛЛАКС ПРИ СКРОЛЛЕ: фон и слой звёзд двигаются вниз
 // ==========================================
 (function initScrollParallax() {
   const starsContainer = document.querySelector(".bg-stars");
@@ -1196,28 +1244,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
 
-  // Внутренний слой для фона
+  // --- Внутренний слой для фона ---
   let sandLayer = sandBg.querySelector(".sand-parallax-layer");
   if (!sandLayer) {
     sandLayer = document.createElement("div");
     sandLayer.className = "sand-parallax-layer";
     sandBg.appendChild(sandLayer);
   }
-
-  // Звёзды: запоминаем ИСХОДНЫЕ позиции ОДИН РАЗ
-  let stars = [];
-  function collectStars() {
-    stars = Array.from(starsContainer.querySelectorAll(".star")).map(el => {
-      const rect = el.getBoundingClientRect();
-      return {
-        el,
-        baseX: rect.left + rect.width / 2 - window.innerWidth / 2,
-        baseY: rect.top + rect.height / 2 - window.innerHeight / 2,
-        depth: 0.35 + Math.random() * 0.85,
-      };
-    });
-  }
-  collectStars();
 
   let ticking = false;
 
@@ -1226,30 +1259,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (isMobile()) {
       sandLayer.style.transform = "";
-      stars.forEach(s => { s.el.style.transform = ""; s.el.style.opacity = ""; });
+      starsContainer.style.transform = "";
       return;
     }
 
     const scrollY = window.scrollY;
     const vh = window.innerHeight;
 
-    // ФОН: едет всю страницу, но общий сдвиг ограничен долей вьюпорта
-    // (всегда меньше запаса inset: -25% — обрыва не будет)
+    // --- ФОН (ПЕСОК) ---
     const docHeight = document.documentElement.scrollHeight - vh;
-    const progress = docHeight > 0 ? scrollY / docHeight : 0; // 0..1
-        const bgShift = -progress * vh * 0.18;
+    const progress = docHeight > 0 ? scrollY / docHeight : 0;
+    const bgShift = -progress * vh * 0.18;
     sandLayer.style.transform = `translate3d(0, ${bgShift}px, 0)`;
 
-    // ЗВЁЗДЫ: двигаем от ИСХОДНОЙ позиции + scrollY * speed
-    // скролл вниз → звёзды вниз; скролл вверх → обратно вверх
-    const starProgress = Math.min(scrollY / (vh * 2), 1);
-    const shrink = 1 - starProgress * 0.55;
-
-    for (const s of stars) {
-      const ty = s.baseY + scrollY * 0.35 * s.depth;
-      s.el.style.transform = `translate3d(0, ${ty}px, 0) scale(${shrink})`;
-      s.el.style.opacity = String(Math.max(0, 1 - starProgress * 0.5 * s.depth));
-    }
+        // --- СЛОЙ ЗВЁЗД (двигается точно так же, как фон) ---
+    const starsShift = bgShift * 0.7; // Берем тот же сдвиг, что и у фона
+    starsContainer.style.transform = `translate3d(0, ${starsShift}px, 0)`;
   }
 
   function onScroll() {
@@ -1260,11 +1285,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", () => {
-    collectStars();
-    stars.forEach(s => (s.el.style.transform = ""));
-    update();
-  });
+  window.addEventListener("resize", update);
 
   update();
 })();
