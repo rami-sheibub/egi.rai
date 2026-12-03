@@ -164,6 +164,23 @@
     updateCartUI();
   }
 
+  // Демонстрационный 3D-режим большого флакона на главной странице.
+  const heroArt=$(".hero-art");
+  const hero3dToggle=$("#hero3dToggle");
+  const desktopHero=window.matchMedia("(min-width: 721px)");
+  if(heroArt && hero3dToggle) {
+    const setHero3d=enabled=>{
+      const active=Boolean(enabled && desktopHero.matches);
+      heroArt.classList.toggle("is-3d",active);
+      hero3dToggle.setAttribute("aria-pressed",String(active));
+      hero3dToggle.textContent=active?"Вернуть обычный вид":"Попробовать 3D";
+    };
+    hero3dToggle.addEventListener("click",()=>setHero3d(!heroArt.classList.contains("is-3d")));
+    const syncHero3dAvailability=()=>{ if(!desktopHero.matches)setHero3d(false); };
+    if(desktopHero.addEventListener)desktopHero.addEventListener("change",syncHero3dAvailability);
+    else desktopHero.addListener(syncHero3dAvailability);
+  }
+
   // Небольшие улучшения доступности карточек и интерактивных элементов.
   $$(".product-card button").forEach(button=>button.setAttribute("aria-label",button.getAttribute("title")||button.textContent.trim()||"Действие с ароматом"));
 })();
