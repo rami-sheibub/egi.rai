@@ -453,3 +453,86 @@ html.light-theme .finder-toggle:hover {
   .scent-note-toggle { min-height: 45px; grid-template-columns: 28px minmax(0,1fr) auto; gap: 8px; }
   .scent-note-content { padding-left: 36px; }
 }
+
+
+/* Улучшенное представление семейства и раскрытия нот в модальном окне. */
+#orderModal .modal-family-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 2px 0 19px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold);
+  border-radius: 10px;
+  background: var(--eri-gold-soft);
+}
+#orderModal .modal-family-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid rgba(201,169,110,.38);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#orderModal .modal-pyramid-heading { margin: 2px 0 11px; }
+#orderModal .scent-pyramid {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+#orderModal .scent-pyramid-item:last-child { border-bottom: 0; }
+#orderModal .scent-note-toggle {
+  grid-template-columns: 34px minmax(0,1fr) auto;
+  min-height: 54px;
+  padding: 10px 13px;
+  gap: 11px;
+}
+#orderModal .scent-note-level {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(201,169,110,.42);
+  border-radius: 8px;
+  background: var(--eri-gold-soft);
+  font-size: 10px;
+}
+#orderModal .scent-note-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 104px;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  background: var(--eri-gold-soft);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-align: center;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+#orderModal .scent-note-toggle:hover .scent-note-state,
+#orderModal .scent-note-toggle[aria-expanded="true"] .scent-note-state {
+  background: var(--gold);
+  color: var(--dark);
+}
+#orderModal .scent-note-content { padding: 0 14px 15px 58px; }
+#orderModal .scent-note-content p { color: var(--ink); }
+@media (max-width: 520px) {
+  #orderModal .modal-family-card { padding: 11px 12px; }
+  #orderModal .scent-note-toggle { grid-template-columns: 30px minmax(0,1fr) auto; gap: 8px; padding: 9px; }
+  #orderModal .scent-note-state { min-width: 92px; padding: 0 8px; font-size: 9px; }
+  #orderModal .scent-note-content { padding-left: 48px; }
+}
