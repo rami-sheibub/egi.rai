@@ -252,3 +252,16 @@ html { scroll-behavior:smooth; }
 .product-card:active .mini-perfume {
   animation: miniBottleTap .48s ease-in-out;
 }
+
+/* Light theme: make the finder accordion button softer without changing dark theme. */
+html.light-theme .finder-toggle {
+  background: #f4e8cf;
+  border-color: #b8893e;
+  color: #76501d;
+  box-shadow: 0 4px 12px rgba(90, 60, 15, 0.12);
+}
+html.light-theme .finder-toggle:hover {
+  background: #f8efdE;
+  border-color: #a9782f;
+  color: #684515;
+}
