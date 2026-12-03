@@ -545,6 +545,19 @@ function openProductDetails(brand, name) {
 }
 
 
+if (modalProductDetails) {
+  modalProductDetails.addEventListener("click", (e) => {
+    const toggle = e.target.closest(".scent-note-toggle");
+    if (!toggle) return;
+    const content = toggle.nextElementSibling;
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    if (content) content.hidden = expanded;
+    const state = toggle.querySelector(".scent-note-state");
+    if (state) state.textContent = expanded ? "Показать" : "Скрыть";
+  });
+}
+
 if (grid) {
   grid.addEventListener("click", (e) => {
     const moreBtn = e.target.closest(".btn-more");
