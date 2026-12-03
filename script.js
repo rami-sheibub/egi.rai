@@ -299,36 +299,11 @@ const familyIcons = {
     const notes = item.notes || "Информация о нотах временно отсутствует.";
     const accentColor = familyColors[item.family] || "#c9a96e";
     const familyName = familyNames[item.family] || "Другой";
-        const isFav = favorites.some(f => f.name === item.name && f.brand === item.brand);
-    const favIconFill = isFav ? "var(--gold)" : "none";
-
        return `<article class="product-card visible" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name || "—")}">
       <div class="card-inner">
         
         <div class="card-front">
           <span class="card-accent" style="background: ${accentColor};"></span>
-          <!-- Контейнер для избранного -->
-          <div class="card-actions-wrap">
-            <!-- Кнопка для мобильных (3 точки) -->
-            <button class="btn-more" title="Действия">
-              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width: 16px; height: 16px;">
-                <circle cx="12" cy="5" r="2"></circle>
-                <circle cx="12" cy="12" r="2"></circle>
-                <circle cx="12" cy="19" r="2"></circle>
-              </svg>
-            </button>
-            
-            <!-- Выпадающий список -->
-            <div class="card-actions-menu">
-              <!-- Кнопка сердечка (Избранное) -->
-              <button class="btn-fav" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name)}" title="В избранное">
-                <svg viewBox="0 0 24 24" fill="${isFav ? 'var(--gold)' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                </svg>
-              </button>
-              
-            </div>
-          </div>
           <div class="product-visual">
             <div class="product-category-wrap">
               <span class="product-family-icon" style="background-image: url('${familyIcons[item.family] || 'icon-fresh.png'}');"></span>
@@ -483,6 +458,15 @@ setupCustomSelect(modalVolume, () => {
 
 let currentProduct = { brand: "", name: "" };
 const modalProductDetails = document.getElementById("modalProductDetails");
+const modalFavoriteButton = document.getElementById("modalFavoriteButton");
+
+function syncModalFavoriteButton() {
+  if (!modalFavoriteButton) return;
+  const active = favorites.some(item => item.brand === currentProduct.brand && item.name === currentProduct.name);
+  modalFavoriteButton.classList.toggle("is-favorite", active);
+  modalFavoriteButton.setAttribute("aria-pressed", String(active));
+  modalFavoriteButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' + (active ? "В избранном" : "В избранное");
+}
 
 function buildProductDetails(product) {
   if (!product) return "";
@@ -522,6 +506,7 @@ function buildProductDetails(product) {
 function openProductDetails(brand, name) {
   const product = allProducts.find(item => item.brand === brand && item.name === name);
   currentProduct = { brand, name };
+  syncModalFavoriteButton();
   if (modalProductName) modalProductName.textContent = name;
   if (modalProductBrand) modalProductBrand.textContent = brand;
   if (modalProductDetails) modalProductDetails.innerHTML = buildProductDetails(product);
@@ -553,34 +538,8 @@ if (modalProductDetails) {
 
 if (grid) {
   grid.addEventListener("click", (e) => {
-    const moreBtn = e.target.closest(".btn-more");
-    if (moreBtn) {
-      e.stopPropagation();
-      const wrap = moreBtn.closest(".card-actions-wrap");
-      document.querySelectorAll(".card-actions-wrap.open").forEach(el => {
-        if (el !== wrap) el.classList.remove("open");
-      });
-      wrap.classList.toggle("open");
-      return;
-    }
-
-    document.querySelectorAll(".card-actions-wrap.open").forEach(el => el.classList.remove("open"));
     const card = e.target.closest(".product-card");
     if (!card) return;
-
-    if (e.target.closest(".btn-fav")) {
-      e.stopPropagation();
-      const btn = e.target.closest(".btn-fav");
-      const fBrand = btn.getAttribute("data-brand");
-      const fName = btn.getAttribute("data-name");
-      const index = favorites.findIndex(f => f.name === fName && f.brand === fBrand);
-      if (index === -1) favorites.push({ brand: fBrand, name: fName });
-      else favorites.splice(index, 1);
-      localStorage.setItem("egi_favorites", JSON.stringify(favorites));
-      updateFavUI();
-      renderProducts();
-      return;
-    }
 
     if (e.target.closest(".card-legend-btn")) {
       e.stopPropagation();
@@ -597,6 +556,16 @@ function closeModal() {
   closeModalEl(modal);
 }
 if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+if (modalFavoriteButton) {
+  modalFavoriteButton.addEventListener("click", () => {
+    const index = favorites.findIndex(item => item.brand === currentProduct.brand && item.name === currentProduct.name);
+    if (index === -1) favorites.push({ brand: currentProduct.brand, name: currentProduct.name });
+    else favorites.splice(index, 1);
+    localStorage.setItem("egi_favorites", JSON.stringify(favorites));
+    updateFavUI();
+    syncModalFavoriteButton();
+  });
+}
 if (modal) {
   modal.addEventListener("click", (e) => {
     if (e.target === modal) closeModal();
