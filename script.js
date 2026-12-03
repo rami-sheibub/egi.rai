@@ -356,7 +356,7 @@ const familyIcons = {
             <div class="product-brand">${escapeHtml(brand)}</div>
             <div class="product-name">${escapeHtml(item.name)}</div>
             <div class="product-type">Масляный аромат</div>
-            <button class="card-add-btn" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name)}">В корзину</button>
+            <button class="card-add-btn" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name)}">Подробнее</button>
           </div>
         </div>
 
