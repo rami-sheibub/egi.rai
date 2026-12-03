@@ -399,6 +399,7 @@ document.addEventListener("click", () => {
 });
 
 if (genderFilter) {
+  const genderTrigger = genderFilter.querySelector(".custom-select-trigger");
   const genderLabel = genderFilter.querySelector(".custom-select-label");
   const genderOptions = genderFilter.querySelector(".custom-select-options");
 
@@ -420,28 +421,45 @@ if (genderFilter) {
     });
   };
 
+  // У фильтра категорий не было обработчика нажатия на саму кнопку-триггер.
+  // Поэтому список не открывался вообще. Поведение теперь такое же, как у остальных селектов.
+  genderTrigger.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    document.querySelectorAll(".custom-select.open").forEach(select => {
+      if (select !== genderFilter) select.classList.remove("open");
+    });
+    genderFilter.classList.toggle("open");
+  });
+
   const toggleGenderOption = option => {
     if (!option) return;
     const value = option.dataset.value;
     if (value === "Все") {
       activeGender = [];
-    } else {
+    } else if (["Мужские", "Женские", "Унисекс"].includes(value)) {
       activeGender = activeGender.includes(value)
         ? activeGender.filter(category => category !== value)
         : [...activeGender, value];
+    } else {
+      return;
     }
+
     updateGenderLabel();
     currentLimit = 12;
     updateBrandOptions();
     renderProducts();
   };
 
-  // Не закрываем список после выбора: можно отметить несколько категорий подряд.
+  // Список остаётся открытым, пока пользователь выбирает несколько категорий.
   genderOptions.addEventListener("click", event => {
+    const option = event.target.closest(".custom-select-option");
+    if (!option || !genderOptions.contains(option)) return;
     event.preventDefault();
     event.stopPropagation();
-    toggleGenderOption(event.target.closest(".custom-select-option"));
+    toggleGenderOption(option);
   });
+
   genderOptions.addEventListener("keydown", event => {
     if (event.key !== "Enter" && event.key !== " ") return;
     const option = event.target.closest(".custom-select-option");
@@ -450,6 +468,7 @@ if (genderFilter) {
     event.stopPropagation();
     toggleGenderOption(option);
   });
+
   updateGenderLabel();
 }
 
