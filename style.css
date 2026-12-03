@@ -1346,6 +1346,28 @@ html.light-theme .product-family-dot {
   padding-bottom: 5px;
   min-height: 110px; /* фиксированная зона под бренд + имя + тип */
   justify-content: flex-start;
+  position: relative;
+  isolation: isolate;
+}
+.product-info::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 8%;
+  right: 8%;
+  top: -48px;
+  height: 88px;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(201,169,110,0.25) 0%, rgba(201,169,110,0.12) 38%, transparent 76%);
+  filter: blur(10px);
+  transition: opacity 0.35s ease;
+}
+.product-card:hover .product-info::before {
+  opacity: 1;
+}
+html.light-theme .product-info::before {
+  background: radial-gradient(ellipse at 50% 50%, rgba(176,125,30,0.24) 0%, rgba(176,125,30,0.12) 38%, transparent 76%);
 }
 .product-brand { font-size: 10px; letter-spacing: 1.1px; color: var(--gold); text-transform: uppercase; margin-bottom: 7px; }
 .product-name {
@@ -1372,7 +1394,8 @@ html.light-theme .product-family-dot {
   align-items: center;
   justify-content: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 1;
 }
 
 .product-visual::before { content: ""; position: absolute; width: 115px; height: 115px; border: 1px solid rgba(201,169,110,0.15); border-radius: 50%; }
