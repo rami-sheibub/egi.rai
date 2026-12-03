@@ -45,6 +45,17 @@
 
   // Интерактивный подборщик: использует только существующие позиции каталога.
   const finder=$("#scentFinder");
+  const finderToggle=$("#finderToggle");
+  const finderCollapse=$("#finderPanelContent");
+  if(finderToggle && finderCollapse) {
+    finderToggle.addEventListener("click",()=>{
+      const expanded=finderToggle.getAttribute("aria-expanded")==="true";
+      finderToggle.setAttribute("aria-expanded",String(!expanded));
+      finderToggle.setAttribute("aria-label",expanded?"Развернуть опрос":"Свернуть опрос");
+      finderCollapse.classList.toggle("is-open",!expanded);
+      finderCollapse.inert=expanded;
+    });
+  }
   if(finder && products.length) {
     const answers={gender:"Все",profile:"any",intensity:"any",occasion:"any"};
     const updateProgress=()=>{
