@@ -4015,3 +4015,19 @@ em, i { font-style: normal !important; }
     line-height: 1.2;
   }
 }
+
+
+/* Mobile catalog bottle: keep clear of the category label and prevent touch-hover lift. */
+@media (max-width: 720px) {
+  .product-visual {
+    padding-top: 18px;
+    box-sizing: border-box;
+  }
+
+  .mini-perfume,
+  .product-card:hover .mini-perfume {
+    transform: translateY(8px) rotate(-3deg) scale(0.82) !important;
+    transform-origin: center center;
+    animation: none !important;
+  }
+}
