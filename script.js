@@ -488,7 +488,7 @@ function buildProductDetails(product) {
         '<button class="scent-note-toggle" type="button" aria-expanded="false">' +
           '<span class="scent-note-level">0' + (index + 1) + '</span>' +
           '<span class="scent-note-title">' + label + '</span>' +
-          '<span class="scent-note-state">Показать</span>' +
+          '<span class="scent-note-state">Показать ноты</span>' +
         '</button>' +
         '<div class="scent-note-content" hidden><p>' + escapeHtml(value.trim().replace(/[.;,\s]+$/, "")) + '</p></div>' +
       '</section>').join("") + '</div>';
@@ -498,9 +498,9 @@ function buildProductDetails(product) {
       '<small>Точное распределение нот по этапам не указано.</small></div>';
   }
 
-  return '<div class="modal-detail-family"><span class="modal-detail-label">АРОМАТИЧЕСКОЕ СЕМЕЙСТВО</span><strong>' +
-    escapeHtml(family) + '</strong></div><div class="modal-pyramid-heading"><span class="modal-detail-label">РАСКРЫТИЕ АРОМАТА</span></div>' +
-    notesMarkup;
+  return '<section class="modal-family-card"><span class="modal-detail-label">АРОМАТИЧЕСКОЕ СЕМЕЙСТВО</span>' +
+    '<span class="modal-family-chip">' + escapeHtml(family) + '</span></section>' +
+    '<div class="modal-pyramid-heading"><span class="modal-detail-label">АРОМАТИЧЕСКАЯ ПИРАМИДА</span></div>' + notesMarkup;
 }
 
 function openProductDetails(brand, name) {
@@ -532,7 +532,7 @@ if (modalProductDetails) {
     toggle.setAttribute("aria-expanded", String(!expanded));
     if (content) content.hidden = expanded;
     const state = toggle.querySelector(".scent-note-state");
-    if (state) state.textContent = expanded ? "Показать" : "Скрыть";
+    if (state) state.textContent = expanded ? "Показать ноты" : "Скрыть ноты";
   });
 }
 
