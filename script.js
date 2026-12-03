@@ -584,6 +584,10 @@ if (grid) {
       return;
     }
 
+    // На телефонах пустая область карточки не открывает заказ.
+    // Для заказа используется только отдельная кнопка «В корзину».
+    if (window.matchMedia("(max-width: 720px)").matches) return;
+
     // --- КЛИК ПО ПЕРЕВЕРНУТОЙ КАРТОЧКЕ (ЗАКРЫВАЕМ) ---
     if (card.classList.contains("flipped")) {
       card.classList.remove("flipped");
