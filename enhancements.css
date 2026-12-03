@@ -584,3 +584,71 @@ html.light-theme .finder-toggle:hover {
   transform: translateY(-60%) rotate(45deg);
 }
 #genderFilter .custom-select-option.selected::after { opacity: 1; }
+
+
+/* Категории: компактный список с круглыми переключателями, удобный для касания. */
+#genderFilter .custom-select-options {
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#genderFilter .custom-select-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 9px 12px 9px 39px;
+  border-radius: 9px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  cursor: pointer;
+}
+#genderFilter .custom-select-option::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+}
+#genderFilter .custom-select-option::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 5px;
+  height: 8px;
+  border: solid #17130d;
+  border-width: 0 1.7px 1.7px 0;
+  transform: translateY(-63%) rotate(45deg);
+  opacity: 0;
+}
+#genderFilter .custom-select-option.selected::before {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+#genderFilter .custom-select-option.selected::after { opacity: 1; }
+#genderFilter .custom-select-option:hover { background: rgba(201,169,110,.14); }
+html.light-theme #genderFilter .custom-select-option:hover { background: rgba(176,125,30,.12); }
+@media (max-width: 768px) {
+  #genderFilter { width: 100%; min-width: 0; }
+  #genderFilter .custom-select-trigger { min-height: 46px; padding: 12px 16px; }
+  #genderFilter .custom-select-options {
+    max-height: min(48vh, 300px);
+    padding: 8px;
+    z-index: 150;
+  }
+  #genderFilter .custom-select-option {
+    min-height: 46px;
+    padding-left: 42px;
+    font-size: 14px;
+  }
+  #genderFilter .custom-select-option::before { left: 14px; width: 16px; height: 16px; }
+  #genderFilter .custom-select-option::after { left: 20px; }
+}
