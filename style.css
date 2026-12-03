@@ -1291,32 +1291,6 @@ html.light-theme .card-back {
 }
 .card-back h4 { font-family: "DM Sans", sans-serif; color: var(--gold); font-size: 18px; margin-bottom: 15px; }
 .card-back p { font-size: 13px; color: var(--muted); line-height: 1.6; }
-.btn-info {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(20,17,14,0.8);
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 10;
-  transition: all 0.2s;
-  padding: 0; /* Убираем внутренние отступы для SVG */
-}
-html.light-theme .btn-info { background: rgba(242, 220, 176, 0.85); }
-.btn-info:hover { background: var(--gold); color: #000; }
-html.light-theme .btn-info:hover { color: #fdf6e3; }
-
-/* Центрируем SVG внутри кнопки */
-.btn-info svg {
-  display: block;
-}
 /* Категория + шарик слева вверху карточки */
 .product-category-wrap {
   position: absolute;
@@ -3801,8 +3775,7 @@ html.light-theme .btn-more {
 }
 
 /* Стили для кнопок */
-.card-actions-menu .btn-fav, 
-.card-actions-menu .btn-info {
+.card-actions-menu .btn-fav {
   position: static !important; /* Убиваем любые старые absolute */
   width: 28px !important;
   height: 28px !important;
@@ -3820,19 +3793,16 @@ html.light-theme .btn-more {
   flex-shrink: 0;
   margin: 0 !important; /* Убиваем старые отступы */
 }
-html.light-theme .card-actions-menu .btn-fav, 
-html.light-theme .card-actions-menu .btn-info {
+html.light-theme .card-actions-menu .btn-fav {
   background: rgba(242, 220, 176, 0.85) !important;
 }
 
 .card-actions-menu .btn-fav:hover, 
-.card-actions-menu .btn-info:hover, 
 .btn-more:hover {
   background: var(--gold) !important;
   color: #000 !important;
 }
 html.light-theme .card-actions-menu .btn-fav:hover, 
-html.light-theme .card-actions-menu .btn-info:hover, 
 html.light-theme .btn-more:hover {
   color: #fdf6e3 !important;
 }
