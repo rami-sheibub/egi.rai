@@ -413,6 +413,7 @@ if (genderFilter) {
     });
   };
   genderOptions.addEventListener("click", e => {
+    e.stopPropagation();
     const option = e.target.closest(".custom-select-option");
     if (!option) return;
     const value = option.dataset.value;
