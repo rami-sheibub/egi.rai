@@ -328,7 +328,7 @@ const familyIcons = {
               </button>
               
               <!-- Кнопка лупы (Узнать ноты) -->
-              <button class="btn-info" title="Узнать ноты">
+              <button class="btn-info" title="Подробнее об аромате">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -358,18 +358,6 @@ const familyIcons = {
             <div class="product-type">Масляный аромат</div>
             <button class="card-add-btn" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name)}">В корзину</button>
           </div>
-        </div>
-
-        <div class="card-back">
-          <h4>${escapeHtml(item.name)}</h4>
-          <div class="card-notes">
-            <p>${escapeHtml(notes)}</p>
-          </div>
-          <div class="card-family">
-            <span class="card-family-dot" style="background: ${accentColor};"></span>
-            <span>${familyName}</span>
-          </div>
-          <button class="card-legend-btn" type="button">Что означают цвета?</button>
         </div>
 
       </div>
