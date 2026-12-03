@@ -240,17 +240,6 @@ html { scroll-behavior:smooth; }
     font-size: 8px;
     letter-spacing: .6px;
   }
-  .finder-toggle {
-    background: linear-gradient(135deg, #f0dfbd 0%, #dfc28d 100%);
-    border-color: #ead5aa;
-    color: #342515;
-    box-shadow: 0 4px 13px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.55);
-  }
-  .finder-toggle:hover,
-  .finder-toggle:focus-visible {
-    background: linear-gradient(135deg, #f6e8cc 0%, #e8d0a5 100%);
-    color: #342515;
-  }
 }
 
 /* A short, contained response when a miniature bottle is pressed. */
