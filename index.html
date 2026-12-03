@@ -26,6 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="enhancements.css">
 </head>
 <body>
   
@@ -113,6 +114,62 @@
         <div class="art-caption"><span>01 / SIGNATURE</span><span>EAU DE PARFUM</span></div>
         <div class="floating-note note-a">✦ <span>Твой характер.<br>Твой аромат.</span></div>
         <div class="floating-note note-b">EST. WITH LOVE</div>
+      </div>
+    </section>
+
+
+    <section class="scent-finder section" id="scentFinder">
+      <div class="finder-intro">
+        <p class="eyebrow">ВАШ АРОМАТ — ВАШИ ПРАВИЛА</p>
+        <h2>Найдём <em>ваш аромат</em></h2>
+        <p>Ответьте на четыре коротких вопроса. Мы подберём варианты из существующего каталога EGI.RAI.</p>
+      </div>
+      <div class="finder-panel">
+        <div class="finder-progress"><span id="finderProgress"></span></div>
+        <div class="finder-step">
+          <span class="finder-step-number">01</span>
+          <div><h3>Для кого выбираем?</h3><div class="finder-options" data-question="gender">
+            <button type="button" class="finder-option is-selected" data-value="Все">Не ограничиваюсь</button>
+            <button type="button" class="finder-option" data-value="Мужские">Мужской</button>
+            <button type="button" class="finder-option" data-value="Женские">Женский</button>
+            <button type="button" class="finder-option" data-value="Унисекс">Унисекс</button>
+          </div></div>
+        </div>
+        <div class="finder-step">
+          <span class="finder-step-number">02</span>
+          <div><h3>Какое настроение ближе?</h3><div class="finder-options" data-question="profile">
+            <button type="button" class="finder-option is-selected" data-value="any">Пока не знаю</button>
+            <button type="button" class="finder-option" data-value="fresh">Свежесть и чистота</button>
+            <button type="button" class="finder-option" data-value="sweet">Сладость и тепло</button>
+            <button type="button" class="finder-option" data-value="woody">Древесина и глубина</button>
+            <button type="button" class="finder-option" data-value="floral">Цветы и лёгкость</button>
+          </div></div>
+        </div>
+        <div class="finder-step">
+          <span class="finder-step-number">03</span>
+          <div><h3>Насколько насыщенным должен быть аромат?</h3><div class="finder-options" data-question="intensity">
+            <button type="button" class="finder-option is-selected" data-value="any">На ваш вкус</button>
+            <button type="button" class="finder-option" data-value="light">Лёгкий и ненавязчивый</button>
+            <button type="button" class="finder-option" data-value="rich">Выразительный и заметный</button>
+          </div></div>
+        </div>
+        <div class="finder-step">
+          <span class="finder-step-number">04</span>
+          <div><h3>Когда планируете его носить?</h3><div class="finder-options" data-question="occasion">
+            <button type="button" class="finder-option is-selected" data-value="any">В любое время</button>
+            <button type="button" class="finder-option" data-value="day">Каждый день</button>
+            <button type="button" class="finder-option" data-value="evening">Вечером и по особому поводу</button>
+          </div></div>
+        </div>
+        <div class="finder-footer">
+          <span>Подбор основан на ароматических семействах и описаниях каталога.</span>
+          <button type="button" class="button button-gold" id="findMyScent">Подобрать аромат <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="finder-results" id="finderResults" aria-live="polite" hidden>
+        <div class="finder-results-heading"><p class="eyebrow">ВАША ПОДБОРКА</p><h3>Возможно, это <em>оно</em></h3></div>
+        <div class="finder-result-grid" id="finderResultGrid"></div>
+        <button type="button" class="finder-reset" id="finderReset">Изменить ответы</button>
       </div>
     </section>
 
@@ -555,5 +612,6 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="enhancements.js"></script>
 </body>
 </html>
