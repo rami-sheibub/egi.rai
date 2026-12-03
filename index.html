@@ -120,11 +120,18 @@
 
     <section class="scent-finder section" id="scentFinder">
       <div class="finder-intro">
-        <p class="eyebrow">ВАШ АРОМАТ — ВАШИ ПРАВИЛА</p>
-        <h2>Найдём <em>ваш аромат</em></h2>
-        <p>Ответьте на четыре коротких вопроса. Мы подберём варианты из существующего каталога EGI.RAI.</p>
+        <div class="finder-intro-copy">
+          <p class="eyebrow">ВАШ АРОМАТ — ВАШИ ПРАВИЛА</p>
+          <h2>Найдём <em>ваш аромат</em></h2>
+          <p>Ответьте на четыре коротких вопроса. Мы подберём варианты из существующего каталога EGI.RAI.</p>
+        </div>
+        <button class="finder-toggle" id="finderToggle" type="button" aria-expanded="false" aria-controls="finderPanelContent" aria-label="Развернуть опрос">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
       </div>
-      <div class="finder-panel">
+      <div class="finder-collapse" id="finderPanelContent" inert>
+        <div class="finder-collapse-inner">
+          <div class="finder-panel">
         <div class="finder-progress"><span id="finderProgress"></span></div>
         <div class="finder-step">
           <span class="finder-step-number">01</span>
@@ -164,6 +171,7 @@
         <div class="finder-footer">
           <span>Подбор основан на ароматических семействах и описаниях каталога.</span>
           <button type="button" class="button button-gold" id="findMyScent">Подобрать аромат <span aria-hidden="true">↗</span></button>
+          </div>
         </div>
       </div>
       <div class="finder-results" id="finderResults" aria-live="polite" hidden>
