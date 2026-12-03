@@ -59,7 +59,7 @@
     });
   }
   if(finder && products.length) {
-    const answers={gender:"Все",profile:"any",intensity:"any",occasion:"any"};
+    const answers={gender:"Все",profile:"any",intensity:"any"};
     const updateProgress=()=>{
       const count=Object.entries(answers).filter(([k,v])=>v!=="any" && !(k==="gender"&&v==="Все")).length;
       $("#finderProgress").style.width=(count/3*100)+"%";
@@ -83,8 +83,6 @@
       if(answers.profile==="floral" && ["floral","fruity"].includes(f))score+=5;
       if(answers.intensity==="light" && ["fresh","floral","fruity"].includes(f))score+=3;
       if(answers.intensity==="rich" && ["amber","gourmand","leather","woody"].includes(f))score+=3;
-      if(answers.occasion==="day" && ["fresh","floral","woody"].includes(f))score+=2;
-      if(answers.occasion==="evening" && ["amber","gourmand","leather","fruity"].includes(f))score+=2;
       return score;
     };
     $("#findMyScent").addEventListener("click",()=>{
@@ -108,8 +106,8 @@
       $("#catalog")?.scrollIntoView({behavior:"smooth",block:"start"});
     });
     $("#finderReset").addEventListener("click",()=>{
-      Object.assign(answers,{gender:"Все",profile:"any",intensity:"any",occasion:"any"});
-      $$(".finder-option",finder).forEach(b=>b.classList.toggle("is-selected",b.dataset.value===({gender:"Все",profile:"any",intensity:"any",occasion:"any"}[b.closest("[data-question]")?.dataset.question])));
+      Object.assign(answers,{gender:"Все",profile:"any",intensity:"any"});
+      $$(".finder-option",finder).forEach(b=>b.classList.toggle("is-selected",b.dataset.value===({gender:"Все",profile:"any",intensity:"any"}[b.closest("[data-question]")?.dataset.question])));
       $("#finderResults").hidden=true;updateProgress();
       finder.scrollIntoView({behavior:"smooth",block:"start"});
     });
