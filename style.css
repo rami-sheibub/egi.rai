@@ -2390,6 +2390,49 @@ html.light-theme .modal-content {
   flex-shrink: 0;
 }
 
+
+/* Избранное в карточке аромата */
+.modal-favorite-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 38px;
+  margin: 10px 0 14px;
+  padding: 8px 13px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold-light);
+  font: 500 12px/1.2 "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.modal-favorite-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+.modal-favorite-btn:hover,
+.modal-favorite-btn.is-favorite {
+  background: rgba(201, 169, 110, .14);
+  color: var(--gold-light);
+}
+html.light-theme .modal-favorite-btn {
+  color: #8a5a12;
+}
+html.light-theme .modal-favorite-btn:hover,
+html.light-theme .modal-favorite-btn.is-favorite {
+  background: rgba(138, 90, 18, .08);
+  color: #8a5a12;
+}
+
 .modal-close {
   position: absolute;
   top: 12px;
@@ -3624,19 +3667,6 @@ html.light-theme .share-btn-text:hover {
   background: rgba(138, 90, 18, 0.05);
 }
 
-/* Кнопка сердечка на карточке */
-.btn-fav:hover {
-  background: var(--gold) !important;
-  color: #0d0b0a !important;
-  transform: scale(1.1);
-}
-html.light-theme .btn-fav {
-  background: rgba(242, 220, 176, 0.85) !important;
-}
-html.light-theme .btn-fav:hover {
-  color: #fdf6e3 !important;
-}
-
 /* Кнопка избранного (плавающая) — в стиле корзины */
 .fav-btn {
   /* Наследует стили от .cart-btn, мы просто дублируем их для надежности */
@@ -3739,133 +3769,6 @@ html.light-theme .matrix-orb {
 /* Иконки в светлой теме — усиливаем тень, чтобы не сливались с кремовым */
 html.light-theme .matrix-orb-icon {
   filter: drop-shadow(0 2px 3px rgba(60, 40, 10, 0.35));
-}
-
-/* --- ДЕЙСТВИЯ НА КАРТОЧКЕ (ИЗБРАННОЕ / ЛУПА) --- */
-.card-actions-wrap {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 20;
-}
-
-/* Кнопка с тремя точками */
-.btn-more {
-  display: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(20,17,14,0.85) !important;
-  border: 1px solid var(--gold) !important;
-  color: var(--gold) !important;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-}
-html.light-theme .btn-more {
-  background: rgba(242, 220, 176, 0.85) !important;
-}
-
-/* Контейнер для кнопок */
-.card-actions-menu {
-  display: flex !important; /* Жестко флекс */
-  gap: 10px !important;     /* Жесткий отступ */
-  align-items: center;
-}
-
-/* Стили для кнопок */
-.card-actions-menu .btn-fav {
-  position: static !important; /* Убиваем любые старые absolute */
-  width: 28px !important;
-  height: 28px !important;
-  min-width: 28px !important;
-  border-radius: 50% !important;
-  background: rgba(20,17,14,0.85) !important;
-  border: 1px solid var(--gold) !important;
-  color: var(--gold) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer;
-  padding: 0 !important;
-  transition: all 0.2s;
-  flex-shrink: 0;
-  margin: 0 !important; /* Убиваем старые отступы */
-}
-html.light-theme .card-actions-menu .btn-fav {
-  background: rgba(242, 220, 176, 0.85) !important;
-}
-
-.card-actions-menu .btn-fav:hover, 
-.btn-more:hover {
-  background: var(--gold) !important;
-  color: #000 !important;
-}
-html.light-theme .card-actions-menu .btn-fav:hover, 
-html.light-theme .btn-more:hover {
-  color: #fdf6e3 !important;
-}
-
-/* --- ПОВЕДЕНИЕ НА КОМПЬЮТЕРЕ (ПК) --- */
-@media (min-width: 721px) {
-  .btn-more { display: none !important; }
-  
-  .card-actions-menu {
-    opacity: 1;
-    visibility: visible;
-    flex-direction: row; /* В строку */
-  }
-  
-  .card-actions-menu .btn-fav {
-    opacity: 0;
-    transform: scale(0.8);
-    pointer-events: none;
-    transition: opacity 0.2s, transform 0.2s;
-  }
-
-  .product-card:hover .card-actions-menu .btn-fav {
-    opacity: 1;
-    transform: scale(1);
-    pointer-events: auto;
-  }
-}
-
-/* --- ПОВЕДЕНИЕ НА ТЕЛЕФОНЕ (МОБИЛКИ) --- */
-@media (max-width: 720px) {
-  .btn-more {
-    display: flex !important;
-  }
-  
-  /* Выпадающее меню */
-  .card-actions-menu {
-    position: absolute !important;
-    top: 36px !important; /* Чуть ниже кнопки */
-    right: 0 !important;
-    background: var(--dark) !important;
-    border: 1px solid var(--gold) !important;
-    border-radius: 10px !important;
-    padding: 8px !important;
-    
-    display: flex !important;
-    flex-direction: column !important; /* Строго в колонку */
-    gap: 10px !important;
-    
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-    z-index: 30;
-  }
-  html.light-theme .card-actions-menu {
-    background: #fdfaf3 !important;
-  }
-
-  .card-actions-wrap.open .card-actions-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
 }
 
 /* --- КРАСИВЫЙ БЛОК ДОКУМЕНТОВ В ПОДВАЛЕ --- */
