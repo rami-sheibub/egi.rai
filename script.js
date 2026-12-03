@@ -307,7 +307,7 @@ const familyIcons = {
         
         <div class="card-front">
           <span class="card-accent" style="background: ${accentColor};"></span>
-          <!-- Контейнер для действий (избранное, лупа) -->
+          <!-- Контейнер для избранного -->
           <div class="card-actions-wrap">
             <!-- Кнопка для мобильных (3 точки) -->
             <button class="btn-more" title="Действия">
@@ -327,13 +327,6 @@ const familyIcons = {
                 </svg>
               </button>
               
-              <!-- Кнопка лупы (Узнать ноты) -->
-              <button class="btn-info" title="Подробнее об аромате">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </button>
             </div>
           </div>
           <div class="product-visual">
