@@ -51,7 +51,9 @@
     finderToggle.addEventListener("click",()=>{
       const expanded=finderToggle.getAttribute("aria-expanded")==="true";
       finderToggle.setAttribute("aria-expanded",String(!expanded));
-      finderToggle.setAttribute("aria-label",expanded?"Развернуть опрос":"Свернуть опрос");
+      finderToggle.setAttribute("aria-label",expanded?"Открыть опрос":"Свернуть опрос");
+      const toggleLabel=finderToggle.querySelector(".finder-toggle-label");
+      if(toggleLabel)toggleLabel.textContent=expanded?"Открыть опрос":"Свернуть опрос";
       finderCollapse.classList.toggle("is-open",!expanded);
       finderCollapse.inert=expanded;
     });
