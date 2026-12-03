@@ -265,3 +265,13 @@ html.light-theme .finder-toggle:hover {
   border-color: #a9782f;
   color: #684515;
 }
+
+
+/* Scent finder results: consistent upright typography without decorative symbols. */
+.finder-result,
+.finder-result * {
+  font-style: normal !important;
+}
+.finder-result button {
+  font-family: inherit;
+}
