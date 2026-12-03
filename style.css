@@ -1704,7 +1704,7 @@ html.light-theme .vol-row span { color: var(--gold); background: var(--paper); }
 .contact-copy { flex: 1; width: 100%; }
 .contact-copy h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.15; margin-bottom: 20px; }
 .contact-copy p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 10px; }
-.contact-note { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 5px; }
+.contact-note { font-size: 12px; color: var(--muted); font-style: normal; margin-top: 5px; }
 
 /* ПОДВАЛ */
 .footer-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 22px; flex-wrap: wrap; }
@@ -1817,7 +1817,7 @@ html.light-theme .modal-form input, html.light-theme .modal-form select, html.li
 .modal-form input:hover, .modal-form select:hover, #cartFormWrapper input:hover { border-color: rgba(201, 169, 110, 0.5); }
 .modal-form input:focus, .modal-form select:focus, #cartFormWrapper input:focus { border-color: var(--gold); box-shadow: 0 0 12px rgba(201, 169, 110, 0.2); }
 html.light-theme .modal-form input:focus, html.light-theme .modal-form select:focus, html.light-theme #cartFormWrapper input:focus { box-shadow: 0 0 12px rgba(176, 125, 30, 0.3); }
-.modal-form input::placeholder, #cartFormWrapper input::placeholder { color: var(--muted); font-style: italic; }
+.modal-form input::placeholder, #cartFormWrapper input::placeholder { color: var(--muted); font-style: normal; }
 
 select { color-scheme: dark; background-color: var(--paper) !important; color: var(--ink) !important; }
 html.light-theme select { color-scheme: light; background-color: #fdfaf3 !important; }
@@ -3301,7 +3301,7 @@ html.light-theme .delivery-info-tooltip {
 .delivery-info-note {
   font-size: 11px !important;
   color: var(--muted) !important;
-  font-style: italic;
+  font-style: normal;
   border-top: 1px solid var(--line);
   padding-top: 10px;
   margin-top: 10px !important;
@@ -3968,5 +3968,28 @@ html.light-theme .footer-doc-link:hover {
   /* Можно еще добавить легкий эффект нажатия, чтобы было видно, что это кнопки */
   .footer-doc-link:active {
     transform: scale(0.95);
+  }
+}
+
+
+/* EGI.RAI wordmark: the name is the only brand signature in the logo. */
+.logo { font-size: 22px; }
+.logo-name { display: block; font-size: inherit; line-height: 1; letter-spacing: 1.5px; }
+@media (max-width: 760px) {
+  .logo { font-size: 18px; }
+}
+@media (max-width: 390px) {
+  .logo { font-size: 16px; }
+}
+
+/* No italic typography in the site interface. */
+em, i { font-style: normal !important; }
+
+/* iOS Safari zooms focused inputs when their text is smaller than 16px. */
+@media (max-width: 760px) {
+  .search input,
+  .search input[type="search"] {
+    font-size: 16px !important;
+    line-height: 1.35;
   }
 }
