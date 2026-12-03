@@ -62,7 +62,7 @@
     const answers={gender:"Все",profile:"any",intensity:"any",occasion:"any"};
     const updateProgress=()=>{
       const count=Object.entries(answers).filter(([k,v])=>v!=="any" && !(k==="gender"&&v==="Все")).length;
-      $("#finderProgress").style.width=Math.max(25,count*25)+"%";
+      $("#finderProgress").style.width=(count/3*100)+"%";
     };
     finder.addEventListener("click",e=>{
       const option=e.target.closest(".finder-option");
