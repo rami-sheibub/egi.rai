@@ -499,121 +499,104 @@ setupCustomSelect(modalVolume, () => {
   // значение читается напрямую через data-value при добавлении в корзину
 });
 
+
 let currentProduct = { brand: "", name: "" };
+const modalProductDetails = document.getElementById("modalProductDetails");
+
+function buildProductDetails(product) {
+  if (!product) return "";
+  const notes = String(product.notes || "").trim();
+  const family = familyNames[product.family] || "Аромат";
+  const upper = notes.match(/Верхние(?:\s+ноты)?\s*:\s*([\s\S]*?)(?=\s*(?:Средние(?:\s+ноты)?|Ноты\s+сердца|Базовые(?:\s+ноты)?)\s*:|$)/i);
+  const heart = notes.match(/(?:Средние(?:\s+ноты)?|Ноты\s+сердца)\s*:\s*([\s\S]*?)(?=\s*Базовые(?:\s+ноты)?\s*:|$)/i);
+  const base = notes.match(/Базовые(?:\s+ноты)?\s*:\s*([\s\S]*?)$/i);
+  const sections = [
+    ["Верхние ноты", upper && upper[1]],
+    ["Ноты сердца", heart && heart[1]],
+    ["Базовые ноты", base && base[1]]
+  ].filter(([, value]) => value && value.trim());
+
+  let notesMarkup = "";
+  if (sections.length) {
+    notesMarkup = '<div class="scent-pyramid" aria-label="Ароматическая пирамида">' +
+      sections.map(([label, value], index) => '<section class="scent-pyramid-item">' +
+        '<button class="scent-note-toggle" type="button" aria-expanded="false">' +
+          '<span class="scent-note-level">0' + (index + 1) + '</span>' +
+          '<span class="scent-note-title">' + label + '</span>' +
+          '<span class="scent-note-state">Показать</span>' +
+        '</button>' +
+        '<div class="scent-note-content" hidden><p>' + escapeHtml(value.trim().replace(/[.;,\s]+$/, "")) + '</p></div>' +
+      '</section>').join("") + '</div>';
+  } else {
+    notesMarkup = '<div class="modal-note-summary"><span class="modal-detail-label">НОТЫ И ХАРАКТЕР</span><p>' +
+      escapeHtml(notes || "Описание аромата пока не добавлено.") + '</p>' +
+      '<small>Точное распределение нот по этапам не указано.</small></div>';
+  }
+
+  return '<div class="modal-detail-family"><span class="modal-detail-label">АРОМАТИЧЕСКОЕ СЕМЕЙСТВО</span><strong>' +
+    escapeHtml(family) + '</strong></div><div class="modal-pyramid-heading"><span class="modal-detail-label">РАСКРЫТИЕ АРОМАТА</span></div>' +
+    notesMarkup;
+}
+
+function openProductDetails(brand, name) {
+  const product = allProducts.find(item => item.brand === brand && item.name === name);
+  currentProduct = { brand, name };
+  if (modalProductName) modalProductName.textContent = name;
+  if (modalProductBrand) modalProductBrand.textContent = brand;
+  if (modalProductDetails) modalProductDetails.innerHTML = buildProductDetails(product);
+  if (modalVolume) {
+    modalVolume.setAttribute("data-value", "5");
+    const volLabel = modalVolume.querySelector(".custom-select-label");
+    if (volLabel) volLabel.textContent = "5 мл — 500 ₽";
+    modalVolume.querySelectorAll(".custom-select-option").forEach(option => {
+      option.classList.toggle("selected", option.getAttribute("data-value") === "5");
+    });
+    modalVolume.classList.remove("open");
+  }
+  openModalEl(modal);
+}
+
 
 if (grid) {
   grid.addEventListener("click", (e) => {
-
-    // --- ЛОГИКА ДЛЯ 3 ТОЧЕК НА МОБИЛКАХ ---
     const moreBtn = e.target.closest(".btn-more");
     if (moreBtn) {
       e.stopPropagation();
       const wrap = moreBtn.closest(".card-actions-wrap");
-      
-      // Закрываем все другие открытые меню
       document.querySelectorAll(".card-actions-wrap.open").forEach(el => {
         if (el !== wrap) el.classList.remove("open");
       });
-      
-      // Переключаем текущее
       wrap.classList.toggle("open");
-      return; // Выходим
+      return;
     }
 
-    // Закрываем меню, если кликнули мимо него или на одну из кнопок внутри
     document.querySelectorAll(".card-actions-wrap.open").forEach(el => el.classList.remove("open"));
-
     const card = e.target.closest(".product-card");
     if (!card) return;
 
-    // --- СЕРДЕЧКО (ИЗБРАННОЕ) ---
     if (e.target.closest(".btn-fav")) {
       e.stopPropagation();
       const btn = e.target.closest(".btn-fav");
       const fBrand = btn.getAttribute("data-brand");
       const fName = btn.getAttribute("data-name");
-      
       const index = favorites.findIndex(f => f.name === fName && f.brand === fBrand);
-      
-      if (index === -1) {
-        favorites.push({ brand: fBrand, name: fName });
-      } else {
-        favorites.splice(index, 1);
-      }
-      
+      if (index === -1) favorites.push({ brand: fBrand, name: fName });
+      else favorites.splice(index, 1);
       localStorage.setItem("egi_favorites", JSON.stringify(favorites));
       updateFavUI();
-      renderProducts(); // Перерисовываем, чтобы сердечко закрасилось/раззакрасилось
+      renderProducts();
       return;
     }
 
-    // --- ЛУПА (УЗНАТЬ НОТЫ) ---
-    if (e.target.closest(".btn-info")) {
-      e.stopPropagation(); 
-      card.classList.add("flipped");
-      return;
-    }
-
-    // --- КНОПКА "В КОРЗИНУ" (НА ЛИЦЕВОЙ СТОРОНЕ) ---
-    if (e.target.closest(".card-add-btn")) {
-      e.stopPropagation();
-      currentProduct.brand = card.getAttribute("data-brand");
-      currentProduct.name = card.getAttribute("data-name");
-      modalProductName.textContent = currentProduct.name;
-      modalProductBrand.textContent = currentProduct.brand;
-      if (modalVolume) {
-        modalVolume.setAttribute("data-value", "5");
-        const volLabel = modalVolume.querySelector(".custom-select-label");
-        if (volLabel) volLabel.textContent = "5 мл — 500 ₽";
-        modalVolume.querySelectorAll(".custom-select-option").forEach(o => {
-          o.classList.toggle("selected", o.getAttribute("data-value") === "5");
-        });
-        modalVolume.classList.remove("open");
-      }
-      openModalEl(modal);
-      return;
-    }
-
-    // --- КНОПКА "ЧТО ОЗНАЧАЮТ ЦВЕТА" (НА ОБОРОТЕ) ---
     if (e.target.closest(".card-legend-btn")) {
       e.stopPropagation();
-      const legend = document.getElementById("colorLegend");
-      if (legend) {
-        legend.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      document.getElementById("colorLegend")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
-    // На обратной стороне карточки касание возвращает её на лицевую.
-    // Обработчики кнопок выше выполняются отдельно и не запускают переворот.
-    if (card.classList.contains("flipped")) {
-      card.classList.remove("flipped");
-      return;
-    }
-
-    // На телефонах лицевая сторона не открывает заказ по обычному касанию.
-    // Для заказа используется только отдельная кнопка «В корзину».
-    if (window.matchMedia("(max-width: 720px)").matches) return;
-
-    // --- КЛИК ПО ЛИЦЕВОЙ СТОРОНЕ (ОТКРЫВАЕМ МОДАЛКУ) ---
-    currentProduct.brand = card.getAttribute("data-brand");
-    currentProduct.name = card.getAttribute("data-name");
-    
-    modalProductName.textContent = currentProduct.name;
-    modalProductBrand.textContent = currentProduct.brand;
-
-    // Сброс объёма на 5 мл
-    if (modalVolume) {
-      modalVolume.setAttribute("data-value", "5");
-      const volLabel = modalVolume.querySelector(".custom-select-label");
-      if (volLabel) volLabel.textContent = "5 мл — 500 ₽";
-      modalVolume.querySelectorAll(".custom-select-option").forEach(o => {
-        o.classList.toggle("selected", o.getAttribute("data-value") === "5");
-      });
-      modalVolume.classList.remove("open");
-    }
-    
-    openModalEl(modal);
+    e.preventDefault();
+    e.stopPropagation();
+    openProductDetails(card.getAttribute("data-brand"), card.getAttribute("data-name"));
   });
 }
 function closeModal() {
