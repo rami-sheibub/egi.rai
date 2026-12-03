@@ -536,3 +536,41 @@ html.light-theme .finder-toggle:hover {
   #orderModal .scent-note-state { min-width: 92px; padding: 0 8px; font-size: 9px; }
   #orderModal .scent-note-content { padding-left: 48px; }
 }
+
+
+/* Compact note chips inside the product details modal. */
+#orderModal .scent-note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 7px;
+  max-width: 100%;
+}
+#orderModal .scent-note-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 1px solid rgba(201,169,110,.38);
+  border-radius: 999px;
+  background: var(--eri-gold-soft);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#orderModal .scent-note-content { min-width: 0; }
+@media (max-width: 520px) {
+  #orderModal .scent-note-tags { gap: 6px; }
+  #orderModal .scent-note-tag {
+    min-height: 26px;
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+  #orderModal .scent-note-content { padding: 0 9px 13px 48px; }
+}
