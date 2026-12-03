@@ -1184,7 +1184,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const productBrand = document.getElementById("modalProductBrand").textContent;
       
       // Ссылка на главную страницу каталога (можно сделать глубже, если нужно)
-      const shareUrlObject = new URL(window.location.href);\n      shareUrlObject.searchParams.set("brand", productBrand);\n      shareUrlObject.searchParams.set("aroma", productName);\n      shareUrlObject.hash = "";\n      const shareUrl = shareUrlObject.toString();
+      const shareUrlObject = new URL(window.location.href);
+      shareUrlObject.searchParams.set("brand", productBrand);
+      shareUrlObject.searchParams.set("aroma", productName);
+      shareUrlObject.hash = "";
+      const shareUrl = shareUrlObject.toString();
       
       const shareText = `Посмотри этот аромат в EGI.RAI: ${productBrand} — ${productName}`;
 
