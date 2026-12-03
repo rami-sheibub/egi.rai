@@ -490,7 +490,9 @@ function buildProductDetails(product) {
           '<span class="scent-note-title">' + label + '</span>' +
           '<span class="scent-note-state">Показать ноты</span>' +
         '</button>' +
-        '<div class="scent-note-content" hidden><p>' + escapeHtml(value.trim().replace(/[.;,\s]+$/, "")) + '</p></div>' +
+        '<div class="scent-note-content" hidden><div class="scent-note-tags" aria-label="' + label + '">' +
+          value.trim().replace(/[.;\\s]+$/, "").split(/[,،;]+/).map(note => note.trim()).filter(Boolean).map(note => '<span class="scent-note-tag">' + escapeHtml(note) + '</span>').join("") +
+        '</div></div>' +
       '</section>').join("") + '</div>';
   } else {
     notesMarkup = '<div class="modal-note-summary"><span class="modal-detail-label">НОТЫ И ХАРАКТЕР</span><p>' +
