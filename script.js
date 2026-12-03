@@ -547,6 +547,13 @@ if (grid) {
       return;
     }
 
+    // На сенсорных устройствах карточка не должна открываться от случайного касания при прокрутке.
+    // Подробности открываются только явным нажатием на кнопку.
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches &&
+        !e.target.closest(".card-add-btn")) {
+      return;
+    }
+
     e.preventDefault();
     e.stopPropagation();
     openProductDetails(card.getAttribute("data-brand"), card.getAttribute("data-name"));
