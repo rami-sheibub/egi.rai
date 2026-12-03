@@ -178,7 +178,7 @@ const originalParentOfBtn = expandWrapper ? expandWrapper.parentNode : null;
 const toTop = document.getElementById("toTop");
 const scrollIcon = document.getElementById("scrollIcon");
 
-let activeGender = "Все";
+let activeGender = [];
 let activeBrand = "Все";
 let activeFamily = "Все"; // <-- добавили фильтр по семейству
 let currentLimit = 12;
@@ -218,7 +218,7 @@ function closeModalEl(el) {
 function updateBrandOptions() {
   if (!brandFilter) return;
   const currentSelected = activeBrand;
-  const availableProducts = allProducts.filter(p => activeGender === "Все" || p.category === activeGender);
+  const availableProducts = allProducts.filter(p => activeGender.length === 0 || activeGender.includes(p.category));
   const brands = [...new Set(availableProducts.map(p => p.brand))].sort((a, b) => a.localeCompare(b, 'ru'));
   
   const optionsList = brandFilter.querySelector(".custom-select-options");
@@ -261,7 +261,7 @@ function renderProducts() {
   const query = searchInput.value.trim().toLowerCase();
   
   const products = allProducts.filter(item => {
-    const matchGender = activeGender === "Все" || item.category === activeGender;
+    const matchGender = activeGender.length === 0 || activeGender.includes(item.category);
     const matchBrand = activeBrand === "Все" || item.brand === activeBrand;
     const matchFamily = activeFamily === "Все" || item.family === activeFamily; // <-- фильтр по семейству
     const matchQuery = (`${item.brand} ${item.name}`).toLowerCase().includes(query);
@@ -398,12 +398,34 @@ document.addEventListener("click", () => {
   document.querySelectorAll(".custom-select.open").forEach(el => el.classList.remove("open"));
 });
 
-setupCustomSelect(genderFilter, (value) => {
-  activeGender = value;
-  currentLimit = 12;
-  updateBrandOptions();
-  renderProducts();
-});
+if (genderFilter) {
+  const genderLabel = genderFilter.querySelector(".custom-select-label");
+  const genderOptions = genderFilter.querySelector(".custom-select-options");
+  const updateGenderLabel = () => {
+    genderLabel.textContent = activeGender.length
+      ? activeGender.length === 1 ? activeGender[0] : "Выбрано: " + activeGender.length
+      : "Все категории";
+    genderFilter.setAttribute("data-value", activeGender.join("|") || "Все");
+    genderOptions.querySelectorAll(".custom-select-option").forEach(option => {
+      option.classList.toggle("selected", option.dataset.value === "Все"
+        ? activeGender.length === 0
+        : activeGender.includes(option.dataset.value));
+    });
+  };
+  genderOptions.addEventListener("click", e => {
+    const option = e.target.closest(".custom-select-option");
+    if (!option) return;
+    const value = option.dataset.value;
+    activeGender = value === "Все" ? [] : activeGender.includes(value)
+      ? activeGender.filter(category => category !== value)
+      : [...activeGender, value];
+    updateGenderLabel();
+    currentLimit = 12;
+    updateBrandOptions();
+    renderProducts();
+  });
+  updateGenderLabel();
+}
 
 setupCustomSelect(brandFilter, (value) => {
   activeBrand = value;
@@ -524,6 +546,20 @@ function openProductDetails(brand, name) {
   openModalEl(modal);
 }
 
+
+function openSharedProductFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const brand = params.get("brand");
+  const name = params.get("aroma");
+  if (!brand || !name) return;
+  const product = allProducts.find(item => item.brand === brand && item.name === name);
+  if (product) openProductDetails(product.brand, product.name);
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", openSharedProductFromUrl, { once: true });
+} else {
+  openSharedProductFromUrl();
+}
 
 if (modalProductDetails) {
   modalProductDetails.addEventListener("click", (e) => {
@@ -1147,7 +1183,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const productBrand = document.getElementById("modalProductBrand").textContent;
       
       // Ссылка на главную страницу каталога (можно сделать глубже, если нужно)
-      const shareUrl = window.location.origin + window.location.pathname + "#catalog";
+      const shareUrlObject = new URL(window.location.href);\n      shareUrlObject.searchParams.set("brand", productBrand);\n      shareUrlObject.searchParams.set("aroma", productName);\n      shareUrlObject.hash = "";\n      const shareUrl = shareUrlObject.toString();
       
       const shareText = `Посмотри этот аромат в EGI.RAI: ${productBrand} — ${productName}`;
 
