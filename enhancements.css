@@ -574,3 +574,13 @@ html.light-theme .finder-toggle:hover {
   }
   #orderModal .scent-note-content { padding: 0 9px 13px 48px; }
 }
+
+
+/* Multi-select category filter: compact checkable options, desktop and mobile. */
+#genderFilter .custom-select-option { position: relative; padding-right: 34px; }
+#genderFilter .custom-select-option::after {
+  content: ""; position: absolute; right: 13px; top: 50%; width: 7px; height: 12px;
+  border: solid var(--gold); border-width: 0 2px 2px 0; opacity: 0;
+  transform: translateY(-60%) rotate(45deg);
+}
+#genderFilter .custom-select-option.selected::after { opacity: 1; }
