@@ -171,3 +171,95 @@ html { scroll-behavior:smooth; }
 .finder-toggle {
   align-self: center;
 }
+
+
+/* Mobile catalog alignment and bottle interaction refinement. */
+@media (max-width: 720px) {
+  .card-back {
+    padding: 15px 11px !important;
+    justify-content: center;
+    gap: 7px;
+  }
+  .card-back h4 {
+    margin: 0 0 3px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .card-back .card-notes {
+    width: 100%;
+    line-height: 1.45;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .card-back .card-notes p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .card-back .card-family {
+    margin-top: 5px;
+    font-size: 10px;
+    gap: 6px;
+  }
+  .card-back .card-legend-btn {
+    max-width: 100%;
+    margin-top: 3px;
+    padding: 7px 9px;
+    font-size: 9px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .card-front .product-info {
+    width: 100%;
+    padding: 0 8px 5px !important;
+    min-width: 0;
+  }
+  .card-front .card-add-btn {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 34px;
+    margin: 9px 0 0;
+    padding: 7px 5px;
+    box-sizing: border-box;
+    line-height: 1.2;
+    white-space: nowrap;
+    transform: none !important;
+  }
+  .product-visual {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .product-category-wrap {
+    left: 8px;
+    right: 6px;
+    max-width: calc(100% - 14px);
+    gap: 5px;
+  }
+  .product-category {
+    font-size: 8px;
+    letter-spacing: .6px;
+  }
+  .finder-toggle {
+    background: linear-gradient(135deg, #f0dfbd 0%, #dfc28d 100%);
+    border-color: #ead5aa;
+    color: #342515;
+    box-shadow: 0 4px 13px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .finder-toggle:hover,
+  .finder-toggle:focus-visible {
+    background: linear-gradient(135deg, #f6e8cc 0%, #e8d0a5 100%);
+    color: #342515;
+  }
+}
+
+/* A short, contained response when a miniature bottle is pressed. */
+@keyframes miniBottleTap {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  25% { transform: rotate(-6deg) translateY(-3px); }
+  50% { transform: rotate(1deg) translateY(1px); }
+  75% { transform: rotate(-5deg) translateY(-2px); }
+}
+.product-card:active .mini-perfume {
+  animation: miniBottleTap .48s ease-in-out;
+}
