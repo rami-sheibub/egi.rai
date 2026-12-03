@@ -401,29 +401,54 @@ document.addEventListener("click", () => {
 if (genderFilter) {
   const genderLabel = genderFilter.querySelector(".custom-select-label");
   const genderOptions = genderFilter.querySelector(".custom-select-options");
+
   const updateGenderLabel = () => {
-    genderLabel.textContent = activeGender.length
-      ? activeGender.length === 1 ? activeGender[0] : "Выбрано: " + activeGender.length
-      : "Все категории";
-    genderFilter.setAttribute("data-value", activeGender.join("|") || "Все");
+    genderLabel.textContent = activeGender.length === 0
+      ? "Все категории"
+      : activeGender.length === 1
+        ? activeGender[0]
+        : "Выбрано: " + activeGender.length;
+    genderFilter.dataset.value = activeGender.join("|") || "Все";
+
     genderOptions.querySelectorAll(".custom-select-option").forEach(option => {
-      option.classList.toggle("selected", option.dataset.value === "Все"
+      const value = option.dataset.value;
+      const selected = value === "Все"
         ? activeGender.length === 0
-        : activeGender.includes(option.dataset.value));
+        : activeGender.includes(value);
+      option.classList.toggle("selected", selected);
+      option.setAttribute("aria-checked", String(selected));
     });
   };
-  genderOptions.addEventListener("click", e => {
-    e.stopPropagation();
-    const option = e.target.closest(".custom-select-option");
+
+  const toggleGenderOption = option => {
     if (!option) return;
     const value = option.dataset.value;
-    activeGender = value === "Все" ? [] : activeGender.includes(value)
-      ? activeGender.filter(category => category !== value)
-      : [...activeGender, value];
+    if (value === "Все") {
+      activeGender = [];
+    } else {
+      activeGender = activeGender.includes(value)
+        ? activeGender.filter(category => category !== value)
+        : [...activeGender, value];
+    }
     updateGenderLabel();
     currentLimit = 12;
     updateBrandOptions();
     renderProducts();
+  };
+
+  // Не закрываем список после выбора: можно отметить несколько категорий подряд.
+  genderOptions.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleGenderOption(event.target.closest(".custom-select-option"));
+  });
+  genderOptions.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const option = event.target.closest(".custom-select-option");
+    if (!option) return;
+    event.preventDefault();
+    event.stopPropagation();
+    toggleGenderOption(option);
   });
   updateGenderLabel();
 }
