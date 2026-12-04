@@ -582,6 +582,16 @@ function buildProductDetails(product) {
   if (!product) return "";
   const notes = String(product.notes || "").trim();
   const family = familyNames[product.family] || "Аромат";
+  const familyIcons = {
+    fresh: "icon-fresh.png",
+    floral: "icon-floral.png",
+    amber: "icon-amber.png",
+    woody: "icon-woody.png",
+    gourmand: "icon-gourmand.png",
+    fruity: "icon-fruity.png",
+    leather: "icon-leather.png"
+  };
+  const familyIcon = familyIcons[product.family] || familyIcons.fresh;
   const upper = notes.match(/Верхние(?:\s+ноты)?\s*:\s*([\s\S]*?)(?=\s*(?:Средние(?:\s+ноты)?|Ноты\s+сердца|Базовые(?:\s+ноты)?)\s*:|$)/i);
   const heart = notes.match(/(?:Средние(?:\s+ноты)?|Ноты\s+сердца)\s*:\s*([\s\S]*?)(?=\s*Базовые(?:\s+ноты)?\s*:|$)/i);
   const base = notes.match(/Базовые(?:\s+ноты)?\s*:\s*([\s\S]*?)$/i);
@@ -610,7 +620,7 @@ function buildProductDetails(product) {
   }
 
   return '<section class="modal-family-card"><span class="modal-detail-label">АРОМАТИЧЕСКОЕ СЕМЕЙСТВО</span>' +
-    '<span class="modal-family-chip">' + escapeHtml(family) + '</span></section>' +
+    '<span class="modal-family-chip"><img class="modal-family-icon" src="' + familyIcon + '" alt="" aria-hidden="true"><span>' + escapeHtml(family) + '</span></span></section>' +
     '<div class="modal-pyramid-heading"><span class="modal-detail-label">АРОМАТИЧЕСКАЯ ПИРАМИДА</span></div>' + notesMarkup;
 }
 
