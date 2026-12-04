@@ -1271,7 +1271,7 @@ html.light-theme .order-field-label { color: var(--gold); }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   min-height: 150px;
   padding: 11px 18px 17px !important;
   text-align: center;
@@ -1287,7 +1287,7 @@ html.light-theme .order-field-label { color: var(--gold); }
   overflow-wrap: anywhere;
 }
 .product-name {
-  min-height: 2.45em;
+  min-height: 1.25em;
   display: flex;
   align-items: center;
   justify-content: center;
