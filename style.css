@@ -2446,6 +2446,9 @@ html.light-theme .modal-content {
   fill: none;
   stroke: currentColor;
 }
+.modal-favorite-btn.is-favorite svg path {
+  fill: currentColor;
+}
 .modal-favorite-btn:hover,
 .modal-favorite-btn.is-favorite {
   background: rgba(201, 169, 110, .14);
