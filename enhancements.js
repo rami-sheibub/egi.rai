@@ -88,22 +88,24 @@
     $("#findMyScent").addEventListener("click",()=>{
       const ranked=products.map((p,i)=>({...p,_score:scoreProduct(p),_i:i}))
         .filter(p=>p._score>=0).sort((a,b)=>b._score-a._score || a._i-b._i).slice(0,3);
-      $("#finderResultGrid").innerHTML=ranked.map(p=>'<article class="finder-result"><span class="result-family">'+safe(familyLabels[p.family]||"Аромат")+'</span><h4>'+safe(p.name)+'</h4><span class="result-brand">'+safe(p.brand)+' · '+safe(p.category)+'</span><p>'+safe(p.notes||"Аромат из каталога EGI.RAI.")+'</p><button type="button" data-finder-brand="'+safe(p.brand)+'" data-finder-name="'+safe(p.name)+'">Найти в каталоге</button></article>').join("");
+      $("#finderResultGrid").innerHTML=ranked.map(p=>'<article class="finder-result" role="button" tabindex="0" data-finder-brand="'+safe(p.brand)+'" data-finder-name="'+safe(p.name)+'" aria-label="Открыть аромат '+safe(p.brand)+' — '+safe(p.name)+'"><span class="result-family">'+safe(familyLabels[p.family]||"Аромат")+'</span><h4>'+safe(p.name)+'</h4><span class="result-brand">'+safe(p.brand)+' · '+safe(p.category)+'</span><p>'+safe(p.notes||"Аромат из каталога EGI.RAI.")+'</p><span class="finder-result-action">Открыть карточку аромата</span></article>').join("");
       $("#finderResults").hidden=false;
       $("#finderResults").scrollIntoView({behavior:"smooth",block:"nearest"});
     });
-    $("#finderResultGrid").addEventListener("click",e=>{
-      const btn=e.target.closest("[data-finder-name]");
-      if(!btn)return;
-      const searchInput=$("#searchInput");
-      // Сбрасываем фильтры, чтобы выбранный аромат гарантированно оказался виден.
-      ["genderFilter","brandFilter","familyFilter"].forEach(id=>{
-        const el=$("#"+id);
-        const reset=$$(".custom-select-option",el||document).find(o=>o.dataset.value==="Все");
-        if(reset)reset.click();
-      });
-      if(searchInput){searchInput.value=btn.dataset.finderName;searchInput.dispatchEvent(new Event("input",{bubbles:true}));}
-      $("#catalog")?.scrollIntoView({behavior:"smooth",block:"start"});
+    const openFinderResult = target => {
+      const result=target.closest(".finder-result[data-finder-name]");
+      if(!result)return;
+      if(typeof openProductDetails==="function") {
+        openProductDetails(result.dataset.finderBrand,result.dataset.finderName);
+      }
+    };
+    $("#finderResultGrid").addEventListener("click",e=>openFinderResult(e.target));
+    $("#finderResultGrid").addEventListener("keydown",e=>{
+      if(e.key!=="Enter" && e.key!==" ")return;
+      const result=e.target.closest(".finder-result[data-finder-name]");
+      if(!result)return;
+      e.preventDefault();
+      openFinderResult(result);
     });
     $("#finderReset").addEventListener("click",()=>{
       Object.assign(answers,{gender:"Все",profile:"any",intensity:"any"});
