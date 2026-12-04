@@ -1382,3 +1382,45 @@ html.light-theme .order-field-label { color: var(--gold); }
             drop-shadow(0 0 18px rgba(176,125,30,.58));
   }
 }
+
+/* Compact mobile checkout delivery selector: keep consent and privacy text clear. */
+@media (max-width: 520px) {
+  #cartModal .order-delivery-picker {
+    margin: 9px 0 8px;
+    padding: 8px 9px;
+    border-radius: 8px;
+  }
+  #cartModal .order-field-label {
+    margin-bottom: 5px;
+    font-size: 9px;
+    letter-spacing: .07em;
+  }
+  #cartModal .order-choice-row {
+    gap: 6px;
+  }
+  #cartModal .order-choice {
+    min-height: 33px;
+    padding: 6px 7px;
+    font-size: 11px;
+    line-height: 1.15;
+    border-radius: 7px;
+  }
+  #cartModal .order-delivery-zones {
+    margin-top: 8px;
+  }
+  #cartModal .order-delivery-hint {
+    margin-top: 6px;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+  #cartModal #cartFormWrapper .consent-label {
+    margin-top: 9px !important;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  #cartModal .order-privacy-note {
+    margin-top: 5px;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+}
