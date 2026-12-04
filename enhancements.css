@@ -652,3 +652,98 @@ html.light-theme #genderFilter .custom-select-option:hover { background: rgba(17
   #genderFilter .custom-select-option::before { left: 14px; width: 16px; height: 16px; }
   #genderFilter .custom-select-option::after { left: 20px; }
 }
+
+
+/* Cart refinement: show more selected fragrances without crowding the order form. */
+#cartModal .modal-content {
+  display: flex;
+  flex-direction: column;
+  max-height: min(88vh, 820px);
+  overflow: hidden;
+}
+#cartModal .modal-title { margin-bottom: 12px !important; }
+#cartItemsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  align-content: start;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 4px 4px 0;
+}
+#cartItemsList .cart-item {
+  min-width: 0;
+  margin: 0;
+  padding: 9px 11px;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+#cartItemsList .cart-item-info h5 {
+  margin-bottom: 3px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+#cartItemsList .cart-item-info > span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.35;
+}
+#cartItemsList .eri-cart-controls { margin-top: 5px; gap: 7px; }
+#cartItemsList .eri-cart-controls button { width: 25px; height: 25px; }
+#cartTotal {
+  margin: 8px 0 5px;
+  padding: 9px 13px;
+  flex: 0 0 auto;
+}
+#cartTotal strong { font-size: 16px; }
+#cartFormWrapper {
+  padding-top: 9px;
+  overflow-y: auto;
+  min-height: 0;
+}
+#cartFormWrapper label:not(.consent-label) {
+  margin-top: 9px !important;
+  margin-bottom: 5px !important;
+  font-size: 10px;
+}
+#cartFormWrapper input:not([type="checkbox"]) {
+  padding: 10px 12px !important;
+  min-height: 40px;
+  font-size: 13px !important;
+}
+#cartFormWrapper .consent-label { margin-top: 10px !important; }
+#cartFormWrapper #submitCartOrderLink {
+  margin-top: 8px !important;
+  padding: 12px !important;
+}
+#cartFormWrapper .modal-note { margin-top: 7px; }
+@media (max-width: 600px) {
+  #cartModal .modal-content {
+    width: min(100%, 520px);
+    max-height: calc(100dvh - 20px);
+    padding: 18px 14px 14px;
+  }
+  #cartModal .modal-title { font-size: 20px; margin-bottom: 9px !important; }
+  #cartItemsList {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  #cartItemsList .cart-item { padding: 8px 10px; }
+  #cartItemsList .cart-item-info h5 { font-size: 12px; }
+  #cartTotal { padding: 8px 11px; font-size: 13px; }
+  #cartFormWrapper { padding-top: 7px; }
+  #cartFormWrapper label:not(.consent-label) { margin-top: 7px !important; }
+  #cartFormWrapper input:not([type="checkbox"]) { min-height: 38px; padding: 9px 11px !important; }
+}
+/* Smaller floating cart control; keep the counter readable. */
+.floating-bottom-right .cart-btn { width: 46px; height: 46px; }
+.floating-bottom-right .cart-icon { width: 21px; height: 21px; }
+.floating-bottom-right .cart-count {
+  top: -4px; right: -4px; min-width: 17px; height: 17px;
+  padding: 0 4px; font-size: 10px;
+}
+@media (max-width: 600px) {
+  .floating-bottom-right .cart-btn { width: 42px; height: 42px; }
+  .floating-bottom-right .cart-icon { width: 19px; height: 19px; }
+}
