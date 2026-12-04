@@ -1215,3 +1215,135 @@ html.light-theme .order-field-label { color: var(--gold); }
     top: 34px;
   }
 }
+
+
+/* Catalog refinement: clearer hierarchy, calmer spacing and family identity. */
+.product-card {
+  min-width: 0;
+  overflow: visible;
+}
+.product-card .card-front {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(201,169,110,.22);
+  box-shadow: 0 12px 28px rgba(0,0,0,.16);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.product-card:hover .card-front {
+  box-shadow: 0 18px 36px rgba(0,0,0,.23);
+}
+.product-visual {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  padding: 18px 14px 8px;
+}
+.product-category-wrap {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+.product-category {
+  letter-spacing: .12em;
+  font-size: 9px;
+  font-weight: 700;
+}
+.product-family-icon {
+  width: 34px;
+  height: 34px;
+}
+.product-visual .mini-perfume {
+  transform: translateY(8px) scale(1.04);
+  filter: drop-shadow(0 12px 14px rgba(0,0,0,.22));
+}
+.product-info {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 150px;
+  padding: 12px 18px 17px !important;
+  text-align: center;
+  border-top: 1px solid rgba(201,169,110,.16);
+}
+.product-brand {
+  max-width: 100%;
+  color: var(--gold);
+  font-size: 9px;
+  line-height: 1.35;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.product-name {
+  min-height: 2.45em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  font-size: 15px;
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.product-type {
+  font-size: 10px;
+  letter-spacing: .035em;
+}
+.card-add-btn {
+  width: 100%;
+  margin-top: 5px;
+  border-radius: 8px;
+}
+#orderModal .modal-family-card { gap: 9px; }
+#orderModal .modal-family-chip {
+  gap: 10px;
+  min-height: 42px;
+  padding: 5px 13px 5px 7px;
+}
+#orderModal .modal-family-icon {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #2e2620;
+  border: 1px solid rgba(201,169,110,.42);
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+#cartModal .cart-back-arrow {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--gold);
+}
+#cartModal .cart-back-arrow svg { width: 19px; height: 19px; }
+@media (max-width: 720px) {
+  .product-card { flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); }
+  .product-visual { min-height: 150px; padding-top: 17px; }
+  .product-category-wrap { top: 10px; left: 9px; gap: 5px; }
+  .product-family-icon { width: 28px; height: 28px; }
+  .product-category { font-size: 8px; }
+  .product-info { min-height: 139px; padding: 10px 9px 12px !important; gap: 5px; }
+  .product-name { font-size: 13px; }
+  .product-brand { font-size: 8px; }
+  .product-visual .mini-perfume { transform: translateY(8px) scale(.92); }
+}
+@media (max-width: 390px) {
+  .product-card { flex-basis: calc(50% - 7px); max-width: calc(50% - 7px); }
+  .product-visual { min-height: 136px; }
+  .product-info { min-height: 135px; }
+}
