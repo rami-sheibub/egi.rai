@@ -767,3 +767,5 @@ html.light-theme #genderFilter .custom-select-option:hover { background: rgba(17
 @media (max-width: 720px) {
   .product-info .card-brand-link { margin-top: 7px; font-size: 10px; }
 }
+
+/* Повторная фиксация стилей ссылки на бренд в карточках каталога. */
