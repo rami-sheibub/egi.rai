@@ -661,7 +661,11 @@ if (modalFavoriteButton) {
     const index = favorites.findIndex(item => item.brand === currentProduct.brand && item.name === currentProduct.name);
     if (index === -1) favorites.push({ brand: currentProduct.brand, name: currentProduct.name });
     else favorites.splice(index, 1);
-    localStorage.setItem("egi_favorites", JSON.stringify(favorites));
+    try {
+      localStorage.setItem("egi_favorites", JSON.stringify(favorites));
+    } catch (error) {
+      console.warn("Не удалось сохранить избранное в этом браузере:", error);
+    }
     updateFavUI();
     syncModalFavoriteButton();
   });
@@ -676,7 +680,14 @@ if (modal) {
 // КОРЗИНА
 // ==========================================
 
-let cart = JSON.parse(localStorage.getItem("egi_cart")) || [];
+// Повреждённые или устаревшие данные корзины не должны останавливать весь script.js.
+let cart = [];
+try {
+  const savedCart = JSON.parse(localStorage.getItem("egi_cart") || "[]");
+  cart = Array.isArray(savedCart) ? savedCart : [];
+} catch (error) {
+  cart = [];
+}
 
 // ==========================================
 // ИЗБРАННОЕ
@@ -726,7 +737,11 @@ function updateFavUI() {
       btn.addEventListener("click", (e) => {
         const idx = parseInt(e.target.getAttribute("data-index"));
         favorites.splice(idx, 1);
-        localStorage.setItem("egi_favorites", JSON.stringify(favorites));
+        try {
+          localStorage.setItem("egi_favorites", JSON.stringify(favorites));
+        } catch (error) {
+          console.warn("Не удалось сохранить избранное в этом браузере:", error);
+        }
         updateFavUI();
         // Обновляем иконки на карточках
         renderProducts();
