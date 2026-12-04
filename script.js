@@ -516,11 +516,45 @@ const closeModalBtn = document.getElementById("closeModal");
 const modalProductName = document.getElementById("modalProductName");
 const modalProductBrand = document.getElementById("modalProductBrand");
 const modalVolume = document.getElementById("modalVolume");
+const modalPriceDisplay = document.getElementById("modalPriceDisplay");
 
-// кастомный селект объёма в модалке (после объявления modalVolume)
-setupCustomSelect(modalVolume, () => {
-  // значение читается напрямую через data-value при добавлении в корзину
-});
+// Отдельное окно цены только отображает сумму. Значение объёма и расчёт заказа не меняются.
+function updateModalPrice(volume) {
+  if (!modalPriceDisplay) return;
+
+  const numericVolume = Number.parseInt(volume, 10);
+  if (!Number.isFinite(numericVolume) || numericVolume <= 0) return;
+
+  // Та же формула, которая уже используется в корзине и данных для Яндекс-формы.
+  const price = numericVolume * 100;
+  const formattedPrice = price.toLocaleString("ru-RU");
+  const digitsContainer = modalPriceDisplay.querySelector(".modal-price-digits");
+  if (!digitsContainer) return;
+
+  digitsContainer.innerHTML = Array.from(formattedPrice, character => {
+    if (/\\d/.test(character)) {
+      const digit = Number(character);
+      const reel = "0123456789".split("").map(value => "<span>" + value + "</span>").join("");
+      return '<span class="modal-price-digit-window"><span class="modal-price-digit-strip" data-digit="' + digit + '">' + reel + '</span></span>';
+    }
+    return '<span class="modal-price-group">' + character + '</span>';
+  }).join("");
+
+  modalPriceDisplay.setAttribute("aria-label", formattedPrice + " рублей");
+
+  // Даем браузеру отрисовать нулевое положение, затем прокручиваем разряды к нужным цифрам.
+  void digitsContainer.offsetWidth;
+  requestAnimationFrame(() => {
+    digitsContainer.querySelectorAll(".modal-price-digit-strip").forEach(strip => {
+      const digit = Number(strip.getAttribute("data-digit"));
+      strip.style.transform = "translateY(-" + (digit * 1.15) + "em)";
+    });
+  });
+}
+
+// Кастомный селект меняет только визуальную цену. data-value остаётся источником объёма для заказа.
+setupCustomSelect(modalVolume, updateModalPrice);
+updateModalPrice(modalVolume ? modalVolume.getAttribute("data-value") : "5");
 
 
 // Избранное инициализируется до функций, которые могут открыться по ссылке на аромат.
@@ -591,11 +625,12 @@ function openProductDetails(brand, name) {
   if (modalVolume) {
     modalVolume.setAttribute("data-value", "5");
     const volLabel = modalVolume.querySelector(".custom-select-label");
-    if (volLabel) volLabel.textContent = "5 мл — 500 ₽";
+    if (volLabel) volLabel.textContent = "5 мл (500 ₽)";
     modalVolume.querySelectorAll(".custom-select-option").forEach(option => {
       option.classList.toggle("selected", option.getAttribute("data-value") === "5");
     });
     modalVolume.classList.remove("open");
+    updateModalPrice("5");
   }
   openModalEl(modal);
 }
