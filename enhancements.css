@@ -1202,7 +1202,7 @@ html.light-theme .order-field-label { color: var(--gold); }
 }
 /* In checkout, align the close control horizontally with the back button. */
 #cartModal.is-checkout > .modal-content > .modal-close {
-  top: 80px;
+  top: 34px;
 }
 @media (max-width: 600px) {
   .modal-content > .modal-close {
@@ -1212,6 +1212,6 @@ html.light-theme .order-field-label { color: var(--gold); }
     height: 34px;
   }
   #cartModal.is-checkout > .modal-content > .modal-close {
-    top: 78px;
+    top: 34px;
   }
 }
