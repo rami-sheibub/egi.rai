@@ -1,3 +1,17 @@
+/* Локальные системные аналоги брендовых шрифтов без внешнего CDN. */
+@font-face {
+  font-family: "DM Sans";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  font-style: normal;
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: local("Georgia"), local("Times New Roman");
+  font-style: normal;
+  font-weight: 500 700;
+}
+
 /* ============================================
    EGI.RAI — ТЕМЫ, АДАПТИВ, АНИМАЦИИ (CLEAN)
    ============================================ */
