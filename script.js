@@ -1300,7 +1300,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
   if (!banner || !accept) return;
 
-  // Если пользователь УЖЕ нажимал "Принять" раньше — принудительно скрываем баннер
+  // Если пользователь уже закрывал информационное уведомление — скрываем его.
   if (localStorage.getItem("cookie_accepted")) {
     banner.style.display = "none";
     return;
@@ -1310,10 +1310,10 @@ document.addEventListener("DOMContentLoaded", () => {
   banner.style.display = "flex";
   banner.hidden = false;
 
-  // Обработка клика по кнопке
+  // Кнопка только закрывает информационное уведомление; выбор рекламных cookie не запрашивается.
   accept.addEventListener("click", () => {
-    localStorage.setItem("cookie_accepted", "1"); // Запоминаем в браузере
-    banner.style.display = "none"; // Полностью скрываем баннер через CSS
+    localStorage.setItem("cookie_accepted", "1");
+    banner.style.display = "none";
   });
 })();
 
