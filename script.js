@@ -325,7 +325,6 @@ const familyIcons = {
             <div class="product-name">${escapeHtml(item.name)}</div>
             <div class="product-type">Масляный аромат</div>
             <button class="card-add-btn" data-brand="${escapeHtml(brand)}" data-name="${escapeHtml(item.name)}">Выбрать аромат</button>
-            <a class="card-brand-link" href="about.html">О бренде EGI.RAI</a>
           </div>
         </div>
 
@@ -634,7 +633,6 @@ if (grid) {
     const card = e.target.closest(".product-card");
     if (!card) return;
 
-    if (e.target.closest(".card-brand-link")) return;
 
     if (e.target.closest(".card-legend-btn")) {
       e.stopPropagation();
