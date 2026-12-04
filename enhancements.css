@@ -1,4 +1,19 @@
 
+/* Локальные системные аналоги брендовых шрифтов: без запросов к стороннему CDN. */
+@font-face {
+  font-family: "DM Sans";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  font-style: normal;
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: local("Georgia"), local("Times New Roman");
+  font-style: normal;
+  font-weight: 500 700;
+}
+
+
 /* EGI.RAI — premium refinement layer */
 :root { --eri-glass: rgba(255,255,255,.045); --eri-gold-soft: rgba(201,169,110,.14); }
 html { scroll-behavior:smooth; }
