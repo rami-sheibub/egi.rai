@@ -2227,9 +2227,9 @@ html.light-theme .custom-select-option.selected {
   color: var(--ink);
 }
 #modalVolume .custom-select-options {
-  top: calc(100% + 8px);
-  bottom: auto;
-  transform: translateY(-8px);
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform: translateY(8px);
   max-height: 220px;
 }
 #modalVolume.open .custom-select-options {
