@@ -595,12 +595,11 @@ function buildProductDetails(product) {
   if (sections.length) {
     notesMarkup = '<div class="scent-pyramid" aria-label="Ароматическая пирамида">' +
       sections.map(([label, value], index) => '<section class="scent-pyramid-item">' +
-        '<button class="scent-note-toggle" type="button" aria-expanded="false">' +
+        '<div class="scent-note-heading">' +
           '<span class="scent-note-level">0' + (index + 1) + '</span>' +
           '<span class="scent-note-title">' + label + '</span>' +
-          '<span class="scent-note-state">Показать ноты</span>' +
-        '</button>' +
-        '<div class="scent-note-content" hidden><div class="scent-note-tags" aria-label="' + label + '">' +
+        '</div>' +
+        '<div class="scent-note-content"><div class="scent-note-tags" aria-label="' + label + '">' +
           value.trim().replace(/[.;\s]+$/, "").split(/[,،;]+/).map(note => note.trim()).filter(Boolean).map(note => '<span class="scent-note-tag">' + escapeHtml(note) + '</span>').join("") +
         '</div></div>' +
       '</section>').join("") + '</div>';
@@ -650,18 +649,7 @@ if (document.readyState === "loading") {
   openSharedProductFromUrl();
 }
 
-if (modalProductDetails) {
-  modalProductDetails.addEventListener("click", (e) => {
-    const toggle = e.target.closest(".scent-note-toggle");
-    if (!toggle) return;
-    const content = toggle.nextElementSibling;
-    const expanded = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!expanded));
-    if (content) content.hidden = expanded;
-    const state = toggle.querySelector(".scent-note-state");
-    if (state) state.textContent = expanded ? "Показать ноты" : "Скрыть ноты";
-  });
-}
+// Ноты в карточке аромата отображаются сразу, без дополнительного раскрытия.
 
 if (grid) {
   grid.addEventListener("click", (e) => {
