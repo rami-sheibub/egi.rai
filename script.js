@@ -532,7 +532,7 @@ function updateModalPrice(volume) {
   if (!digitsContainer) return;
 
   digitsContainer.innerHTML = Array.from(formattedPrice, character => {
-    if (/\\d/.test(character)) {
+    if (/[0-9]/.test(character)) {
       const digit = Number(character);
       const reel = "0123456789".split("").map(value => "<span>" + value + "</span>").join("");
       return '<span class="modal-price-digit-window"><span class="modal-price-digit-strip" data-digit="' + digit + '">' + reel + '</span></span>';
