@@ -1488,3 +1488,20 @@ html.light-theme .product-card .card-front {
       #e5d5ba 100%) !important;
   }
 }
+
+
+/* Keep catalog action buttons aligned when a fragrance name wraps to two lines. */
+.product-card .product-name {
+  min-height: 2.5em !important;
+  flex: 0 0 2.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .product-card .product-name {
+    min-height: 2.5em !important;
+    flex-basis: 2.5em;
+  }
+}
