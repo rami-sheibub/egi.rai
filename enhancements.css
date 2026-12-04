@@ -1449,7 +1449,7 @@ html.light-theme #orderModal .modal-family-icon {
 }
 
 
-/* Catalog atmosphere: remove the decorative ring behind bottles and use a restrained theme-aware card glow. */
+/* Catalog atmosphere: remove the bottle ring and add subtle card depth, not a halo. */
 .product-visual::before {
   content: none !important;
   display: none !important;
@@ -1457,26 +1457,26 @@ html.light-theme #orderModal .modal-family-icon {
 
 .product-card .card-front {
   background:
-    radial-gradient(ellipse 58% 46% at 50% 34%, rgba(201,169,110,.13) 0%, rgba(201,169,110,.055) 42%, transparent 78%),
-    linear-gradient(145deg, rgba(35,28,23,.82) 0%, rgba(15,12,10,.96) 100%) !important;
+    radial-gradient(ellipse 76% 64% at 50% 38%, rgba(201,169,110,.055) 0%, rgba(201,169,110,.018) 54%, transparent 100%),
+    linear-gradient(145deg, #211b16 0%, #17120f 58%, #100d0b 100%) !important;
 }
 
 html.light-theme .product-card .card-front {
   background:
-    radial-gradient(ellipse 58% 46% at 50% 34%, rgba(138,90,18,.13) 0%, rgba(138,90,18,.055) 44%, transparent 78%),
-    linear-gradient(145deg, rgba(253,250,243,.9) 0%, rgba(242,220,176,.94) 100%) !important;
+    radial-gradient(ellipse 76% 64% at 50% 38%, rgba(255,246,224,.30) 0%, rgba(255,246,224,.10) 56%, transparent 100%),
+    linear-gradient(145deg, #fbf5e9 0%, #f4ead8 58%, #eadbc1 100%) !important;
 }
 
 @media (max-width: 720px) {
   .product-card .card-front {
     background:
-      radial-gradient(ellipse 62% 44% at 50% 35%, rgba(201,169,110,.12) 0%, rgba(201,169,110,.045) 45%, transparent 78%),
-      linear-gradient(145deg, rgba(35,28,23,.82) 0%, rgba(15,12,10,.96) 100%) !important;
+      radial-gradient(ellipse 78% 62% at 50% 38%, rgba(201,169,110,.05) 0%, rgba(201,169,110,.015) 58%, transparent 100%),
+      linear-gradient(145deg, #211b16 0%, #17120f 58%, #100d0b 100%) !important;
   }
 
   html.light-theme .product-card .card-front {
     background:
-      radial-gradient(ellipse 62% 44% at 50% 35%, rgba(138,90,18,.12) 0%, rgba(138,90,18,.05) 46%, transparent 78%),
-      linear-gradient(145deg, rgba(253,250,243,.9) 0%, rgba(242,220,176,.94) 100%) !important;
+      radial-gradient(ellipse 78% 62% at 50% 38%, rgba(255,246,224,.26) 0%, rgba(255,246,224,.08) 58%, transparent 100%),
+      linear-gradient(145deg, #fbf5e9 0%, #f4ead8 58%, #eadbc1 100%) !important;
   }
 }
