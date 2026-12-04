@@ -1263,7 +1263,7 @@ html.light-theme .order-field-label { color: var(--gold); }
   height: 34px;
 }
 .product-visual .mini-perfume {
-  transform: translateY(14px) scale(.96);
+  transform: translateY(23px) scale(.88);
   filter: drop-shadow(0 12px 14px rgba(0,0,0,.22));
 }
 .product-info {
@@ -1271,20 +1271,30 @@ html.light-theme .order-field-label { color: var(--gold); }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  min-height: 150px;
-  padding: 11px 18px 17px !important;
+  gap: 4px;
+  min-height: 136px;
+  padding: 9px 18px 12px !important;
   text-align: center;
   border-top: 1px solid rgba(201,169,110,.16);
 }
 .product-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   max-width: 100%;
+  min-height: 25px;
+  padding: 4px 11px;
+  border: 1px solid rgba(201,169,110,.58);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(201,169,110,.13), rgba(201,169,110,.035));
   color: var(--gold);
   font-size: 9px;
-  line-height: 1.35;
-  letter-spacing: .13em;
+  line-height: 1.25;
+  letter-spacing: .11em;
   text-transform: uppercase;
+  text-align: center;
   overflow-wrap: anywhere;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 2px 8px rgba(0,0,0,.12);
 }
 .product-name {
   min-height: 1.25em;
@@ -1340,13 +1350,16 @@ html.light-theme .order-field-label { color: var(--gold); }
   .product-category-wrap { top: 10px; left: 9px; gap: 5px; }
   .product-family-icon { width: 28px; height: 28px; }
   .product-category { font-size: 8px; }
-  .product-info { min-height: 139px; padding: 10px 9px 12px !important; gap: 5px; }
+  .product-info { min-height: 132px; padding: 8px 9px 10px !important; gap: 4px; }
   .product-name { font-size: 13px; }
-  .product-brand { font-size: 8px; }
-  .product-visual .mini-perfume { transform: translateY(12px) scale(.88); }
+  .product-brand { min-height: 23px; padding: 3px 8px; font-size: 8px; }
+  .product-visual .mini-perfume,
+  .product-card:hover .product-visual .mini-perfume {
+    transform: translateY(18px) rotate(-3deg) scale(.78) !important;
+  }
 }
 @media (max-width: 390px) {
   .product-card { flex-basis: calc(50% - 7px); max-width: calc(50% - 7px); }
   .product-visual { min-height: 136px; }
-  .product-info { min-height: 135px; }
+  .product-info { min-height: 128px; }
 }
