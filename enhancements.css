@@ -1366,10 +1366,10 @@ html.light-theme .order-field-label { color: var(--gold); }
 
 /* Mobile catalog bottle: keep the resting pose still, but allow a brief tap response. */
 @keyframes miniBottleTapMobile {
-  0%, 100% { transform: translateY(18px) rotate(-3deg) scale(.78); }
-  25% { transform: translateY(15px) rotate(-6deg) scale(.80); }
-  50% { transform: translateY(19px) rotate(1deg) scale(.79); }
-  75% { transform: translateY(16px) rotate(-5deg) scale(.80); }
+  0%, 100% { top: 0; filter: drop-shadow(0 12px 14px rgba(0,0,0,.24)); }
+  25% { top: -5px; filter: drop-shadow(0 12px 14px rgba(0,0,0,.24)) drop-shadow(0 0 18px rgba(201,169,110,.62)); }
+  50% { top: 1px; filter: drop-shadow(0 12px 14px rgba(0,0,0,.24)) drop-shadow(0 0 10px rgba(201,169,110,.42)); }
+  75% { top: -3px; filter: drop-shadow(0 12px 14px rgba(0,0,0,.24)) drop-shadow(0 0 18px rgba(201,169,110,.62)); }
 }
 @media (max-width: 720px) {
   .product-card:active .product-visual .mini-perfume {
