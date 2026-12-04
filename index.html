@@ -591,24 +591,50 @@
 
   <div id="cartModal" class="modal-overlay">
     <div class="modal-content">
-      <button class="modal-close" id="closeCart">✕</button>
-      <p class="eyebrow" style="margin-bottom: 5px;">ВАША КОРЗИНА</p>
-      <h3 class="modal-title" style="margin-bottom: 20px;">Выбранные ароматы</h3>
-      
-      <div id="cartItemsList"></div>      
-      <div id="cartEmptyMsg" style="text-align:center; color:var(--muted); padding: 20px;">
-        Ваша корзина пока пуста. Выберите аромат из каталога.
+      <button class="modal-close" id="closeCart" aria-label="Закрыть корзину">✕</button>
+      <div class="cart-modal-heading-row">
+        <button type="button" class="cart-back-arrow" id="cartBackButton" aria-label="Вернуться к корзине" title="Вернуться к корзине" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <div class="cart-modal-heading-copy">
+          <p class="eyebrow" id="cartModalEyebrow" style="margin-bottom: 5px;">ВАША КОРЗИНА</p>
+          <h3 class="modal-title" id="cartModalTitle" style="margin-bottom: 20px;">Выбранные ароматы</h3>
+        </div>
       </div>
 
-      <div id="cartTotal" class="cart-total" style="display:none;">
-       <span>Итого:</span>
-       <strong id="cartTotalSum">0 ₽</strong>
+      <div id="cartItemsStage" class="cart-view-panel">
+        <div id="cartItemsList"></div>
+        <div id="cartEmptyMsg" style="text-align:center; color:var(--muted); padding: 20px;">
+          Ваша корзина пока пуста. Выберите аромат из каталога.
+        </div>
+
+        <div id="cartTotal" class="cart-total" hidden style="display:none;">
+          <span>Итого:</span>
+          <strong id="cartTotalSum">0 ₽</strong>
+        </div>
+        <button type="button" id="cartProceedButton" class="button button-gold cart-proceed-button" hidden>
+          Перейти к оформлению
+        </button>
       </div>
 
-      <div id="cartFormWrapper" style="display:none;">
+      <div id="cartFormWrapper" class="cart-checkout-panel" hidden style="display:none;">
+        <button type="button" id="cartReturnButton" class="cart-return-button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+          </svg>
+          Вернуться к корзине
+        </button>
+
+        <div id="checkoutTotal" class="cart-total checkout-total" hidden style="display:none;">
+          <span>Итого:</span>
+          <strong id="checkoutTotalSum">0 ₽</strong>
+        </div>
+
         <label style="display:block; font-size:11px; color:var(--gold-light); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; margin-top:20px; font-weight:600;">Ваше имя:</label>
-        <input type="text" id="cartName" placeholder="Как к вам обращаться?" style="width:100%; padding:14px 16px; background-color:var(--paper); border:1px solid var(--line); border-radius:8px; color:var(--ink); font-family:inherit; font-size:14px; outline:none; box-sizing:border-box;">
-        
+        <input type="text" id="cartName" placeholder="Как к вам обращаться?" autocomplete="name" style="width:100%; padding:14px 16px; background-color:var(--paper); border:1px solid var(--line); border-radius:8px; color:var(--ink); font-family:inherit; font-size:14px; outline:none; box-sizing:border-box;">
+
         <label style="display:block; font-size:11px; color:var(--gold-light); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; margin-top:20px; font-weight:600;">Телефон:</label>
         <input type="tel" id="cartContact" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel" maxlength="18" style="width:100%; padding:14px 16px; background-color:var(--paper); border:1px solid var(--line); border-radius:8px; color:var(--ink); font-family:inherit; font-size:14px; outline:none; box-sizing:border-box;">
 
@@ -627,7 +653,7 @@
             <p class="order-delivery-hint">Точный адрес на этом этапе не нужен. Стоимость и срок доставки уточним отдельно до подтверждения заказа.</p>
           </div>
         </div>
-        
+
         <label style="display:block; font-size:11px; color:var(--gold-light); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; margin-top:20px; font-weight:600;">Сообщение:</label>
         <input type="text" id="cartComment" placeholder="Пожелания к заказу или удобное время для связи" style="width:100%; padding:14px 16px; background-color:var(--paper); border:1px solid var(--line); border-radius:8px; color:var(--ink); font-family:inherit; font-size:14px; outline:none; box-sizing:border-box;">
 
@@ -641,12 +667,12 @@
         <p class="order-privacy-note">До отправки заявки ознакомьтесь с <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a>.</p>
 
         <a href="#" id="submitCartOrderLink" class="button button-gold" style="margin-top: 10px; width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; padding: 16px; box-sizing: border-box;">Оформить заказ</a>
-        
+
         <p class="modal-note">Мы получим список выбранных ароматов.</p>
       </div>
     </div>
   </div>
-  
+
   <div id="cookieBanner" class="cookie-banner" hidden style="position:fixed; bottom:0; left:0; right:0; z-index:10000; gap:16px; align-items:center; justify-content:center; flex-wrap:wrap; padding:16px 20px; background:var(--dark); color:var(--ink); border-top:1px solid var(--gold); font-size:12px; line-height:1.5;">
     <p style="margin:0; max-width:720px;">Сайт сохраняет тему оформления, корзину и избранное в локальном хранилище браузера. Подробнее — в <a href="privacy.html" style="color:var(--gold); text-decoration:underline;">Политике обработки персональных данных</a>.</p>
     <button id="cookieAccept" class="button button-gold" type="button" style="padding:10px 22px; font-size:12px;">Понятно</button>
