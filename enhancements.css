@@ -894,3 +894,93 @@ html.light-theme .modal-price-output {
     transition: none;
   }
 }
+
+
+/* Результаты подборщика открывают сразу карточку аромата. */
+.finder-result[role="button"] {
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.finder-result[role="button"]:hover,
+.finder-result[role="button"]:focus-visible {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px var(--shadow);
+}
+.finder-result-action {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+/* Выбор самовывоза или доставки в корзине. */
+.order-delivery-picker {
+  margin: 18px 0 10px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--island-bg);
+}
+.order-field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+html.light-theme .order-field-label { color: var(--gold); }
+.order-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.order-choice {
+  min-height: 39px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  font: 500 12px/1.25 "DM Sans", sans-serif;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.order-choice:hover,
+.order-choice:focus-visible {
+  border-color: var(--gold);
+  color: var(--ink);
+}
+.order-choice.is-selected {
+  border-color: var(--gold);
+  background: var(--eri-gold-soft);
+  color: var(--ink);
+}
+.order-delivery-zones { margin-top: 13px; }
+.order-delivery-zones[hidden] { display: none !important; }
+.order-delivery-hint,
+.order-privacy-note {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+.order-privacy-note a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .order-delivery-picker { margin-top: 14px; padding: 11px; }
+  .order-choice-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .order-choice { width: 100%; padding-left: 8px; padding-right: 8px; }
+  .order-delivery-hint { font-size: 10px; }
+}
