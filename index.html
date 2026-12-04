@@ -513,21 +513,32 @@
       <div class="product-detail-scroll" id="modalProductDetails"></div>
 
       <div class="modal-form">
-        <label>Выберите объём:</label>
-        <div class="custom-select" id="modalVolume" data-value="5">
-          <button type="button" class="custom-select-trigger">
-            <span class="custom-select-label">5 мл — 500 ₽</span>
-            <span class="custom-select-arrow"></span>
-          </button>
-          <ul class="custom-select-options">
-            <li class="custom-select-option selected" data-value="5">5 мл — 500 ₽</li>
-            <li class="custom-select-option" data-value="10">10 мл — 1 000 ₽</li>
-            <li class="custom-select-option" data-value="20">20 мл — 2 000 ₽</li>
-            <li class="custom-select-option" data-value="30">30 мл — 3 000 ₽</li>
-            <li class="custom-select-option" data-value="50">50 мл — 5 000 ₽</li>
-            <li class="custom-select-option" data-value="70">70 мл — 7 000 ₽</li>
-            <li class="custom-select-option" data-value="100">100 мл — 10 000 ₽</li>
-          </ul>
+        <div class="modal-volume-price-layout">
+          <div class="modal-volume-field">
+            <label class="modal-volume-label">Выберите объём:</label>
+            <div class="custom-select" id="modalVolume" data-value="5">
+              <button type="button" class="custom-select-trigger">
+                <span class="custom-select-label">5 мл (500 ₽)</span>
+                <span class="custom-select-arrow"></span>
+              </button>
+              <ul class="custom-select-options">
+                <li class="custom-select-option selected" data-value="5">5 мл (500 ₽)</li>
+                <li class="custom-select-option" data-value="10">10 мл (1 000 ₽)</li>
+                <li class="custom-select-option" data-value="20">20 мл (2 000 ₽)</li>
+                <li class="custom-select-option" data-value="30">30 мл (3 000 ₽)</li>
+                <li class="custom-select-option" data-value="50">50 мл (5 000 ₽)</li>
+                <li class="custom-select-option" data-value="70">70 мл (7 000 ₽)</li>
+                <li class="custom-select-option" data-value="100">100 мл (10 000 ₽)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="modal-price-panel">
+            <span class="modal-price-caption">Стоимость</span>
+            <output class="modal-price-output" id="modalPriceDisplay" aria-label="500 рублей" aria-live="polite" aria-atomic="true">
+              <span class="modal-price-digits" aria-hidden="true"></span>
+              <span class="modal-price-currency" aria-hidden="true">₽</span>
+            </output>
+          </div>
         </div>
 
         <button class="button button-gold" id="addToCartBtn" style="margin-top: 25px; width: 100%;">Добавить в корзину</button>
