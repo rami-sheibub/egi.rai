@@ -374,26 +374,16 @@ html.light-theme .finder-toggle:hover {
 .modal-pyramid-heading { margin: 1px 0 9px; }
 .scent-pyramid { border-top: 1px solid var(--line); }
 .scent-pyramid-item { border-bottom: 1px solid var(--line); }
-.scent-note-toggle {
+.scent-note-heading {
   display: grid;
-  grid-template-columns: 34px minmax(0,1fr) auto;
+  grid-template-columns: 34px minmax(0,1fr);
   align-items: center;
   gap: 10px;
-  width: 100%;
   min-height: 48px;
   padding: 10px 4px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
   color: var(--ink);
-  box-shadow: none;
-  text-align: left;
   font-family: "DM Sans", sans-serif;
   font-style: normal;
-}
-.scent-note-toggle:hover {
-  background: var(--eri-gold-soft);
-  transform: none;
 }
 .scent-note-level {
   color: var(--gold);
@@ -404,11 +394,6 @@ html.light-theme .finder-toggle:hover {
 .scent-note-title {
   font-size: 12px;
   font-weight: 600;
-}
-.scent-note-state {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 400;
 }
 .scent-note-content {
   padding: 0 8px 14px 44px;
@@ -465,7 +450,6 @@ html.light-theme .finder-toggle:hover {
   }
   .modal-detail-family { align-items: flex-start; flex-direction: column; gap: 5px; }
   .modal-detail-family strong { text-align: left; }
-  .scent-note-toggle { min-height: 45px; grid-template-columns: 28px minmax(0,1fr) auto; gap: 8px; }
   .scent-note-content { padding-left: 36px; }
 }
 
@@ -505,8 +489,8 @@ html.light-theme .finder-toggle:hover {
   border-radius: 11px;
 }
 #orderModal .scent-pyramid-item:last-child { border-bottom: 0; }
-#orderModal .scent-note-toggle {
-  grid-template-columns: 34px minmax(0,1fr) auto;
+#orderModal .scent-note-heading {
+  grid-template-columns: 34px minmax(0,1fr);
   min-height: 54px;
   padding: 10px 13px;
   gap: 11px;
@@ -521,34 +505,12 @@ html.light-theme .finder-toggle:hover {
   background: var(--eri-gold-soft);
   font-size: 10px;
 }
-#orderModal .scent-note-state {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 104px;
-  min-height: 32px;
-  padding: 0 11px;
-  border: 1px solid var(--gold);
-  border-radius: 7px;
-  background: var(--eri-gold-soft);
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .01em;
-  text-align: center;
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
-}
-#orderModal .scent-note-toggle:hover .scent-note-state,
-#orderModal .scent-note-toggle[aria-expanded="true"] .scent-note-state {
-  background: var(--gold);
-  color: var(--dark);
-}
+
 #orderModal .scent-note-content { padding: 0 14px 15px 58px; }
 #orderModal .scent-note-content p { color: var(--ink); }
 @media (max-width: 520px) {
   #orderModal .modal-family-card { padding: 11px 12px; }
-  #orderModal .scent-note-toggle { grid-template-columns: 30px minmax(0,1fr) auto; gap: 8px; padding: 9px; }
-  #orderModal .scent-note-state { min-width: 92px; padding: 0 8px; font-size: 9px; }
+  #orderModal .scent-note-heading { grid-template-columns: 30px minmax(0,1fr); gap: 8px; padding: 9px; }
   #orderModal .scent-note-content { padding-left: 48px; }
 }
 
