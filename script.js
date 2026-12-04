@@ -524,6 +524,15 @@ setupCustomSelect(modalVolume, () => {
 });
 
 
+// Избранное инициализируется до функций, которые могут открыться по ссылке на аромат.
+let favorites = [];
+try {
+  const savedFavorites = JSON.parse(localStorage.getItem("egi_favorites") || "[]");
+  favorites = Array.isArray(savedFavorites) ? savedFavorites.filter(item => item && typeof item.brand === "string" && typeof item.name === "string") : [];
+} catch (error) {
+  favorites = [];
+}
+
 let currentProduct = { brand: "", name: "" };
 const modalProductDetails = document.getElementById("modalProductDetails");
 const modalFavoriteButton = document.getElementById("modalFavoriteButton");
@@ -674,7 +683,7 @@ let cart = JSON.parse(localStorage.getItem("egi_cart")) || [];
 // ==========================================
 // ИЗБРАННОЕ
 // ==========================================
-let favorites = JSON.parse(localStorage.getItem("egi_favorites")) || [];
+// favorites объявлен и безопасно загружен выше, до обработчиков модального окна.
 
 const favBtn = document.getElementById("favBtn");
 const favModal = document.getElementById("favModal");
