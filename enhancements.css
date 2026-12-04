@@ -738,34 +738,30 @@ html.light-theme #genderFilter .custom-select-option:hover { background: rgba(17
 }
 
 
-/* Ненавязчивая ссылка на бренд под основной кнопкой карточки. */
-.product-info .card-brand-link {
+/* Ненавязчивая ссылка «О бренде» под основной кнопкой в первом экране. */
+.hero-copy .hero-about-link {
   display: inline-block;
   align-self: center;
-  margin-top: 8px;
+  margin-top: 12px;
   color: var(--muted);
   font-family: "DM Sans", sans-serif;
-  font-size: 10px;
-  font-weight: 400;
-  line-height: 1.35;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
   letter-spacing: .035em;
   text-decoration: none;
-  opacity: .78;
+  opacity: .8;
   transition: color .2s ease, opacity .2s ease;
 }
-.product-info .card-brand-link:hover,
-.product-info .card-brand-link:focus-visible {
+.hero-copy .hero-about-link:hover,
+.hero-copy .hero-about-link:focus-visible {
   color: var(--gold);
   opacity: 1;
   text-decoration: none;
 }
-.product-info .card-brand-link:focus-visible {
+.hero-copy .hero-about-link:focus-visible {
   outline: 1px solid var(--gold);
-  outline-offset: 3px;
+  outline-offset: 4px;
   border-radius: 2px;
 }
-@media (max-width: 720px) {
-  .product-info .card-brand-link { margin-top: 7px; font-size: 10px; }
-}
-
-/* Повторная фиксация стилей ссылки на бренд в карточках каталога. */
+.hero-copy .hero-about-link { animation-delay: .5s; }
