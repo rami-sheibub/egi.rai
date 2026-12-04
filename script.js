@@ -832,6 +832,53 @@ const addToCartBtn = document.getElementById("addToCartBtn");
  
 const cartContactInput = document.getElementById("cartContact");
 
+// Способ получения и зона доставки. Точный адрес на сайте не запрашиваем.
+const orderDeliveryPicker = document.getElementById("orderDeliveryPicker");
+const orderDeliveryZones = document.getElementById("orderDeliveryZones");
+let selectedDeliveryMethod = "pickup";
+let selectedDeliveryZone = "";
+
+function setDeliveryMethod(method) {
+  selectedDeliveryMethod = method === "delivery" ? "delivery" : "pickup";
+  if (selectedDeliveryMethod === "pickup") selectedDeliveryZone = "";
+  if (orderDeliveryPicker) orderDeliveryPicker.dataset.method = selectedDeliveryMethod;
+  if (orderDeliveryZones) orderDeliveryZones.hidden = selectedDeliveryMethod !== "delivery";
+
+  if (!orderDeliveryPicker) return;
+  orderDeliveryPicker.querySelectorAll("[data-delivery-method]").forEach(button => {
+    const active = button.dataset.deliveryMethod === selectedDeliveryMethod;
+    button.classList.toggle("is-selected", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  syncDeliveryZoneButtons();
+}
+
+function syncDeliveryZoneButtons() {
+  if (!orderDeliveryPicker) return;
+  orderDeliveryPicker.dataset.zone = selectedDeliveryZone;
+  orderDeliveryPicker.querySelectorAll("[data-delivery-zone]").forEach(button => {
+    const active = button.dataset.deliveryZone === selectedDeliveryZone;
+    button.classList.toggle("is-selected", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+if (orderDeliveryPicker) {
+  orderDeliveryPicker.addEventListener("click", event => {
+    const methodButton = event.target.closest("[data-delivery-method]");
+    if (methodButton) {
+      setDeliveryMethod(methodButton.dataset.deliveryMethod);
+      return;
+    }
+    const zoneButton = event.target.closest("[data-delivery-zone]");
+    if (zoneButton && selectedDeliveryMethod === "delivery") {
+      selectedDeliveryZone = zoneButton.dataset.deliveryZone;
+      syncDeliveryZoneButtons();
+    }
+  });
+  setDeliveryMethod("pickup");
+}
+
 if (cartContactInput) {
   function formatPhone(value) {
     let digits = value.replace(/\D/g, "");
@@ -1022,6 +1069,11 @@ if (submitCartOrderLink) {
       return;
     }
 
+    if (selectedDeliveryMethod === "delivery" && !selectedDeliveryZone) {
+      alert("Выберите зону доставки: по Москве или за МКАД.");
+      return;
+    }
+
     // Сборка заказа
     let itemsText = "";
     let totalPrice = 0;
@@ -1031,7 +1083,13 @@ if (submitCartOrderLink) {
       itemsText += `${i + 1}. ${item.brand} — ${item.name} (${item.volume} мл) — ${price.toLocaleString("ru-RU")} ₽\n`;
     });
 
-    const orderText = itemsText + `\nИтого: ${totalPrice.toLocaleString("ru-RU")} ₽` + (comment ? `\nКомментарий: ${comment}` : "");
+    const deliverySummary = selectedDeliveryMethod === "pickup"
+      ? "Самовывоз"
+      : selectedDeliveryZone === "moscow" ? "Доставка по Москве" : "Доставка за МКАД";
+    const orderText = itemsText
+      + `\nИтого: ${totalPrice.toLocaleString("ru-RU")} ₽`
+      + `\nСпособ получения: ${deliverySummary}`
+      + (comment ? `\nКомментарий покупателя: ${comment}` : "");
 
     // Данные вашей формы
     const YANDEX_FORM_URL = "https://forms.yandex.ru/u/6b014f0bc45c070bf62a1d8c";
@@ -1180,24 +1238,8 @@ if (themeToggle) {
   });
 }
 
-// ==========================================
-// ПРОМО-АКЦИЯ 3+1
-// ==========================================
-document.addEventListener("DOMContentLoaded", () => {
-  const promoBanner = document.getElementById("promoBanner");
-  if (promoBanner) {
-    promoBanner.addEventListener("click", (e) => {
-      e.stopPropagation();
-      promoBanner.classList.toggle("active");
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!promoBanner.contains(e.target)) {
-        promoBanner.classList.remove("active");
-      }
-    });
-  }
-});
+// Акция 3 + 1 временно отключена после завершения.
+// Разметка сохранена комментарием в index.html; обработчик можно вернуть вместе с акцией.
 
 // Мобильные фильтры
 document.addEventListener("DOMContentLoaded", () => {
