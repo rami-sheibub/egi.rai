@@ -115,39 +115,82 @@
     });
   }
 
-  // Корзина с количеством: группируем одинаковые позиции, цена остаётся по действующей формуле сайта.
+  // Корзина: отдельный экран товаров и отдельный экран оформления.
   if(typeof cart!=="undefined" && $("#cartItemsList")) {
     const list=$("#cartItemsList");
     const empty=$("#cartEmptyMsg");
+    const itemsStage=$("#cartItemsStage");
     const form=$("#cartFormWrapper");
     const totalBox=$("#cartTotal");
     const totalSum=$("#cartTotalSum");
+    const checkoutTotal=$("#checkoutTotal");
+    const checkoutTotalSum=$("#checkoutTotalSum");
     const count=$("#cartCount");
+    const proceed=$("#cartProceedButton");
+    const topBack=$("#cartBackButton");
+    const returnButton=$("#cartReturnButton");
+    const eyebrow=$("#cartModalEyebrow");
+    const title=$("#cartModalTitle");
+    let cartView="items";
+
+    const setCartView=view=>{
+      const checkout=view==="checkout" && cart.length>0;
+      cartView=checkout?"checkout":"items";
+      if(itemsStage)itemsStage.hidden=checkout;
+      if(form){
+        form.hidden=!checkout;
+        form.style.display=checkout?"flex":"none";
+      }
+      if(topBack)topBack.hidden=!checkout;
+      if(proceed)proceed.hidden=!cart.length || checkout;
+      if(eyebrow)eyebrow.textContent=checkout?"ОФОРМЛЕНИЕ ЗАКАЗА":"ВАША КОРЗИНА";
+      if(title)title.textContent=checkout?"Данные для заказа":"Выбранные ароматы";
+      const modal=$("#cartModal");
+      if(modal)modal.classList.toggle("is-checkout",checkout);
+    };
+
+    window.showCartItems=()=>setCartView("items");
+    window.showCartCheckout=()=>setCartView("checkout");
+
+    if(proceed)proceed.addEventListener("click",()=>setCartView("checkout"));
+    if(topBack)topBack.addEventListener("click",()=>setCartView("items"));
+    if(returnButton)returnButton.addEventListener("click",()=>setCartView("items"));
+    const openCartButton=$("#cartBtn");
+    if(openCartButton)openCartButton.addEventListener("click",()=>setCartView("items"));
+
     window.updateCartUI=function(){
       if(count)count.textContent=cart.length;
+
       if(!cart.length){
         if(empty)empty.style.display="block";
-        if(form)form.style.display="none";
         list.innerHTML="";
-        if(totalBox)totalBox.style.display="none";
+        if(totalBox)totalBox.hidden=true;
+        if(checkoutTotal)checkoutTotal.hidden=true;
+        if(proceed)proceed.hidden=true;
+        setCartView("items");
         return;
       }
+
       if(empty)empty.style.display="none";
-      if(form)form.style.display="block";
-      if(typeof syncOrderButtonState==="function")syncOrderButtonState();
       const groups=new Map();
       cart.forEach(item=>{
         const key=[item.brand,item.name,item.volume].join("||");
         if(!groups.has(key))groups.set(key,{...item,qty:0});
         groups.get(key).qty++;
       });
+
       list.innerHTML=[...groups.values()].map(item=>{
         const price=Number.parseInt(item.volume,10)*100;
-        return '<div class="cart-item"><div class="cart-item-info"><h5>'+safe(item.name)+'</h5><span>'+safe(item.brand)+' · '+safe(item.volume)+' мл — '+(price*item.qty).toLocaleString("ru-RU")+' ₽</span><div class="eri-cart-controls"><button type="button" class="eri-cart-qty" data-action="minus" data-brand="'+safe(item.brand)+'" data-name="'+safe(item.name)+'" data-volume="'+safe(item.volume)+'" aria-label="Уменьшить количество">−</button><span>'+item.qty+'</span><button type="button" class="eri-cart-qty" data-action="plus" data-brand="'+safe(item.brand)+'" data-name="'+safe(item.name)+'" data-volume="'+safe(item.volume)+'" aria-label="Увеличить количество">+</button></div></div><button class="cart-item-remove" type="button" data-action="remove" data-brand="'+safe(item.brand)+'" data-name="'+safe(item.name)+'" data-volume="'+safe(item.volume)+'" title="Удалить">✕</button></div>';
+        return '<div class="cart-item"><div class="cart-item-info"><h5>'+safe(item.name)+'</h5><span>'+safe(item.brand)+' · '+safe(item.volume)+' мл — '+(price*item.qty).toLocaleString("ru-RU")+' ₽</span><div class="eri-cart-controls"><button type="button" class="eri-cart-qty" data-action="minus" data-brand="'+safe(item.brand)+'" data-name="'+safe(item.name)+'" data-volume="'+safe(item.volume)+'" aria-label="Уменьшить количество">−</button><span>'+item.qty+'</span><button type="button" class="eri-cart-qty" data-action="plus" data-brand="'+safe(item.brand)+'" data-name="'+safe(item.name)+'" data-volume="'+safe(item.volume)+'" aria-label="Увеличить количество">+</button></div></div><button class="cart-item-remove" type="button" data-action="remove" data-brand="'+safe(item.brand)+'" data-name="'+safe(item.name)+'" data-volume="'+safe(item.volume)+'" title="Удалить" aria-label="Удалить аромат">✕</button></div>';
       }).join("");
+
       const total=cart.reduce((sum,item)=>sum+Number.parseInt(item.volume,10)*100,0);
-      if(totalBox&&totalSum){totalSum.textContent=total.toLocaleString("ru-RU")+" ₽";totalBox.style.display="flex";}
+      const formattedTotal=total.toLocaleString("ru-RU")+" ₽";
+      if(totalBox&&totalSum){totalSum.textContent=formattedTotal;totalBox.hidden=false;totalBox.style.display="flex";}
+      if(checkoutTotal&&checkoutTotalSum){checkoutTotalSum.textContent=formattedTotal;checkoutTotal.hidden=false;checkoutTotal.style.display="flex";}
+      if(proceed)proceed.hidden=cartView!=="items";
     };
+
     list.addEventListener("click",e=>{
       const btn=e.target.closest("[data-action]");
       if(!btn)return;
@@ -161,6 +204,8 @@
       localStorage.setItem("egi_cart",JSON.stringify(cart));
       updateCartUI();
     });
+
+    setCartView("items");
     updateCartUI();
   }
 
