@@ -1449,34 +1449,42 @@ html.light-theme #orderModal .modal-family-icon {
 }
 
 
-/* Catalog atmosphere: remove the bottle ring and add subtle card depth, not a halo. */
+/* Catalog background: remove the bottle ring; give the card itself a soft, rounded gradient. */
 .product-visual::before {
   content: none !important;
   display: none !important;
 }
 
 .product-card .card-front {
-  background:
-    radial-gradient(ellipse 76% 64% at 50% 38%, rgba(201,169,110,.055) 0%, rgba(201,169,110,.018) 54%, transparent 100%),
-    linear-gradient(145deg, #211b16 0%, #17120f 58%, #100d0b 100%) !important;
+  background: radial-gradient(ellipse at 50% 42%,
+    #30251b 0%,
+    #211911 48%,
+    #15100d 82%,
+    #100c0a 100%) !important;
 }
 
 html.light-theme .product-card .card-front {
-  background:
-    radial-gradient(ellipse 76% 64% at 50% 38%, rgba(255,246,224,.30) 0%, rgba(255,246,224,.10) 56%, transparent 100%),
-    linear-gradient(145deg, #fbf5e9 0%, #f4ead8 58%, #eadbc1 100%) !important;
+  background: radial-gradient(ellipse at 50% 42%,
+    #fff8e9 0%,
+    #f8edda 48%,
+    #eddfc7 82%,
+    #e5d5ba 100%) !important;
 }
 
 @media (max-width: 720px) {
   .product-card .card-front {
-    background:
-      radial-gradient(ellipse 78% 62% at 50% 38%, rgba(201,169,110,.05) 0%, rgba(201,169,110,.015) 58%, transparent 100%),
-      linear-gradient(145deg, #211b16 0%, #17120f 58%, #100d0b 100%) !important;
+    background: radial-gradient(ellipse at 50% 42%,
+      #2b2118 0%,
+      #201811 48%,
+      #15100d 82%,
+      #100c0a 100%) !important;
   }
 
   html.light-theme .product-card .card-front {
-    background:
-      radial-gradient(ellipse 78% 62% at 50% 38%, rgba(255,246,224,.26) 0%, rgba(255,246,224,.08) 58%, transparent 100%),
-      linear-gradient(145deg, #fbf5e9 0%, #f4ead8 58%, #eadbc1 100%) !important;
+    background: radial-gradient(ellipse at 50% 42%,
+      #fff7e7 0%,
+      #f6ead5 48%,
+      #ecddc4 82%,
+      #e5d5ba 100%) !important;
   }
 }
