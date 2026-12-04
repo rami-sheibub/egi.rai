@@ -765,3 +765,132 @@ html.light-theme #genderFilter .custom-select-option:hover { background: rgba(17
   border-radius: 2px;
 }
 .hero-copy .hero-about-link { animation-delay: .5s; }
+
+
+/* Раздельный выбор объёма и визуальный счётчик стоимости в карточке аромата. */
+.modal-volume-price-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(118px, .85fr);
+  align-items: end;
+  gap: 10px;
+}
+.modal-volume-field {
+  min-width: 0;
+}
+.modal-volume-field .modal-volume-label {
+  display: block;
+  margin: 20px 0 8px;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+html.light-theme .modal-volume-field .modal-volume-label {
+  color: var(--gold);
+}
+.modal-volume-field .custom-select {
+  width: 100%;
+  min-width: 0;
+}
+.modal-volume-field .custom-select-trigger {
+  min-width: 0;
+}
+.modal-volume-field .custom-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.modal-price-panel {
+  min-width: 0;
+  min-height: 47px;
+  box-sizing: border-box;
+  padding: 7px 11px 8px;
+  border: 1px solid rgba(201, 169, 110, .48);
+  border-radius: 9px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+html.light-theme .modal-price-panel {
+  background: #fdfaf3;
+  border-color: rgba(138, 90, 18, .35);
+}
+.modal-price-caption {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font: 600 9px/1.2 "DM Sans", sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.modal-price-output {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--gold-light);
+  font: 700 20px/1.15 "DM Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html.light-theme .modal-price-output {
+  color: var(--gold);
+}
+.modal-price-digits {
+  display: inline-flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+.modal-price-digit-window {
+  display: inline-block;
+  width: .62em;
+  height: 1.15em;
+  overflow: hidden;
+  text-align: center;
+}
+.modal-price-digit-strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+  transition: transform .62s cubic-bezier(.22, .75, .25, 1);
+  will-change: transform;
+}
+.modal-price-digit-strip > span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+}
+.modal-price-group {
+  display: inline-block;
+  width: .3em;
+  text-align: center;
+}
+.modal-price-currency {
+  flex: 0 0 auto;
+  font-size: .8em;
+}
+@media (max-width: 420px) {
+  .modal-volume-price-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(104px, .78fr);
+    gap: 8px;
+  }
+  .modal-price-panel {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+  .modal-price-output {
+    font-size: 18px;
+  }
+  .modal-volume-field .custom-select-trigger {
+    padding-right: 9px;
+    padding-left: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-price-digit-strip {
+    transition: none;
+  }
+}
