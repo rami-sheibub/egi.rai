@@ -362,7 +362,7 @@ if (searchInput) {
   searchInput.addEventListener("input", () => { currentLimit = 12; renderProducts(); });
 }
 // --- КАСТОМНЫЕ СЕЛЕКТЫ ---
-function setupCustomSelect(el, onChange) {
+function setupCustomSelect(el, onChange, formatLabel) {
   if (!el) return;
   const trigger = el.querySelector(".custom-select-trigger");
   const label = el.querySelector(".custom-select-label");
@@ -384,7 +384,7 @@ function setupCustomSelect(el, onChange) {
     const text = opt.textContent;
 
     el.setAttribute("data-value", value);
-    label.textContent = text;
+    label.textContent = formatLabel ? formatLabel(value, opt) : text;
 
     options.querySelectorAll(".custom-select-option").forEach(o => o.classList.remove("selected"));
     opt.classList.add("selected");
@@ -553,7 +553,7 @@ function updateModalPrice(volume) {
 }
 
 // Кастомный селект меняет только визуальную цену. data-value остаётся источником объёма для заказа.
-setupCustomSelect(modalVolume, updateModalPrice);
+setupCustomSelect(modalVolume, updateModalPrice, value => value + " мл");
 updateModalPrice(modalVolume ? modalVolume.getAttribute("data-value") : "5");
 
 
@@ -625,7 +625,7 @@ function openProductDetails(brand, name) {
   if (modalVolume) {
     modalVolume.setAttribute("data-value", "5");
     const volLabel = modalVolume.querySelector(".custom-select-label");
-    if (volLabel) volLabel.textContent = "5 мл (500 ₽)";
+    if (volLabel) volLabel.textContent = "5 мл";
     modalVolume.querySelectorAll(".custom-select-option").forEach(option => {
       option.classList.toggle("selected", option.getAttribute("data-value") === "5");
     });
