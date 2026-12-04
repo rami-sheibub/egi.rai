@@ -1133,10 +1133,14 @@ if (toTop && scrollIcon) {
     }
 
     if (isSecondHalf) {
-      scrollIcon.innerHTML = "&uarr;";
+      scrollIcon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+      toTop.setAttribute("aria-label", "Прокрутить страницу наверх");
+      toTop.title = "Наверх";
       toTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      scrollIcon.innerHTML = "&darr;";
+      scrollIcon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6.5-6.5L12 19l6.5-6.5"/></svg>';
+      toTop.setAttribute("aria-label", "Прокрутить страницу вниз");
+      toTop.title = "Вниз";
       toTop.onclick = () => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
     }
   };
