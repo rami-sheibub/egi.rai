@@ -2649,3 +2649,14 @@ html.light-theme .hero-btn-arrow {
     font-size: 11px;
   }
 }
+
+
+/* Match the accordion up/down chevron to the warm cart-icon accent. */
+.finder-toggle svg {
+  color: var(--gold-light);
+  stroke: currentColor;
+}
+html.light-theme .finder-toggle svg {
+  color: #b86b1f;
+  stroke: currentColor;
+}
