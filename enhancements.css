@@ -2207,3 +2207,57 @@ html.light-theme .mini-label {
 }
 .bottle.shake .bottle-liquid::before { animation-duration: 1.5s !important; }
 .bottle.shake .bottle-liquid::after { animation-duration: 1.2s !important; }
+
+/* EGI.RAI — subtle label corners and fuller, animated perfume fill. */
+/* A very small radius softens the labels without changing their shape. */
+.bottle-label { border-radius: 3px !important; }
+.bottle-label::before { border-radius: 2px !important; }
+.mini-label { border-radius: 2px !important; }
+.mini-label::before { border-radius: 1px !important; }
+
+/* Raise the liquid level slightly while preserving a visible gap below each label. */
+.bottle-body > .bottle-liquid {
+  height: 88% !important;
+  animation: heroLiquidLevelSmooth 8s ease-in-out infinite !important;
+}
+.mini-body > .mini-liquid {
+  height: 81% !important;
+  transform: scaleY(.99);
+  transform-origin: center bottom;
+  animation: miniLiquidLevelSmooth 7.5s ease-in-out infinite !important;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+@keyframes miniLiquidLevelSmooth {
+  0%, 100% { transform: scaleY(.99); }
+  25% { transform: scaleY(.995); }
+  50% { transform: scaleY(1); }
+  75% { transform: scaleY(.995); }
+}
+.mini-body > .mini-liquid::before {
+  top: -7px !important;
+  height: 13px !important;
+  animation: miniWaveFlowSmooth 7.5s linear infinite !important;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.mini-body > .mini-liquid::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -50%;
+  width: 200%;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255,244,218,.075);
+  animation: miniWaveFlowSmooth 10s linear infinite reverse;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+@keyframes miniWaveFlowSmooth {
+  0% { transform: translate3d(-4%,0,0) scaleY(1); }
+  25% { transform: translate3d(1%,0,0) scaleY(1.025); }
+  50% { transform: translate3d(4%,0,0) scaleY(1.04); }
+  75% { transform: translate3d(-1%,0,0) scaleY(1.025); }
+  100% { transform: translate3d(-4%,0,0) scaleY(1); }
+}
