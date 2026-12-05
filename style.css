@@ -3948,3 +3948,10 @@ em, i { font-style: normal !important; }
     animation: none !important;
   }
 }
+
+
+/* Remove the oval hover halo behind the catalog bottle; keep bottle silhouette glow. */
+html .product-card:hover .product-info::before,
+html.light-theme .product-card:hover .product-info::before {
+  opacity: 0 !important;
+}
