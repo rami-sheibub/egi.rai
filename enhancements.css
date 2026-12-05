@@ -1769,11 +1769,14 @@ html.light-theme .product-card .card-front {
 }
 
 
-/* Touch catalog: tap to toggle the same floating motion used by desktop hover. */
+/* Touch catalog: tap to toggle floating motion without fighting the resting transform. */
+@keyframes miniFloatTouch {
+  0%, 100% { translate: 0 -10px; rotate: 2deg; scale: 1.08; }
+  50% { translate: 0 -14px; rotate: -1deg; scale: 1.1; }
+}
 @media (hover: none) and (pointer: coarse) {
   .product-card.bottle-floating .product-visual .mini-perfume {
-    transform: translateY(-10px) rotate(2deg) scale(1.08) !important;
-    animation: miniFloat 2.4s ease-in-out .18s infinite !important;
+    animation: miniFloatTouch 2.4s ease-in-out .18s infinite !important;
     filter: none !important;
   }
 }
