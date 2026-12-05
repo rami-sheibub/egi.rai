@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Схематичное изображение расположения бутика">
+<defs><pattern id="grain" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#b89b62" opacity=".12"/></pattern></defs>
+<rect width="960" height="600" fill="#181715"/><rect width="960" height="600" fill="url(#grain)"/>
+<g fill="#28251f" stroke="#4a4030" stroke-width="2">
+<path d="M-30 30h230v135H-30zM235 24h170v142H235zM440 18h205v155H440zM680 26h310v125H680zM-20 215h190v140H-20zM205 210h190v145H205zM430 218h190v132H430zM660 205h160v150H660zM850 200h140v160H850zM-10 405h220v180H-10zM245 390h180v190H245zM455 400h190v180H455zM680 395h310v185H680z"/>
+</g>
+<g fill="none" stroke="#79694b" stroke-width="20" opacity=".72"><path d="M-30 185H990M-30 380H990M215 -20V630M420 -20V630M650 -20V630M835 -20V630"/></g>
+<g fill="none" stroke="#c1a36b" stroke-width="2" opacity=".5"><path d="M0 195H960M0 390H960M225 0V600M430 0V600M660 0V600M845 0V600"/></g>
+<path d="M485 296c0-49 39-88 88-88s88 39 88 88c0 65-88 158-88 158s-88-93-88-158z" fill="#c9a96e" stroke="#f1dfb7" stroke-width="5"/>
+<circle cx="573" cy="294" r="27" fill="#211d17"/><circle cx="573" cy="294" r="10" fill="#e5c98f"/>
+<rect x="40" y="38" width="238" height="44" rx="22" fill="#201d18" stroke="#806b47"/><text x="159" y="66" text-anchor="middle" fill="#d6bd8b" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">EGI.RAI • БУТИК</text>
+<text x="920" y="558" text-anchor="end" fill="#9c8b6b" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">СХЕМА РАСПОЛОЖЕНИЯ</text>
+</svg>
