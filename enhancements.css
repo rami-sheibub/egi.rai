@@ -2261,3 +2261,22 @@ html.light-theme .mini-label {
   75% { transform: translate3d(-1%,0,0) scaleY(1.025); }
   100% { transform: translate3d(-4%,0,0) scaleY(1); }
 }
+
+
+/* Light theme: give the opaque liquid itself a barely undulating surface.
+   The translucent highlights remain secondary; this shapes the actual fill. */
+html.light-theme .bottle-body > .bottle-liquid,
+html.light-theme .mini-body > .mini-liquid {
+  clip-path: polygon(
+    0 1.2%,
+    12% .5%,
+    25% 1.6%,
+    39% .3%,
+    53% 1.5%,
+    67% .4%,
+    82% 1.7%,
+    100% .6%,
+    100% 100%,
+    0 100%
+  ) !important;
+}
