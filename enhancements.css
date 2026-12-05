@@ -2761,3 +2761,47 @@ html.light-theme #orderModal .scent-note-content {
 html.light-theme #orderModal .scent-note-level {
   background-color: rgba(138,90,18,.08) !important;
 }
+
+/* Product modal: keep the volume dropdown inside its column and clear of its label. */
+#orderModal .modal-volume-field {
+  min-width: 0;
+  position: relative;
+}
+#orderModal .modal-volume-field .modal-volume-label {
+  position: relative;
+  z-index: 2;
+  margin-top: 14px;
+  line-height: 1.4;
+}
+#orderModal #modalVolume {
+  width: 100%;
+  min-width: 0;
+}
+#orderModal #modalVolume .custom-select-options {
+  box-sizing: border-box;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-height: clamp(112px, 22vh, 168px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#orderModal #modalVolume .custom-select-option {
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  #orderModal .modal-volume-price-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+    gap: 8px;
+  }
+  #orderModal #modalVolume .custom-select-trigger {
+    padding-right: 10px;
+    padding-left: 10px;
+    font-size: 13px;
+  }
+  #orderModal #modalVolume .custom-select-options {
+    max-height: clamp(104px, 19vh, 145px);
+  }
+}
