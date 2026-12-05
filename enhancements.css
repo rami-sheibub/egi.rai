@@ -2392,11 +2392,11 @@ html.light-theme .product-card .product-brand::before {
   flex: 0 1 auto;
   margin: 0;
   padding: 6px 14px;
-  border: 1px solid rgba(201,169,110,.48);
+  border: 1px solid rgba(201,169,110,.24);
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(201,169,110,.17), rgba(201,169,110,.055));
+  background: rgba(201,169,110,.045);
   color: var(--ink);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 7px rgba(0,0,0,.1);
+  box-shadow: none;
   font-size: clamp(13px, 1.05vw, 15px);
   font-weight: 600;
   line-height: 1.22;
@@ -2422,10 +2422,10 @@ html.light-theme .product-card .product-brand::after {
   box-shadow: none !important;
 }
 html.light-theme .product-card .product-name {
-  border-color: rgba(138,90,18,.38);
-  background: linear-gradient(135deg, rgba(255,252,244,.92), rgba(232,205,158,.38));
+  border-color: rgba(138,90,18,.24);
+  background: rgba(232,205,158,.12);
   color: #49351d;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 7px rgba(111,77,28,.09);
+  box-shadow: none;
 }
 @media (max-width: 720px) {
   .product-card .product-info { gap: 4px; }
