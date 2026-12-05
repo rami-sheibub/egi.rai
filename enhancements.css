@@ -2805,3 +2805,12 @@ html.light-theme #orderModal .scent-note-level {
     max-height: clamp(104px, 19vh, 145px);
   }
 }
+
+
+/* Product modal volume field: remove the accidental tinted surface behind its label. */
+html.light-theme #orderModal .modal-volume-field {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
