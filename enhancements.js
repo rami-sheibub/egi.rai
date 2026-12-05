@@ -211,4 +211,18 @@
 
   // Небольшие улучшения доступности карточек и интерактивных элементов.
   $$(".product-card button").forEach(button=>button.setAttribute("aria-label",button.getAttribute("title")||button.textContent.trim()||"Действие с ароматом"));
+
+
+  // На сенсорных экранах касание фиксирует состояние левитации до следующего касания.
+  const touchCatalog = window.matchMedia("(hover: none) and (pointer: coarse)");
+  if (touchCatalog.matches) {
+    document.addEventListener("click", event => {
+      const card = event.target.closest(".product-card");
+      if (!card || event.target.closest("button, a, input, select, textarea")) return;
+      const wasFloating = card.classList.contains("bottle-floating");
+      $$(".product-card.bottle-floating").forEach(item => item.classList.remove("bottle-floating"));
+      if (!wasFloating) card.classList.add("bottle-floating");
+    });
+  }
+
 })();
