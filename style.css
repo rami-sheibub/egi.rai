@@ -2652,7 +2652,7 @@ html.light-theme .icon-sun {
     display: block;
     flex-shrink: 0;
     margin: 0;
-    transform: translateX(1px); /* Сдвигаем домик чуть вправо для идеального центра */
+    transform: none;
   }
 
   .floating-bottom-right { bottom: 15px; right: 15px; gap: 10px; }
