@@ -1672,3 +1672,27 @@ html.light-theme .product-card .card-front {
       0 10px 22px rgba(90,60,15,.13) !important;
   }
 }
+
+/* Touch devices: remove the idle bottle shadow and use a deliberate hover-like tap response. */
+@keyframes mobileCatalogBottleTap {
+  0%, 100% {
+    transform: translateY(13px) rotate(-3deg) scale(.96);
+    filter: none;
+  }
+  45% {
+    transform: translateY(5px) rotate(0deg) scale(1.02);
+    filter: drop-shadow(0 0 16px rgba(201,169,110,.48));
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .product-card .product-visual .mini-perfume,
+  .product-card:hover .product-visual .mini-perfume {
+    transform: translateY(13px) rotate(-3deg) scale(.96) !important;
+    filter: none !important;
+    transition: transform .3s cubic-bezier(.2,.7,.2,1), filter .3s ease;
+  }
+
+  .product-card:active .product-visual .mini-perfume {
+    animation: mobileCatalogBottleTap .42s ease-out both !important;
+  }
+}
