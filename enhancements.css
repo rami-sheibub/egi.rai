@@ -1885,3 +1885,285 @@ html.light-theme .product-card .card-add-btn:focus-visible {
     animation: eriBottleLevitateDesktop 2.4s ease-in-out .12s infinite !important;
   }
 }
+
+
+/* EGI.RAI — refined matte bottle finish.
+   Adds restrained bevels and material depth without glossy highlights or glow. */
+
+/* Hero bottle: quieter, satin-frosted surfaces. */
+.bottle:hover {
+  filter: drop-shadow(0 22px 34px rgba(0,0,0,.42)) !important;
+}
+html.light-theme .bottle:hover {
+  filter: drop-shadow(0 18px 30px rgba(90,60,15,.22)) !important;
+}
+.bottle-cap {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, #29231d 0%, #40372b 24%, #514534 50%, #40372b 76%, #29231d 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -4px 8px rgba(0,0,0,.42),
+    inset 5px 0 9px rgba(0,0,0,.18),
+    inset -5px 0 9px rgba(0,0,0,.18),
+    0 5px 12px rgba(0,0,0,.34) !important;
+}
+html.light-theme .bottle-cap {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, #896b3b 0%, #aa8952 25%, #c3a875 50%, #aa8952 75%, #896b3b 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 -4px 8px rgba(82,58,25,.22),
+    0 5px 12px rgba(90,60,15,.2) !important;
+}
+.bottle-neck {
+  background: linear-gradient(90deg,#30281f 0%,#4a3c2d 28%,#62513b 50%,#4a3c2d 72%,#30281f 100%) !important;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.42), inset 0 -1px 0 rgba(255,255,255,.06) !important;
+}
+html.light-theme .bottle-neck {
+  background: linear-gradient(90deg,#896b3b,#aa8952,#c3a875,#aa8952,#896b3b) !important;
+}
+.bottle-body {
+  background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 28%,rgba(28,22,16,.48) 66%,rgba(8,6,4,.72)) !important;
+  border-color: rgba(196,177,143,.42) !important;
+  box-shadow:
+    inset 0 0 30px rgba(0,0,0,.58),
+    inset 1px 0 0 rgba(255,255,255,.13),
+    inset -1px 0 0 rgba(0,0,0,.34),
+    10px 20px 36px rgba(0,0,0,.38) !important;
+}
+.bottle-body::before {
+  content: "";
+  position: absolute;
+  inset: 9px 9px 12px;
+  border-left: 2px solid rgba(255,255,255,.075);
+  border-right: 2px solid rgba(0,0,0,.12);
+  border-radius: 40px 40px 46px 46px;
+  pointer-events: none;
+  z-index: 5;
+}
+html.light-theme .bottle-body {
+  background: linear-gradient(145deg,rgba(255,255,255,.72),rgba(249,242,226,.48) 45%,rgba(202,174,126,.25)) !important;
+  border-color: rgba(145,112,62,.48) !important;
+  box-shadow:
+    inset 0 0 22px rgba(117,84,38,.10),
+    inset 1px 0 0 rgba(255,255,255,.72),
+    10px 18px 34px rgba(90,60,15,.2) !important;
+}
+html.light-theme .bottle-body::before {
+  border-left-color: rgba(255,255,255,.55);
+  border-right-color: rgba(116,84,42,.12);
+}
+.bottle-liquid {
+  background: linear-gradient(180deg,rgba(190,151,82,.82) 0%,rgba(137,94,34,.96) 100%) !important;
+  box-shadow: inset 0 5px 14px rgba(255,230,180,.16) !important;
+}
+html.light-theme .bottle-liquid {
+  background: linear-gradient(180deg,rgba(207,174,113,.86),rgba(158,116,53,.94)) !important;
+}
+.bottle-liquid::before {
+  background: rgba(226,205,166,.16) !important;
+}
+.bottle-liquid::after {
+  background: rgba(255,244,218,.12) !important;
+}
+.bottle-liquid-bubbles span {
+  box-shadow: none !important;
+  opacity: .48 !important;
+}
+html.light-theme .bottle-liquid-bubbles span {
+  box-shadow: none !important;
+}
+.bottle-glass-front {
+  box-shadow:
+    inset -10px -12px 30px rgba(0,0,0,.28),
+    inset 7px 7px 22px rgba(255,255,255,.045) !important;
+}
+.bottle-glass-front::before {
+  content: "";
+  position: absolute;
+  inset: 5px 7px 7px;
+  border: 1px solid rgba(226,211,183,.13);
+  border-radius: 27px 27px 42px 42px;
+  pointer-events: none;
+}
+html.light-theme .bottle-glass-front {
+  box-shadow:
+    inset -8px -8px 24px rgba(115,82,39,.14),
+    inset 7px 7px 20px rgba(255,255,255,.36) !important;
+}
+html.light-theme .bottle-glass-front::before {
+  border-color: rgba(142,112,68,.22);
+}
+.bottle-shine {
+  opacity: .28 !important;
+  filter: blur(11px) !important;
+}
+html.light-theme .bottle-shine {
+  opacity: .42 !important;
+}
+.bottle-label {
+  background: linear-gradient(180deg,#211d18 0%,#15120e 100%) !important;
+  border-color: rgba(190,164,119,.48) !important;
+  box-shadow:
+    0 5px 16px rgba(0,0,0,.34),
+    inset 0 1px 0 rgba(255,255,255,.035),
+    inset 0 -1px 0 rgba(0,0,0,.42) !important;
+}
+.bottle-label::before {
+  border-color: rgba(207,181,137,.22) !important;
+}
+.bottle-label span {
+  text-shadow: 0 1px 0 rgba(0,0,0,.55) !important;
+}
+html.light-theme .bottle-label {
+  background: linear-gradient(180deg,#f3ead7 0%,#e6d5b6 100%) !important;
+  border-color: rgba(138,105,57,.48) !important;
+  box-shadow: 0 6px 16px rgba(90,60,15,.16), inset 0 1px 0 rgba(255,255,255,.62) !important;
+}
+
+/* Catalog miniatures: clearer bottle geometry at small scale. */
+.product-card .mini-perfume {
+  filter: drop-shadow(0 5px 9px rgba(0,0,0,.32)) !important;
+}
+.mini-cap {
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+    linear-gradient(90deg,#29231d 0%,#40372b 24%,#514534 50%,#40372b 76%,#29231d 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -2px 4px rgba(0,0,0,.42),
+    0 2px 5px rgba(0,0,0,.32) !important;
+}
+.mini-cap::before {
+  content: "";
+  position: absolute;
+  inset: 3px 5px auto;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255,255,255,.055);
+}
+html.light-theme .mini-cap {
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),
+    linear-gradient(90deg,#896b3b,#aa8952,#c3a875,#aa8952,#896b3b) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -2px 4px rgba(82,58,25,.2), 0 2px 5px rgba(90,60,15,.18) !important;
+}
+.mini-neck {
+  background: linear-gradient(90deg,#30281f,#4a3c2d,#62513b,#4a3c2d,#30281f) !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.38) !important;
+  position: relative;
+}
+.mini-neck::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0;
+  height: 2px;
+  background: rgba(190,164,119,.25);
+}
+html.light-theme .mini-neck {
+  background: linear-gradient(90deg,#896b3b,#aa8952,#c3a875,#aa8952,#896b3b) !important;
+}
+.mini-body {
+  background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 30%,rgba(28,22,16,.48) 68%,rgba(8,6,4,.72)) !important;
+  border-color: rgba(196,177,143,.42) !important;
+  box-shadow:
+    inset 0 0 10px rgba(0,0,0,.5),
+    inset 1px 0 0 rgba(255,255,255,.12),
+    0 5px 11px rgba(0,0,0,.32) !important;
+}
+.mini-body::before {
+  content: "";
+  position: absolute;
+  inset: 3px 3px 4px;
+  border-left: 1px solid rgba(255,255,255,.09);
+  border-right: 1px solid rgba(0,0,0,.16);
+  border-radius: 5px 5px 11px 11px;
+  pointer-events: none;
+  z-index: 5;
+}
+.mini-body::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(224,205,169,.16);
+  pointer-events: none;
+  z-index: 5;
+}
+html.light-theme .mini-body {
+  background: linear-gradient(145deg,rgba(255,255,255,.78),rgba(249,242,226,.5) 48%,rgba(202,174,126,.24)) !important;
+  border-color: rgba(145,112,62,.48) !important;
+  box-shadow: inset 0 0 9px rgba(117,84,38,.1), inset 1px 0 0 rgba(255,255,255,.7), 0 5px 11px rgba(90,60,15,.18) !important;
+}
+html.light-theme .mini-body::before {
+  border-left-color: rgba(255,255,255,.56);
+  border-right-color: rgba(116,84,42,.12);
+}
+html.light-theme .mini-body::after {
+  background: rgba(142,112,68,.2);
+}
+.mini-liquid {
+  background: linear-gradient(180deg,rgba(190,151,82,.82),rgba(137,94,34,.96)) !important;
+  box-shadow: inset 0 3px 8px rgba(255,230,180,.15) !important;
+}
+html.light-theme .mini-liquid {
+  background: linear-gradient(180deg,rgba(207,174,113,.86),rgba(158,116,53,.94)) !important;
+}
+.mini-liquid::before {
+  background: rgba(226,205,166,.18) !important;
+}
+.mini-glass-front {
+  box-shadow:
+    inset -3px -3px 8px rgba(0,0,0,.28),
+    inset 3px 3px 8px rgba(255,255,255,.035) !important;
+}
+.mini-glass-front::before {
+  content: "";
+  position: absolute;
+  inset: 2px 3px 3px;
+  border: 1px solid rgba(226,211,183,.14);
+  border-radius: 6px 6px 12px 12px;
+}
+html.light-theme .mini-glass-front {
+  box-shadow: inset -3px -3px 8px rgba(115,82,39,.14), inset 3px 3px 8px rgba(255,255,255,.32) !important;
+}
+html.light-theme .mini-glass-front::before {
+  border-color: rgba(142,112,68,.22);
+}
+.mini-shine {
+  opacity: .28 !important;
+  filter: blur(4px) !important;
+}
+html.light-theme .mini-shine {
+  opacity: .42 !important;
+}
+.mini-label {
+  background: linear-gradient(180deg,#211d18 0%,#15120e 100%) !important;
+  border-color: rgba(190,164,119,.48) !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+.mini-label::before {
+  border-color: rgba(207,181,137,.22) !important;
+}
+html.light-theme .mini-label {
+  background: linear-gradient(180deg,#f3ead7 0%,#e6d5b6 100%) !important;
+  border-color: rgba(138,105,57,.48) !important;
+}
+/* Levitation stays, but its former golden halo is removed. */
+@media (hover: hover) and (pointer: fine) {
+  html .product-card:hover .product-visual .mini-perfume {
+    filter: drop-shadow(0 6px 11px rgba(0,0,0,.34)) !important;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  html .product-card.bottle-floating .product-visual .mini-perfume {
+    filter: drop-shadow(0 6px 11px rgba(0,0,0,.34)) !important;
+  }
+}
