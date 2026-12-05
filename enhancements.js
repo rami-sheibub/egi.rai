@@ -209,6 +209,4 @@
     updateCartUI();
   }
 
-  // Небольшие улучшения доступности карточек и интерактивных элементов.
-  $$(".product-card button").forEach(button=>button.setAttribute("aria-label",button.getAttribute("title")||button.textContent.trim()||"Действие с ароматом"));
 })();
