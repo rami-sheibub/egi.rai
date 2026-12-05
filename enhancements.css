@@ -1780,3 +1780,16 @@ html.light-theme .product-card .card-front {
     filter: none !important;
   }
 }
+
+
+/* Mobile bottle levitation: keep the lift subtle, not as high as desktop. */
+@keyframes mobileBottleFloat {
+  0%, 100% { transform: translateY(-3px) rotate(2deg) scale(1.04); }
+  50% { transform: translateY(-6px) rotate(-1deg) scale(1.05); }
+}
+@media (hover: none) and (pointer: coarse) {
+  .product-card.bottle-floating .product-visual .mini-perfume {
+    transform: translateY(-3px) rotate(2deg) scale(1.04) !important;
+    animation: mobileBottleFloat 2.4s ease-in-out .18s infinite !important;
+  }
+}
