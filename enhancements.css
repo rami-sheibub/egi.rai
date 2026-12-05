@@ -2280,3 +2280,77 @@ html.light-theme .mini-body > .mini-liquid {
     0 100%
   ) !important;
 }
+
+
+/* EGI.RAI catalog: full scent-name capsule + softly fading lower brand bowl. */
+.product-card .product-info {
+  gap: 5px;
+}
+.product-card .product-name {
+  order: 1;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 30px !important;
+  flex: 0 0 auto;
+  margin: 0 0 1px;
+  padding: 6px 13px;
+  border: 1px solid rgba(201,169,110,.48);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(201,169,110,.17), rgba(201,169,110,.055));
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 7px rgba(0,0,0,.1);
+  line-height: 1.25;
+  text-align: center;
+}
+.product-card .product-brand {
+  position: relative;
+  isolation: isolate;
+  order: 2;
+  min-height: 23px;
+  margin: 0 !important;
+  padding: 5px 13px 7px;
+  border: 0;
+  border-radius: 0 0 999px 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--gold-light);
+}
+.product-card .product-brand::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid rgba(201,169,110,.46);
+  border-top: 0;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(to bottom, rgba(201,169,110,0), rgba(201,169,110,.105) 58%, rgba(201,169,110,.045));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.2) 24%, #000 62%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.2) 24%, #000 62%);
+  pointer-events: none;
+}
+.product-card .card-add-btn { order: 3; }
+html.light-theme .product-card .product-name {
+  border-color: rgba(138,90,18,.38);
+  background: linear-gradient(135deg, rgba(255,252,244,.92), rgba(232,205,158,.38));
+  color: #49351d;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 7px rgba(111,77,28,.09);
+}
+html.light-theme .product-card .product-brand { color: #76501d; }
+html.light-theme .product-card .product-brand::before {
+  border-color: rgba(138,90,18,.38);
+  background: linear-gradient(to bottom, rgba(255,250,238,0), rgba(232,205,158,.42) 58%, rgba(232,205,158,.2));
+}
+@media (max-width: 720px) {
+  .product-card .product-info { gap: 4px; }
+  .product-card .product-name {
+    min-height: 27px !important;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .product-card .product-brand {
+    min-height: 21px;
+    padding: 4px 10px 6px;
+    font-size: 8px;
+  }
+}
