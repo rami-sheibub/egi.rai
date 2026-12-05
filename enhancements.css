@@ -2749,3 +2749,15 @@ html.light-theme .modal-content .modal-detail-label,
 html.light-theme .modal-content .modal-volume-label {
   color: #805719;
 }
+
+/* Product modal note groups: keep the heading and note names on one continuous surface. */
+html.light-theme #orderModal .scent-pyramid-item {
+  background-color: #f3ead9;
+}
+html.light-theme #orderModal .scent-note-heading,
+html.light-theme #orderModal .scent-note-content {
+  background-color: transparent !important;
+}
+html.light-theme #orderModal .scent-note-level {
+  background-color: rgba(138,90,18,.08) !important;
+}
