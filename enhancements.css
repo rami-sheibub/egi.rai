@@ -2360,8 +2360,8 @@ html.light-theme .product-card .product-brand::before {
 .product-card .product-info {
   gap: 5px;
 }
-.product-card .product-name {
-  order: 0;
+ .product-card .product-name {
+  order: 1;
   box-sizing: border-box;
   width: fit-content;
   max-width: 100%;
@@ -2380,8 +2380,8 @@ html.light-theme .product-card .product-brand::before {
   text-align: center;
   overflow-wrap: anywhere;
 }
-.product-card .product-brand {
-  order: 1;
+ .product-card .product-brand {
+  order: 0;
   position: static;
   min-height: 0;
   margin: 0 !important;
