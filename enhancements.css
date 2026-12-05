@@ -1672,3 +1672,98 @@ html.light-theme .product-card .card-front {
       0 10px 22px rgba(90,60,15,.13) !important;
   }
 }
+
+/* Touch devices: remove the idle bottle shadow and use a deliberate hover-like tap response. */
+@keyframes mobileCatalogBottleTap {
+  0%, 100% {
+    transform: translateY(13px) rotate(-3deg) scale(.96);
+    filter: none;
+  }
+  45% {
+    transform: translateY(5px) rotate(0deg) scale(1.02);
+    filter: drop-shadow(0 0 16px rgba(201,169,110,.48));
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .product-card .product-visual .mini-perfume,
+  .product-card:hover .product-visual .mini-perfume {
+    transform: translateY(13px) rotate(-3deg) scale(.96) !important;
+    filter: none !important;
+    transition: transform .3s cubic-bezier(.2,.7,.2,1), filter .3s ease;
+  }
+
+  .product-card:active .product-visual .mini-perfume {
+    animation: mobileCatalogBottleTap .42s ease-out both !important;
+  }
+}
+
+/* Light theme catalog: soften the cream gradient and remove the heavy gold-brown falloff. */
+html.light-theme .product-card .card-front {
+  background: radial-gradient(ellipse at 50% 30%,
+    #fffefa 0%,
+    #fdf9f0 42%,
+    #f7f0e3 78%,
+    #f2eadb 100%) !important;
+  box-shadow:
+    inset 0 1px 5px rgba(255,255,255,.82),
+    inset 0 -5px 12px rgba(126,82,24,.045),
+    0 8px 20px rgba(90,60,15,.09) !important;
+}
+@media (max-width: 720px) {
+  html.light-theme .product-card .card-front {
+    background: radial-gradient(ellipse at 50% 30%,
+      #fffefa 0%,
+      #fcf8ef 48%,
+      #f6efe2 100%) !important;
+    box-shadow:
+      inset 0 1px 4px rgba(255,255,255,.8),
+      inset 0 -4px 10px rgba(126,82,24,.035),
+      0 7px 17px rgba(90,60,15,.08) !important;
+  }
+}
+
+
+/* Final mobile catalog correction: mirror desktop hover levitation on touch. */
+@media (hover: none) and (pointer: coarse) {
+  .product-card .product-visual .mini-perfume,
+  .product-card:hover .product-visual .mini-perfume {
+    transform: translateY(13px) rotate(-3deg) scale(.96) !important;
+    filter: none !important;
+    animation: none !important;
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1) !important;
+    will-change: transform;
+  }
+
+  .product-card:active .product-visual .mini-perfume {
+    transform: translateY(-10px) rotate(2deg) scale(1.08) !important;
+    animation: miniFloat 2.4s ease-in-out .18s infinite !important;
+    filter: none !important;
+  }
+}
+
+/* Remove the clipped drop-shadow from miniature bottles in every catalog state. */
+.product-card .product-visual .mini-perfume,
+.product-card:hover .product-visual .mini-perfume,
+.product-card:active .product-visual .mini-perfume {
+  filter: none !important;
+}
+
+/* Light catalog: a clearly visible ivory-to-champagne gradient, without muddy brown edges. */
+html.light-theme .product-card .card-front {
+  background: linear-gradient(135deg,
+    #fffefa 0%,
+    #fff6e5 27%,
+    #f3e2c2 62%,
+    #e8d0a4 100%) !important;
+  box-shadow: none !important;
+}
+@media (max-width: 720px) {
+  html.light-theme .product-card .card-front {
+    background: linear-gradient(135deg,
+      #fffefa 0%,
+      #fff5df 30%,
+      #f1dfbd 68%,
+      #e6cca0 100%) !important;
+    box-shadow: none !important;
+  }
+}
