@@ -2317,15 +2317,16 @@ html.light-theme .addr-item {
   aspect-ratio: 16 / 10;
 }
 
-.addr-map img {
+.addr-map iframe {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  border: 0;
+  pointer-events: none;
 }
 
 .addr-map::after {
-  content: "Открыть в Яндекс Картах ↗";
+  content: "Открыть на карте ↗";
   position: absolute;
   inset: 0;
   display: flex;
@@ -2337,7 +2338,7 @@ html.light-theme .addr-item {
   letter-spacing: 0.5px;
   color: var(--gold);
   background: linear-gradient(to top, rgba(13,11,10,0.75) 0%, transparent 45%);
-  opacity: 0.88;
+  opacity: 0;
   transition: opacity 0.25s;
   pointer-events: none;
 }
