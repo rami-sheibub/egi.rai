@@ -2167,3 +2167,43 @@ html.light-theme .mini-label {
     filter: drop-shadow(0 6px 11px rgba(0,0,0,.34)) !important;
   }
 }
+
+/* EGI.RAI — smoother hero liquid motion.
+   Animate on the compositor instead of recalculating the liquid height every frame. */
+@keyframes heroLiquidLevelSmooth {
+  0%, 100% { transform: scaleY(.982); }
+  25% { transform: scaleY(.991); }
+  50% { transform: scaleY(1); }
+  75% { transform: scaleY(.991); }
+}
+@keyframes heroWaveFlowSmooth {
+  0% { transform: translate3d(-4%, 0, 0) scaleY(1); }
+  25% { transform: translate3d(1%, 0, 0) scaleY(1.025); }
+  50% { transform: translate3d(4%, 0, 0) scaleY(1.04); }
+  75% { transform: translate3d(-1%, 0, 0) scaleY(1.025); }
+  100% { transform: translate3d(-4%, 0, 0) scaleY(1); }
+}
+.bottle-body > .bottle-liquid {
+  height: 85% !important;
+  transform: scaleY(.982);
+  transform-origin: center bottom;
+  animation: heroLiquidLevelSmooth 8s ease-in-out infinite !important;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.bottle-body > .bottle-liquid::before {
+  animation: heroWaveFlowSmooth 10s linear infinite !important;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.bottle-body > .bottle-liquid::after {
+  animation: heroWaveFlowSmooth 13s linear infinite reverse !important;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+/* The bottle itself provides the shake; keep the liquid surface smooth while it moves. */
+.bottle.shake .bottle-liquid {
+  animation: heroLiquidLevelSmooth 8s ease-in-out infinite !important;
+}
+.bottle.shake .bottle-liquid::before { animation-duration: 1.5s !important; }
+.bottle.shake .bottle-liquid::after { animation-duration: 1.2s !important; }
