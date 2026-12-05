@@ -2356,12 +2356,35 @@ html.light-theme .product-card .product-brand::before {
 }
 
 
-/* EGI.RAI catalog: larger scent name first; brand stays plain text below. */
-.product-card .product-info {
-  gap: 5px;
+/* EGI.RAI catalog: brand above the scent name, with no brand capsule. */
+.product-card .product-info { gap: 5px; }
+.product-card .product-brand {
+  order: 0 !important;
+  position: static !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--gold-light);
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: .12em;
+  text-align: center;
 }
- .product-card .product-name {
-  order: 1;
+.product-card .product-brand::before,
+.product-card .product-brand::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.product-card .product-name {
+  order: 1 !important;
   box-sizing: border-box;
   width: fit-content;
   max-width: 100%;
@@ -2380,50 +2403,44 @@ html.light-theme .product-card .product-brand::before {
   text-align: center;
   overflow-wrap: anywhere;
 }
- .product-card .product-brand {
-  order: 0;
-  position: static;
-  min-height: 0;
-  margin: 0 !important;
-  padding: 0 4px;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  color: var(--gold-light);
-  font-size: 10px;
-  line-height: 1.35;
-  letter-spacing: .12em;
-  text-align: center;
-}
-.product-card .product-brand::before {
-  content: none !important;
-  display: none !important;
-}
 .product-card .card-add-btn { order: 2; }
 
+html.light-theme .product-card .product-brand {
+  color: #76501d !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html.light-theme .product-card .product-brand::before,
+html.light-theme .product-card .product-brand::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
 html.light-theme .product-card .product-name {
   border-color: rgba(138,90,18,.38);
   background: linear-gradient(135deg, rgba(255,252,244,.92), rgba(232,205,158,.38));
   color: #49351d;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 7px rgba(111,77,28,.09);
 }
-html.light-theme .product-card .product-brand { color: #76501d; }
-
 @media (max-width: 720px) {
   .product-card .product-info { gap: 4px; }
+  .product-card .product-brand {
+    min-height: 0 !important;
+    padding: 0 3px !important;
+    font-size: 8px;
+    letter-spacing: .1em;
+    line-height: 1.3;
+  }
   .product-card .product-name {
     min-height: 29px !important;
     padding: 6px 10px;
     font-size: 13px;
     line-height: 1.2;
     max-width: 100%;
-  }
-  .product-card .product-brand {
-    min-height: 0;
-    padding: 0 3px;
-    font-size: 8px;
-    letter-spacing: .1em;
-    line-height: 1.3;
   }
 }
