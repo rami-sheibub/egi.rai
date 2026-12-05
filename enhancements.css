@@ -2356,66 +2356,74 @@ html.light-theme .product-card .product-brand::before {
 }
 
 
-/* EGI.RAI catalog refinement: mirrored brand cap above the scent-name capsule.
-   The fade is created by the gradient itself, not a second mask that weakens it. */
-.product-card .product-brand {
-  order: 0;
-  position: relative;
-  isolation: isolate;
-  min-height: 22px;
-  margin: 0 0 -1px !important;
-  padding: 6px 13px 5px;
-  border: 0;
-  border-radius: 999px 999px 0 0;
-  background: transparent;
-  box-shadow: none;
-}
-.product-card .product-brand::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border: 1px solid transparent;
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-  background:
-    linear-gradient(to bottom,
-      rgba(201,169,110,.25) 0%,
-      rgba(201,169,110,.16) 38%,
-      rgba(201,169,110,.075) 72%,
-      rgba(201,169,110,0) 100%) padding-box,
-    linear-gradient(to bottom,
-      rgba(201,169,110,.62) 0%,
-      rgba(201,169,110,.32) 48%,
-      rgba(201,169,110,0) 100%) border-box;
-  pointer-events: none;
+/* EGI.RAI catalog: larger scent name first; brand stays plain text below. */
+.product-card .product-info {
+  gap: 5px;
 }
 .product-card .product-name {
+  order: 0;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 32px !important;
+  flex: 0 1 auto;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid rgba(201,169,110,.48);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(201,169,110,.17), rgba(201,169,110,.055));
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 7px rgba(0,0,0,.1);
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 600;
+  line-height: 1.22;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.product-card .product-brand {
   order: 1;
-  position: relative;
-  z-index: 1;
+  position: static;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--gold-light);
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: .12em;
+  text-align: center;
+}
+.product-card .product-brand::before {
+  content: none !important;
+  display: none !important;
 }
 .product-card .card-add-btn { order: 2; }
 
-html.light-theme .product-card .product-brand {
-  color: #684719;
+html.light-theme .product-card .product-name {
+  border-color: rgba(138,90,18,.38);
+  background: linear-gradient(135deg, rgba(255,252,244,.92), rgba(232,205,158,.38));
+  color: #49351d;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 7px rgba(111,77,28,.09);
 }
-html.light-theme .product-card .product-brand::before {
-  background:
-    linear-gradient(to bottom,
-      rgba(190,139,57,.38) 0%,
-      rgba(205,166,106,.25) 38%,
-      rgba(232,205,158,.12) 72%,
-      rgba(232,205,158,0) 100%) padding-box,
-    linear-gradient(to bottom,
-      rgba(138,90,18,.68) 0%,
-      rgba(157,111,43,.36) 48%,
-      rgba(157,111,43,0) 100%) border-box;
-}
+html.light-theme .product-card .product-brand { color: #76501d; }
+
 @media (max-width: 720px) {
+  .product-card .product-info { gap: 4px; }
+  .product-card .product-name {
+    min-height: 29px !important;
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 1.2;
+    max-width: 100%;
+  }
   .product-card .product-brand {
-    min-height: 20px;
-    padding: 5px 10px 4px;
+    min-height: 0;
+    padding: 0 3px;
     font-size: 8px;
+    letter-spacing: .1em;
+    line-height: 1.3;
   }
 }
