@@ -2642,7 +2642,6 @@ html.light-theme .hero-btn-arrow {
     white-space: nowrap;
   }
   .button.button-gold,
-  .share-btn-text,
   .footer-about-btn {
     min-height: 40px;
     padding: 9px 15px;
@@ -2659,4 +2658,26 @@ html.light-theme .hero-btn-arrow {
 html.light-theme .finder-toggle svg {
   color: #b86b1f;
   stroke: currentColor;
+}
+
+
+/* Share action: retain its original dashed frame as a deliberate secondary style. */
+.share-btn-text {
+  border: 1.5px dashed var(--eri-cta-border) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.share-btn-text:hover,
+.share-btn-text:focus-visible {
+  border-style: solid !important;
+  background: var(--eri-gold-soft) !important;
+  color: var(--eri-cta-text) !important;
+  transform: translateY(-1px);
+  box-shadow: none !important;
+}
+html.light-theme .share-btn-text:hover,
+html.light-theme .share-btn-text:focus-visible {
+  background: rgba(138,90,18,.06) !important;
+  border-color: rgba(138,90,18,.72) !important;
 }
