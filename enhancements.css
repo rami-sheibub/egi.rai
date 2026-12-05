@@ -1840,3 +1840,30 @@ html.light-theme .product-card .card-add-btn:focus-visible {
     letter-spacing: .055em;
   }
 }
+
+
+/* Unified catalog bottle hover/tap motion and silhouette glow. */
+@keyframes eriBottleLevitate {
+  0%, 100% { translate: 0 -3px; rotate: 2deg; scale: 1.04; }
+  50% { translate: 0 -6px; rotate: -1deg; scale: 1.05; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html .product-card:hover .product-visual .mini-perfume {
+    transform: none !important;
+    animation: eriBottleLevitate 2.4s ease-in-out .12s infinite !important;
+    filter:
+      drop-shadow(0 0 5px rgba(201,169,110,.72))
+      drop-shadow(0 0 11px rgba(201,169,110,.42)) !important;
+    will-change: translate, rotate, scale, filter;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  html .product-card.bottle-floating .product-visual .mini-perfume {
+    transform: none !important;
+    animation: eriBottleLevitate 2.4s ease-in-out .12s infinite !important;
+    filter:
+      drop-shadow(0 0 5px rgba(201,169,110,.72))
+      drop-shadow(0 0 11px rgba(201,169,110,.42)) !important;
+    will-change: translate, rotate, scale, filter;
+  }
+}
