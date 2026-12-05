@@ -1767,3 +1767,13 @@ html.light-theme .product-card .card-front {
     box-shadow: none !important;
   }
 }
+
+
+/* Touch catalog: tap to toggle the same floating motion used by desktop hover. */
+@media (hover: none) and (pointer: coarse) {
+  .product-card.bottle-floating .product-visual .mini-perfume {
+    transform: translateY(-10px) rotate(2deg) scale(1.08) !important;
+    animation: miniFloat 2.4s ease-in-out .18s infinite !important;
+    filter: none !important;
+  }
+}
