@@ -2493,6 +2493,7 @@ html.light-theme {
 #expandBtn,
 .product-card .card-add-btn,
 .button.button-gold,
+.share-btn-text,
 .footer-about-btn {
   border: 1.5px solid var(--eri-cta-border) !important;
   border-radius: 50px !important;
@@ -2516,12 +2517,14 @@ html.light-theme {
 #expandBtn:hover,
 .product-card .card-add-btn:hover,
 .button.button-gold:hover,
+.share-btn-text:hover,
 .footer-about-btn:hover,
 .hero-btn:focus-visible,
 .finder-toggle:focus-visible,
 #expandBtn:focus-visible,
 .product-card .card-add-btn:focus-visible,
 .button.button-gold:focus-visible,
+.share-btn-text:focus-visible,
 .footer-about-btn:focus-visible {
   background: var(--eri-cta-hover-bg) !important;
   color: var(--eri-cta-hover-text) !important;
@@ -2538,12 +2541,14 @@ html.light-theme .finder-toggle:hover,
 html.light-theme #expandBtn:hover,
 html.light-theme .product-card .card-add-btn:hover,
 html.light-theme .button.button-gold:hover,
+html.light-theme .share-btn-text:hover,
 html.light-theme .footer-about-btn:hover,
 html.light-theme .hero-btn:focus-visible,
 html.light-theme .finder-toggle:focus-visible,
 html.light-theme #expandBtn:focus-visible,
 html.light-theme .product-card .card-add-btn:focus-visible,
 html.light-theme .button.button-gold:focus-visible,
+html.light-theme .share-btn-text:focus-visible,
 html.light-theme .footer-about-btn:focus-visible {
   background: var(--eri-cta-hover-bg) !important;
   color: var(--eri-cta-hover-text) !important;
@@ -2597,6 +2602,7 @@ html.light-theme .hero-btn-arrow {
   line-height: 1.2;
 }
 .button.button-gold,
+.share-btn-text,
 .footer-about-btn {
   min-height: 42px;
   padding: 10px 20px;
@@ -2636,6 +2642,7 @@ html.light-theme .hero-btn-arrow {
     white-space: nowrap;
   }
   .button.button-gold,
+  .share-btn-text,
   .footer-about-btn {
     min-height: 40px;
     padding: 9px 15px;
