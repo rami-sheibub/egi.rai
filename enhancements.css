@@ -2681,3 +2681,71 @@ html.light-theme .share-btn-text:focus-visible {
   background: rgba(138,90,18,.06) !important;
   border-color: rgba(138,90,18,.72) !important;
 }
+
+
+/* Light-theme modal contrast: bright shell, warmer and slightly deeper content surfaces. */
+html.light-theme .modal-content {
+  background: #fffefa !important;
+  border-color: rgba(138,90,18,.28);
+  box-shadow: 0 22px 58px rgba(75,52,22,.22);
+  color: #382a19;
+}
+
+/* Inner cards, totals and aroma blocks sit one tone below the modal surface. */
+html.light-theme .modal-content .modal-price-panel,
+html.light-theme .modal-content .modal-family-card,
+html.light-theme .modal-content .scent-pyramid,
+html.light-theme .modal-content .cart-item,
+html.light-theme .modal-content .cart-summary,
+html.light-theme .modal-content .cart-total,
+html.light-theme .modal-content .modal-volume-field,
+html.light-theme .modal-content .modal-option-group,
+html.light-theme .modal-content .modal-section-card {
+  background-color: #f3ead9;
+  border-color: rgba(138,90,18,.24);
+}
+
+html.light-theme .modal-content .modal-family-chip,
+html.light-theme .modal-content .scent-note-tag,
+html.light-theme .modal-content .modal-volume-option,
+html.light-theme .modal-content .modal-option,
+html.light-theme .modal-content .eri-cart-controls button {
+  background: #eee1ca;
+  border-color: rgba(138,90,18,.32);
+  color: #49351d;
+}
+
+html.light-theme .modal-content .scent-note-heading,
+html.light-theme .modal-content .scent-note-level {
+  background-color: #f1e5d1;
+  color: #63451f;
+  border-color: rgba(138,90,18,.24);
+}
+
+html.light-theme .modal-content .modal-form input,
+html.light-theme .modal-content .modal-form select,
+html.light-theme .modal-content #cartFormWrapper input {
+  background-color: #f7f1e6 !important;
+  border-color: rgba(138,90,18,.28);
+  color: #382a19;
+}
+
+html.light-theme .modal-content button:not(.modal-close):not(.share-btn-text),
+html.light-theme .modal-content .modal-favorite-btn {
+  border-color: rgba(138,90,18,.38);
+}
+
+html.light-theme .modal-content button:not(.modal-close):not(.share-btn-text):not(#addToCartBtn):not(.button-gold) {
+  background-color: #eee2ce;
+  color: #5a3d1c;
+}
+
+html.light-theme .modal-content button:not(.modal-close):not(.share-btn-text):hover {
+  background-color: #e7d6b8;
+  border-color: #a9782f;
+}
+
+html.light-theme .modal-content .modal-detail-label,
+html.light-theme .modal-content .modal-volume-label {
+  color: #805719;
+}
