@@ -150,8 +150,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       color: 0xc18a36,
       metalness: .025,
       roughness: .18,
-      transmission: .18,
-      thickness: .38,
+      transmission: 0,
+      thickness: 0, // Opaque amber volume; the glass shell refracts it from the front.
       ior: 1.36,
       clearcoat: .72,
       clearcoatRoughness: .12,
@@ -168,8 +168,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       roughness: .19,
       metalness: .04,
       clearcoat: .9,
-      transparent: true,
-      opacity: .78
+      transparent: false,
+      opacity: 1
     });
     const meniscus = new THREE.Mesh(
       new THREE.CylinderGeometry(1.345, 1.345, .018, 72),
@@ -184,10 +184,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       color: 0xffe4a6,
       roughness: .12,
       metalness: .02,
-      transmission: .38,
-      thickness: .05,
+      transmission: 0,
+      thickness: 0,
       transparent: true,
-      opacity: .62
+      opacity: .72
     });
     const bubblePositions = [
       [-.82, -.92, .16], [.55, -.65, .12], [.92, .42, .08],
@@ -292,7 +292,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     const groovePositions = [];
     for (let i = 0; i < 17; i++) {
       const x = -.39 + i * .04875;
-      groovePositions.push(x, cap.position.y - .31, capDepth / 2 + .004, x, cap.position.y + .31, capDepth / 2 + .004);
+      groovePositions.push(x, cap.position.y - .31, capDepth / 2 + .09, x, cap.position.y + .31, capDepth / 2 + .09);
     }
     const grooveGeometry = new THREE.BufferGeometry();
     grooveGeometry.setAttribute("position", new THREE.Float32BufferAttribute(groovePositions, 3));
@@ -304,15 +304,15 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
     // Fine curved edge reflections reveal the thickness of the front glass.
     const edgePoints = [
-      new THREE.Vector3(-1.38, 1.58, .415),
-      new THREE.Vector3(-1.50, 1.42, .415),
-      new THREE.Vector3(-1.52, .9, .415),
-      new THREE.Vector3(-1.52, -.9, .415),
-      new THREE.Vector3(-1.42, -1.72, .415),
-      new THREE.Vector3(-1.20, -1.94, .415),
-      new THREE.Vector3(0, -1.98, .415),
-      new THREE.Vector3(1.20, -1.94, .415),
-      new THREE.Vector3(1.43, -1.73, .415)
+      new THREE.Vector3(-1.38, 1.58, .455),
+      new THREE.Vector3(-1.50, 1.42, .455),
+      new THREE.Vector3(-1.52, .9, .455),
+      new THREE.Vector3(-1.52, -.9, .455),
+      new THREE.Vector3(-1.42, -1.72, .455),
+      new THREE.Vector3(-1.20, -1.94, .455),
+      new THREE.Vector3(0, -1.98, .455),
+      new THREE.Vector3(1.20, -1.94, .455),
+      new THREE.Vector3(1.43, -1.73, .455)
     ];
     const edgeCurve = new THREE.CatmullRomCurve3(edgePoints);
     const edge = new THREE.Mesh(
