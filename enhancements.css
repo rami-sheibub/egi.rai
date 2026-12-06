@@ -2937,19 +2937,16 @@ html.light-theme .product-card .card-front {
   display: block;
   width: 22px;
   height: 22px;
-  overflow: visible;
-  fill: none;
-  stroke: #dfc184;
-  stroke-width: 1.55;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
   opacity: 0;
   transform: rotate(-55deg) scale(.72);
   transform-origin: 50% 50%;
   transition:
     opacity .24s ease,
     transform .46s cubic-bezier(.22,.75,.25,1),
-    stroke .3s ease;
+    filter .3s ease;
 }
 
 .theme-toggle .theme-knob-moon {
@@ -2966,7 +2963,7 @@ html.light-theme .theme-toggle .theme-slider-knob {
 }
 
 html.light-theme .theme-toggle .theme-knob-icon {
-  stroke: #98631b;
+  filter: drop-shadow(0 0 2px rgba(152,99,27,.42));
 }
 
 html.light-theme .theme-toggle .theme-knob-moon {
