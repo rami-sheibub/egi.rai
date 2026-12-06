@@ -183,6 +183,25 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     glassBody.renderOrder = 2;
     bottle.add(glassBody);
 
+    // Narrow satin-glass facets at the outer edges preserve the old matte segmented finish.
+    const matteGlassMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0xc8b48c,
+      metalness: 0,
+      roughness: .82,
+      clearcoat: 0,
+      transparent: true,
+      opacity: .13,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    });
+    const matteGlassPanelShape = roundedRectShape(.075, 2.56, .035);
+    [-1, 1].forEach(side => {
+      const panel = new THREE.Mesh(new THREE.ShapeGeometry(matteGlassPanelShape, 12), matteGlassMaterial);
+      panel.position.set(side * 1.285, -.34, .435);
+      panel.renderOrder = 2.35;
+      bottle.add(panel);
+    });
+
     // Liquid is an independent closed volume; its top is a real horizontal meniscus.
     const liquidTop = 1.10;
     const liquidShape = bottomRoundedFill(2.54, -1.99, liquidTop, .48);
@@ -489,6 +508,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       glassMaterial.clearcoat = .42;
       glassMaterial.attenuationColor.set(isLight ? 0xe8d7b6 : 0x88704b);
       glassMaterial.attenuationDistance = isLight ? 5.8 : 4.0;
+      matteGlassMaterial.color.set(isLight ? 0x9e865c : 0xd0bc96);
+      matteGlassMaterial.opacity = isLight ? .15 : .11;
 
       liquidMaterial.color.set(isLight ? 0xc58b38 : 0x96601f);
       liquidMaterial.roughness = isLight ? .24 : .30;
