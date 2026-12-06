@@ -109,44 +109,21 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       return shape;
     }
 
-    function perfumeBodyShape(width, height, bottomRadius, shoulderInset, shoulderStart) {
-      const left = -width / 2;
-      const right = width / 2;
-      const bottom = -height / 2;
-      const top = height / 2;
-      const r = bottomRadius;
-      const shoulderX = width / 2 - shoulderInset;
-      const shape = new THREE.Shape();
-
-      shape.moveTo(left + r, bottom);
-      shape.lineTo(right - r, bottom);
-      shape.quadraticCurveTo(right, bottom, right, bottom + r);
-      shape.lineTo(right, shoulderStart);
-      shape.bezierCurveTo(
-        right, shoulderStart + .58,
-        shoulderX + .16, top,
-        shoulderX, top
-      );
-      shape.lineTo(-shoulderX, top);
-      shape.bezierCurveTo(
-        -shoulderX - .16, top,
-        left, shoulderStart + .58,
-        left, shoulderStart
-      );
-      shape.lineTo(left, bottom + r);
-      shape.quadraticCurveTo(left, bottom, left + r, bottom);
-      return shape;
+    function perfumeBodyShape() {
+      // Rounded cylindrical bottle: straight vertical walls with generous,
+      // symmetrical corner radii and a softened front/back glass edge.
+      return roundedRectShape(3.10, 4.12, .55);
     }
 
-    function extruded(shape, depth, bevel = true) {
+    function extruded(shape, depth, bevel = true, bevelThickness = .09, bevelSize = .075, bevelSegments = 8) {
       const geometry = new THREE.ExtrudeGeometry(shape, {
         depth,
         steps: 1,
-        curveSegments: 32,
+        curveSegments: 48,
         bevelEnabled: bevel,
-        bevelSegments: bevel ? 8 : 0,
-        bevelThickness: bevel ? .09 : 0,
-        bevelSize: bevel ? .075 : 0
+        bevelSegments: bevel ? bevelSegments : 0,
+        bevelThickness: bevel ? bevelThickness : 0,
+        bevelSize: bevel ? bevelSize : 0
       });
       geometry.translate(0, 0, -depth / 2);
       geometry.computeVertexNormals();
@@ -155,8 +132,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
     const bodyWidth = 3.10;
     const bodyHeight = 4.12;
-    const bodyDepth = .66;
-    const bodyShape = perfumeBodyShape(bodyWidth, bodyHeight, .58, .34, .94);
+    const bodyDepth = .78;
+    const bodyShape = perfumeBodyShape();
+
 
     // The glass is a single closed solid with beveled front, back and side walls.
     const glassMaterial = new THREE.MeshPhysicalMaterial({
@@ -172,7 +150,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       attenuationDistance: 2.9,
       side: THREE.DoubleSide
     });
-    const glassBody = new THREE.Mesh(extruded(bodyShape, bodyDepth, true), glassMaterial);
+    const glassBody = new THREE.Mesh(extruded(bodyShape, bodyDepth, true, .14, .13, 14), glassMaterial);
     glassBody.renderOrder = 2;
     bottle.add(glassBody);
 
@@ -329,48 +307,59 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       color: 0x55452f, metalness: .04, roughness: .82
     });
     const labelBack = new THREE.Mesh(extruded(labelShape, .012, false), labelBackingMaterial);
-    labelBack.position.set(0, -.12, .388);
+    labelBack.position.set(0, -.12, .525);
     labelBack.renderOrder = 4;
     bottle.add(labelBack);
     const labelFaceMaterial = new THREE.MeshStandardMaterial({
       map: labelTexture, roughness: .72, metalness: 0
     });
     const label = new THREE.Mesh(new THREE.PlaneGeometry(2.22, 1.20), labelFaceMaterial);
-    label.position.set(0, -.12, .402);
+    label.position.set(0, -.12, .542);
     label.renderOrder = 5;
     bottle.add(label);
 
-    // Smooth round atomizer stem and two subtle collar rings.
+    // Rounded cylindrical atomizer neck; the top and bottom shoulders are turned, not boxed.
     const neckProfile = [
-      new THREE.Vector2(0, -.28),
-      new THREE.Vector2(.205, -.28),
-      new THREE.Vector2(.235, -.25),
-      new THREE.Vector2(.235, .23),
-      new THREE.Vector2(.215, .28),
-      new THREE.Vector2(0, .28)
+      new THREE.Vector2(0, -.22),
+      new THREE.Vector2(.235, -.22),
+      new THREE.Vector2(.275, -.195),
+      new THREE.Vector2(.292, -.145),
+      new THREE.Vector2(.292, .145),
+      new THREE.Vector2(.275, .195),
+      new THREE.Vector2(.235, .22),
+      new THREE.Vector2(0, .22)
     ];
     const neckMaterial = new THREE.MeshStandardMaterial({
-      color: 0x5a452d, metalness: .06, roughness: .62
+      color: 0x5a452d,
+      metalness: .035,
+      roughness: .68
     });
-    const neck = new THREE.Mesh(new THREE.LatheGeometry(neckProfile, 72), neckMaterial);
-    neck.position.y = bodyHeight / 2 + .20;
+    const neck = new THREE.Mesh(
+      new THREE.LatheGeometry(neckProfile, 96),
+      neckMaterial
+    );
+    neck.position.y = bodyHeight / 2 + .24;
     bottle.add(neck);
 
     const neckBandMaterial = new THREE.MeshStandardMaterial({
-      color: 0x896d46, metalness: .10, roughness: .72
+      color: 0x896d46,
+      metalness: .06,
+      roughness: .78
     });
     const neckBand = new THREE.Mesh(
-      new THREE.TorusGeometry(.235, .016, 10, 72), neckBandMaterial
+      new THREE.TorusGeometry(.284, .012, 8, 96),
+      neckBandMaterial
     );
     neckBand.rotation.x = Math.PI / 2;
     neckBand.position.set(0, bodyHeight / 2 + .025, 0);
     bottle.add(neckBand);
 
     const atomizerCollar = new THREE.Mesh(
-      new THREE.TorusGeometry(.225, .014, 10, 72), neckBandMaterial
+      new THREE.TorusGeometry(.284, .010, 8, 96),
+      neckBandMaterial
     );
     atomizerCollar.rotation.x = Math.PI / 2;
-    atomizerCollar.position.set(0, bodyHeight / 2 + .43, 0);
+    atomizerCollar.position.set(0, bodyHeight / 2 + .455, 0);
     bottle.add(atomizerCollar);
 
     // Rounded oval cap: a lathed solid with a circular top and soft shoulder radii.
@@ -497,7 +486,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       capRimMaterial.roughness = isLight ? .80 : .86;
       atomizerCollar.material.color.set(isLight ? 0xa6814a : 0x72583a);
       neckMaterial.color.set(isLight ? 0xa47c42 : 0x5a452d);
-      neckMaterial.roughness = isLight ? .64 : .70;
+      neckMaterial.roughness = isLight ? .68 : .74;
       neckBandMaterial.color.set(isLight ? 0xb18b52 : 0x896d46);
       labelBackingMaterial.color.set(isLight ? 0xa98550 : 0x55452f);
       labelBackingMaterial.roughness = isLight ? .82 : .86;
@@ -552,7 +541,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 
     // Slightly turned toward the viewer so the side wall and cap depth are visible.
-    bottle.rotation.set(.006, -.105, -.012);
+    bottle.rotation.set(.004, -.075, -.008);
     bottle.position.y = .19;
 
     function resize() {
