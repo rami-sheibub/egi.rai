@@ -3096,3 +3096,31 @@ html.light-theme .mini-glass-back::before {
 }
 
 /* Keep the bottle matte in both themes; no extra glow or stronger shine is added. */
+
+/* EGI.RAI catalog: keep every miniature bottle on the same vertical axis,
+   independent of one- or two-line product names. */
+.product-card .product-visual {
+  flex: 0 0 180px !important;
+  min-height: 180px !important;
+}
+.product-card .product-info {
+  flex: 0 0 auto;
+}
+.product-card .product-name {
+  box-sizing: border-box;
+  min-height: 2.5em !important;
+  flex: 0 0 2.5em !important;
+  height: 2.5em;
+}
+@media (max-width: 720px) {
+  .product-card .product-visual {
+    flex: 0 0 145px !important;
+    min-height: 145px !important;
+  }
+}
+
+/* In the dark theme, the scent-name pill keeps its outline but no fill. */
+html:not(.light-theme) .product-card .product-name {
+  background: transparent !important;
+  box-shadow: none !important;
+}
