@@ -62,7 +62,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     const rimLight = new THREE.DirectionalLight(0xd5a45c, 1.35);
     rimLight.position.set(4, 1.5, -4);
     scene.add(rimLight);
-    const frontFill = new THREE.PointLight(0xffedcc, 12, 12, 2);
+    const frontFill = new THREE.PointLight(0xffedcc, 4.2, 12, 2);
     frontFill.position.set(-2.2, 1.8, 4.8);
     scene.add(frontFill);
 
@@ -99,7 +99,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       shape.lineTo(-x - r, y);
       shape.quadraticCurveTo(-x, y, -x, y + r);
       shape.lineTo(-x, top);
-      shape.lineTo(x, top);
+      const topSegments = 72;
+      for (let segment = 1; segment <= topSegments; segment++) {
+        const progress = segment / topSegments;
+        shape.lineTo(-x + (x + x) * progress, top);
+      }
       shape.lineTo(x, y + r);
       shape.quadraticCurveTo(x, y, x + r, y);
       return shape;
@@ -116,19 +120,27 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       shape.moveTo(left + r, bottom);
       shape.lineTo(right - r, bottom);
       shape.quadraticCurveTo(right, bottom, right, bottom + r);
-      shape.lineTo(right, shoulderStart);
       shape.bezierCurveTo(
-        right, shoulderStart + .32,
-        shoulderX + .10, top - .015,
+        right + .018, bottom + r + .72,
+        right + .018, shoulderStart - .28,
+        right, shoulderStart
+      );
+      shape.bezierCurveTo(
+        right, shoulderStart + .48,
+        shoulderX + .20, top - .02,
         shoulderX, top
       );
       shape.lineTo(-shoulderX, top);
       shape.bezierCurveTo(
-        -shoulderX - .10, top - .015,
-        left, shoulderStart + .32,
+        -shoulderX - .20, top - .02,
+        left, shoulderStart + .48,
         left, shoulderStart
       );
-      shape.lineTo(left, bottom + r);
+      shape.bezierCurveTo(
+        left - .018, shoulderStart - .28,
+        left - .018, bottom + r + .72,
+        left, bottom + r
+      );
       shape.quadraticCurveTo(left, bottom, left + r, bottom);
       return shape;
     }
@@ -148,23 +160,23 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       return geometry;
     }
 
-    const bodyWidth = 2.88;
-    const bodyHeight = 4.24;
+    const bodyWidth = 2.82;
+    const bodyHeight = 4.36;
     const bodyDepth = .70;
-    const bodyShape = perfumeBodyShape(bodyWidth, bodyHeight, .54, .24, 1.28);
+    const bodyShape = perfumeBodyShape(bodyWidth, bodyHeight, .62, .34, 1.15);
 
     // The glass is a single closed solid with beveled front, back and side walls.
     const glassMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xf3e7d0,
-      metalness: .015,
-      roughness: .095,
-      transmission: .91,
-      thickness: .56,
+      color: 0xe0d2b6,
+      metalness: .01,
+      roughness: .17,
+      transmission: .72,
+      thickness: .62,
       ior: 1.48,
-      clearcoat: 1,
-      clearcoatRoughness: .055,
-      attenuationColor: new THREE.Color(0xe6d0a6),
-      attenuationDistance: 4.2,
+      clearcoat: .48,
+      clearcoatRoughness: .16,
+      attenuationColor: new THREE.Color(0xb9975e),
+      attenuationDistance: 4.0,
       side: THREE.DoubleSide
     });
     const glassBody = new THREE.Mesh(extruded(bodyShape, bodyDepth, true), glassMaterial);
@@ -172,39 +184,88 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     bottle.add(glassBody);
 
     // Liquid is an independent closed volume; its top is a real horizontal meniscus.
-    const liquidTop = 1.18;
-    const liquidShape = bottomRoundedFill(2.60, -1.91, liquidTop, .43);
+    const liquidTop = 1.10;
+    const liquidShape = bottomRoundedFill(2.54, -1.99, liquidTop, .48);
     const liquidMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xc18a36,
-      metalness: .025,
-      roughness: .18,
+      color: 0xb77c2c,
+      metalness: .015,
+      roughness: .27,
       transmission: 0,
-      thickness: 0, // Opaque amber volume; the glass shell refracts it from the front.
+      thickness: 0,
       ior: 1.36,
-      clearcoat: .72,
-      clearcoatRoughness: .12,
+      clearcoat: .42,
+      clearcoatRoughness: .22,
       attenuationColor: new THREE.Color(0xb57925),
       attenuationDistance: 2.4
     });
-    const liquid = new THREE.Mesh(extruded(liquidShape, .44, false), liquidMaterial);
+    const liquidGeometry = extruded(liquidShape, .44, false);
+    const liquidBasePositions = Float32Array.from(liquidGeometry.attributes.position.array);
+    const liquid = new THREE.Mesh(liquidGeometry, liquidMaterial);
     liquid.position.z = -.025;
     liquid.renderOrder = 1;
     bottle.add(liquid);
 
+    function liquidWaveAt(x, time) {
+      const edgeFade = Math.max(.22, 1 - Math.pow(Math.abs(x) / 1.30, 4));
+      return (
+        Math.sin(x * 2.45 + time * 1.55) * .034 +
+        Math.sin(x * 4.75 - time * 1.12) * .013 +
+        Math.sin(x * 1.25 + time * .72) * .012
+      ) * edgeFade;
+    }
+
+    // A thin translucent film follows the moving top edge and catches soft light.
+    const surfaceColumns = 80;
+    const surfaceRows = 4;
+    const surfacePositions = new Float32Array((surfaceColumns + 1) * (surfaceRows + 1) * 3);
+    const surfaceIndices = [];
+    for (let row = 0; row <= surfaceRows; row++) {
+      for (let column = 0; column <= surfaceColumns; column++) {
+        const index = (row * (surfaceColumns + 1) + column) * 3;
+        const x = -1.25 + (2.50 * column / surfaceColumns);
+        surfacePositions[index] = x;
+        surfacePositions[index + 1] = liquidTop - row * .055;
+        surfacePositions[index + 2] = .205;
+        if (column < surfaceColumns && row < surfaceRows) {
+          const a = row * (surfaceColumns + 1) + column;
+          const b = a + 1;
+          const c = a + surfaceColumns + 1;
+          const d = c + 1;
+          surfaceIndices.push(a, c, b, b, c, d);
+        }
+      }
+    }
+    const liquidSurfaceGeometry = new THREE.BufferGeometry();
+    liquidSurfaceGeometry.setAttribute("position", new THREE.BufferAttribute(surfacePositions, 3));
+    liquidSurfaceGeometry.setIndex(surfaceIndices);
+    liquidSurfaceGeometry.computeVertexNormals();
+    const liquidSurfaceMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0xe1b76b,
+      metalness: .015,
+      roughness: .16,
+      clearcoat: .92,
+      clearcoatRoughness: .10,
+      transparent: true,
+      opacity: .30,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    });
+    const liquidSurface = new THREE.Mesh(liquidSurfaceGeometry, liquidSurfaceMaterial);
+    liquidSurface.renderOrder = 1.5;
+    bottle.add(liquidSurface);
+
     const meniscusMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xe7bd70,
-      roughness: .19,
-      metalness: .04,
-      clearcoat: .9,
-      transparent: false,
-      opacity: 1
+      color: 0xd5a653,
+      roughness: .22,
+      metalness: .025,
+      clearcoat: .68
     });
     const meniscus = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.345, 1.345, .018, 72),
+      new THREE.TorusGeometry(1.20, .009, 8, 96),
       meniscusMaterial
     );
-    meniscus.scale.z = .145;
-    meniscus.position.set(0, liquidTop - .008, -.02);
+    meniscus.rotation.x = Math.PI / 2;
+    meniscus.position.set(0, liquidTop, -.005);
     bottle.add(meniscus);
 
     // Small suspended bubbles remain inside the liquid volume, not on the glass surface.
@@ -218,15 +279,24 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       opacity: .72
     });
     const bubblePositions = [
-      [-.82, -.92, .16], [.55, -.65, .12], [.92, .42, .08],
-      [-.54, .66, .14], [.22, .08, .18], [-.98, -.22, .1]
+      [-.82, .16], [.55, .12], [.92, .08],
+      [-.54, .14], [.22, .18], [-.98, .10],
+      [.76, .13], [-.20, .11], [.42, .09]
     ];
     const bubbles = [];
     bubblePositions.forEach((p, index) => {
-      const mesh = new THREE.Mesh(new THREE.SphereGeometry(index % 2 ? .026 : .034, 12, 10), bubbleMaterial);
-      mesh.position.set(p[0], p[1], p[2]);
+      const radius = index % 3 === 0 ? .032 : .023;
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 14, 12), bubbleMaterial);
+      mesh.position.set(p[0], -1.6 + index * .24, p[1]);
       bottle.add(mesh);
-      bubbles.push({ mesh, baseY: p[1], phase: index * 1.17 });
+      bubbles.push({
+        mesh,
+        x: p[0],
+        z: p[1],
+        phase: (index * .37) % 2.45,
+        speed: .18 + (index % 4) * .045,
+        radius
+      });
     });
 
     // A physical, slightly raised label with a printed texture.
@@ -302,44 +372,63 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     neckBand.position.set(0, bodyHeight / 2 + .025, .015);
     bottle.add(neckBand);
 
-    // The cap is a true beveled solid, with its own rim and fine vertical machining.
-    const capWidth = .86;
-    const capHeight = .72;
-    const capDepth = .66;
-    const capShape = roundedRectShape(capWidth, capHeight, .16);
+    // Rounded oval cap: a lathed solid with a circular top and soft shoulder radii.
+    const capProfile = [
+      new THREE.Vector2(0, -.37),
+      new THREE.Vector2(.29, -.37),
+      new THREE.Vector2(.365, -.355),
+      new THREE.Vector2(.405, -.32),
+      new THREE.Vector2(.425, -.265),
+      new THREE.Vector2(.425, .255),
+      new THREE.Vector2(.407, .315),
+      new THREE.Vector2(.37, .355),
+      new THREE.Vector2(.30, .37),
+      new THREE.Vector2(0, .37)
+    ];
     const capMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x493a29,
-      metalness: .48,
-      roughness: .34,
-      clearcoat: .7,
-      clearcoatRoughness: .2
+      color: 0x403326,
+      metalness: .18,
+      roughness: .72,
+      clearcoat: .22,
+      clearcoatRoughness: .38
     });
-    const cap = new THREE.Mesh(extruded(capShape, capDepth, true), capMaterial);
-    cap.position.y = bodyHeight / 2 + .38 + capHeight / 2 + .025;
+    const capGeometry = new THREE.LatheGeometry(capProfile, 128);
+    const capPosition = capGeometry.attributes.position;
+    for (let vertex = 0; vertex < capPosition.count; vertex++) {
+      const x = capPosition.getX(vertex);
+      const z = capPosition.getZ(vertex);
+      const y = capPosition.getY(vertex);
+      const angle = Math.atan2(z, x);
+      const radius = Math.hypot(x, z);
+      const flute = 1 + .0045 * Math.cos(angle * 32);
+      const softened = Math.abs(y) < .29 ? flute : 1 + .002 * Math.cos(angle * 32);
+      capPosition.setXYZ(vertex, x * softened, y, z * softened);
+    }
+    capGeometry.computeVertexNormals();
+    const cap = new THREE.Mesh(capGeometry, capMaterial);
+    cap.position.y = bodyHeight / 2 + .38 + .37;
     bottle.add(cap);
 
     const capRimMaterial = new THREE.MeshStandardMaterial({
-      color: 0x675034, metalness: .72, roughness: .32
+      color: 0x675034,
+      metalness: .20,
+      roughness: .76
     });
     const capRim = new THREE.Mesh(
-      new THREE.BoxGeometry(.73, .028, .012),
+      new THREE.TorusGeometry(.385, .014, 8, 96),
       capRimMaterial
     );
-    capRim.position.set(0, cap.position.y - .33, capDepth / 2 + .055);
+    capRim.rotation.x = Math.PI / 2;
+    capRim.position.set(0, cap.position.y - .30, 0);
     bottle.add(capRim);
 
-    const groovePositions = [];
-    for (let i = 0; i < 17; i++) {
-      const x = -.34 + i * .0425;
-      groovePositions.push(x, cap.position.y - .26, capDepth / 2 + .085, x, cap.position.y + .26, capDepth / 2 + .085);
-    }
-    const grooveGeometry = new THREE.BufferGeometry();
-    grooveGeometry.setAttribute("position", new THREE.Float32BufferAttribute(groovePositions, 3));
-    const grooveMaterial = new THREE.LineBasicMaterial({
-      color: 0xd0b98e, transparent: true, opacity: .10
-    });
-    const grooves = new THREE.LineSegments(grooveGeometry, grooveMaterial);
-    bottle.add(grooves);
+    const capTopRim = new THREE.Mesh(
+      new THREE.TorusGeometry(.31, .009, 8, 96),
+      capRimMaterial
+    );
+    capTopRim.rotation.x = Math.PI / 2;
+    capTopRim.position.set(0, cap.position.y + .335, 0);
+    bottle.add(capTopRim);
 
     // Fine curved edge reflections reveal the thickness of the front glass.
     const edgePoints = [
@@ -393,34 +482,37 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       const isLight = document.documentElement.classList.contains("light-theme");
 
       // Keep glass clear in both themes; tint its edges and absorption, not the whole body.
-      glassMaterial.color.set(isLight ? 0xf6efdf : 0xe0d2b6);
-      glassMaterial.roughness = isLight ? .075 : .095;
-      glassMaterial.attenuationColor.set(isLight ? 0xf0dfbb : 0xb9975e);
-      glassMaterial.attenuationDistance = isLight ? 5.4 : 3.8;
+      glassMaterial.color.set(isLight ? 0xf1e7d5 : 0xc6b28f);
+      glassMaterial.roughness = isLight ? .19 : .22;
+      glassMaterial.transmission = isLight ? .76 : .66;
+      glassMaterial.clearcoat = .42;
+      glassMaterial.attenuationColor.set(isLight ? 0xe8d7b6 : 0x88704b);
+      glassMaterial.attenuationDistance = isLight ? 5.8 : 4.0;
 
-      liquidMaterial.color.set(isLight ? 0xd49a43 : 0xb77c2c);
-      liquidMaterial.opacity = isLight ? .94 : .88;
-      meniscusMaterial.color.set(isLight ? 0xf0c879 : 0xd5a653);
-      bubbleMaterial.color.set(isLight ? 0xffe6b0 : 0xf0d29a);
+      liquidMaterial.color.set(isLight ? 0xc58b38 : 0x96601f);
+      liquidMaterial.roughness = isLight ? .24 : .30;
+      liquidMaterial.clearcoat = isLight ? .48 : .34;
+      liquidSurfaceMaterial.color.set(isLight ? 0xf1cf8c : 0xc99c50);
+      liquidSurfaceMaterial.opacity = isLight ? .34 : .26;
+      meniscusMaterial.color.set(isLight ? 0xe5bd73 : 0xb98a43);
+      bubbleMaterial.color.set(isLight ? 0xffe8b8 : 0xe2c184);
 
-      capMaterial.color.set(isLight ? 0x8a6738 : 0x403326);
-      capMaterial.metalness = isLight ? .58 : .46;
-      capMaterial.roughness = isLight ? .30 : .38;
-      capRimMaterial.color.set(isLight ? 0xb18a4d : 0x675034);
-      neckMaterial.color.set(isLight ? 0x9b7541 : 0x5e4a31);
-      neckBandMaterial.color.set(isLight ? 0xc09a5a : 0x947647);
-      labelBackingMaterial.color.set(isLight ? 0xc2a16a : 0x9d7e4f);
-      grooveMaterial.color.set(isLight ? 0xf0d49b : 0xd0b98e);
-      grooveMaterial.opacity = isLight ? .16 : .10;
+      capMaterial.color.set(isLight ? 0x8a693b : 0x403326);
+      capMaterial.metalness = isLight ? .22 : .16;
+      capMaterial.roughness = isLight ? .68 : .76;
+      capRimMaterial.color.set(isLight ? 0xb08a50 : 0x665034);
+      neckMaterial.color.set(isLight ? 0x9b7541 : 0x55432e);
+      neckBandMaterial.color.set(isLight ? 0xb18b52 : 0x806744);
+      labelBackingMaterial.color.set(isLight ? 0xb89966 : 0x846b47);
 
-      keyLight.color.set(isLight ? 0xfff0d4 : 0xffdfad);
-      keyLight.intensity = isLight ? 1.45 : 1.8;
-      rimLight.color.set(isLight ? 0xd2a55c : 0xb88945);
-      rimLight.intensity = isLight ? .85 : 1.15;
-      frontFill.color.set(isLight ? 0xfff4df : 0xffe6bd);
-      frontFill.intensity = isLight ? 7 : 12;
-      scene.environmentIntensity = isLight ? .66 : .88;
-      renderer.toneMappingExposure = isLight ? 1.02 : 1.08;
+      keyLight.color.set(isLight ? 0xffefd3 : 0xe5c99a);
+      keyLight.intensity = isLight ? 1.0 : 1.18;
+      rimLight.color.set(isLight ? 0xc69b58 : 0xa57b42);
+      rimLight.intensity = isLight ? .42 : .62;
+      frontFill.color.set(isLight ? 0xfff1d8 : 0xffdfad);
+      frontFill.intensity = isLight ? 3.2 : 4.2;
+      scene.environmentIntensity = isLight ? .38 : .52;
+      renderer.toneMappingExposure = isLight ? .96 : 1.0;
 
       // A restrained warm studio environment avoids the large blown-out hotspot.
       const envGradient = envCtx.createLinearGradient(0, 0, 0, 512);
@@ -507,8 +599,42 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
         bottle.rotation.x += ((.018 + pointerY * .035 + Math.sin(t * 28 + .8) * shake * .012) - bottle.rotation.x) * .035;
         bottle.rotation.z = -.025 + Math.sin(t * 1.2) * .008 + Math.sin(t * 28 + .4) * shake * .01;
         bottle.position.y = bottle.userData.baseY + Math.sin(t * .85) * .045 + Math.sin(t * 28) * shake * .025;
+        // Deform the actual top edge of the closed liquid volume into travelling waves.
+        const liquidAttribute = liquid.geometry.attributes.position;
+        const liquidVertices = liquidAttribute.array;
+        for (let vertex = 0; vertex < liquidAttribute.count; vertex++) {
+          const offset = vertex * 3;
+          const baseY = liquidBasePositions[offset + 1];
+          if (Math.abs(baseY - liquidTop) < .0001) {
+            const x = liquidBasePositions[offset];
+            liquidVertices[offset + 1] = baseY + liquidWaveAt(x, t);
+          }
+        }
+        liquidAttribute.needsUpdate = true;
+        liquid.geometry.computeVertexNormals();
+
+        // Animate a soft highlight film over the moving surface.
+        const surfaceAttribute = liquidSurface.geometry.attributes.position;
+        const surfaceArray = surfaceAttribute.array;
+        for (let row = 0; row <= surfaceRows; row++) {
+          for (let column = 0; column <= surfaceColumns; column++) {
+            const offset = (row * (surfaceColumns + 1) + column) * 3;
+            const x = surfaceArray[offset];
+            const depthFactor = 1 - row / (surfaceRows + 1) * .22;
+            surfaceArray[offset + 1] =
+              liquidTop - row * .055 + liquidWaveAt(x, t) * depthFactor;
+          }
+        }
+        surfaceAttribute.needsUpdate = true;
+        liquidSurface.geometry.computeVertexNormals();
+        meniscus.position.y = liquidTop + liquidWaveAt(0, t);
+
+        // Bubbles rise through the perfume and loop back below the visible liquid line.
         bubbles.forEach(item => {
-          item.mesh.position.y = item.baseY + Math.sin(t * .75 + item.phase) * .025;
+          const travel = (t * item.speed + item.phase) % 2.55;
+          item.mesh.position.y = -1.72 + travel;
+          item.mesh.position.x = item.x + Math.sin(t * 1.35 + item.phase) * .035;
+          item.mesh.position.z = item.z + Math.sin(t * .9 + item.phase) * .012;
         });
       }
       renderer.render(scene, camera);
