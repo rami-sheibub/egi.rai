@@ -322,16 +322,16 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       color: 0x675034, metalness: .72, roughness: .32
     });
     const capRim = new THREE.Mesh(
-      new THREE.BoxGeometry(.73, .028, .67),
+      new THREE.BoxGeometry(.73, .028, .012),
       capRimMaterial
     );
-    capRim.position.set(0, cap.position.y - .33, 0);
+    capRim.position.set(0, cap.position.y - .33, capDepth / 2 + .055);
     bottle.add(capRim);
 
     const groovePositions = [];
     for (let i = 0; i < 17; i++) {
       const x = -.34 + i * .0425;
-      groovePositions.push(x, cap.position.y - .26, capDepth / 2 + .006, x, cap.position.y + .26, capDepth / 2 + .006);
+      groovePositions.push(x, cap.position.y - .26, capDepth / 2 + .085, x, cap.position.y + .26, capDepth / 2 + .085);
     }
     const grooveGeometry = new THREE.BufferGeometry();
     grooveGeometry.setAttribute("position", new THREE.Float32BufferAttribute(groovePositions, 3));
