@@ -2265,8 +2265,9 @@ html.light-theme .mini-label {
 
 /* Light theme: give the opaque liquid itself a barely undulating surface.
    The translucent highlights remain secondary; this shapes the actual fill. */
-html.light-theme .bottle-body > .bottle-liquid,
-html.light-theme .mini-body > .mini-liquid {
+/* Apply the same wavy liquid surface in both light and dark themes. */
+.bottle-body > .bottle-liquid,
+.mini-body > .mini-liquid {
   clip-path: polygon(
     0 1.2%,
     12% .5%,
