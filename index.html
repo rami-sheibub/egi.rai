@@ -49,11 +49,19 @@
     </a>
     
     <div class="header-actions">
-<button id="themeToggle" class="theme-toggle" aria-label="Сменить тему">
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Сменить тему" title="Сменить тему">
   <span class="theme-slider-track">
-    <span class="theme-slider-bg theme-bg-night"></span>
-    <span class="theme-slider-bg theme-bg-day"></span>
-    <span class="theme-slider-knob"></span>
+    <span class="theme-slider-bg theme-bg-night" aria-hidden="true"></span>
+    <span class="theme-slider-bg theme-bg-day" aria-hidden="true"></span>
+    <span class="theme-slider-knob" aria-hidden="true">
+      <svg class="theme-knob-icon theme-knob-moon" viewBox="0 0 24 24" focusable="false">
+        <path d="M19.2 15.8A8.4 8.4 0 0 1 8.2 4.1a8.8 8.8 0 1 0 11 11.7Z"/>
+      </svg>
+      <svg class="theme-knob-icon theme-knob-sun" viewBox="0 0 24 24" focusable="false">
+        <circle cx="12" cy="12" r="4.1"/>
+        <path d="M12 1.8v2.1M12 20.1v2.1M1.8 12h2.1M20.1 12h2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M19.2 4.8l-1.5 1.5M6.3 17.7l-1.5 1.5"/>
+      </svg>
+    </span>
   </span>
 </button>
       <a class="footer-tg-btn" href="https://t.me/Faputa_void" target="_blank" rel="noopener">
