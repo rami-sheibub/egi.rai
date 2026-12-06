@@ -3274,3 +3274,113 @@ html:not(.light-theme) .product-card .product-name {
 +  .product-card .mini-perfume { filter: none !important; }
 +}
 
+
+
+/* EGI.RAI hero bottle — extruded glass body faces.
+   These are separate solid side/top/base surfaces placed behind the intact
+   front bottle, so the liquid and label remain clipped by the original body. */
+.bottle {
+  isolation: isolate;
+}
+.bottle-volume {
+  position: absolute;
+  z-index: 2;
+  top: 120px;
+  left: 50%;
+  width: 310px;
+  height: 410px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.bottle-volume span {
+  position: absolute;
+  display: block;
+}
+.bottle-volume-side {
+  top: 5px;
+  left: calc(100% - 1px);
+  width: 23px;
+  height: calc(100% - 10px);
+  clip-path: polygon(0 0, 100% 3%, 100% 97%, 0 100%);
+  background:
+    linear-gradient(90deg, rgba(220,198,158,.28), rgba(92,70,42,.92) 28%, rgba(25,19,13,.98) 100%);
+  border-right: 1px solid rgba(228,205,163,.22);
+}
+.bottle-volume-top {
+  top: -17px;
+  left: 18px;
+  width: calc(100% - 37px);
+  height: 18px;
+  clip-path: polygon(0 100%, 8% 0, 92% 0, 100% 100%);
+  background: linear-gradient(180deg, rgba(230,213,181,.68), rgba(75,58,37,.96));
+}
+.bottle-volume-base {
+  bottom: -7px;
+  left: 24px;
+  width: calc(100% - 28px);
+  height: 12px;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
+  background: linear-gradient(180deg, rgba(20,15,10,.95), rgba(111,83,45,.92));
+}
+.bottle-body {
+  position: relative;
+  z-index: 3;
+}
+.bottle-cap {
+  transform: translateX(-5px);
+}
+.bottle-cap::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: -9px;
+  width: 9px;
+  height: calc(100% - 6px);
+  border-radius: 0 5px 3px 0;
+  background: linear-gradient(90deg, #34291e, #17120d);
+  border: 1px solid rgba(220,198,158,.12);
+  border-left: 0;
+}
+html.light-theme .bottle-volume-side {
+  background: linear-gradient(90deg, rgba(255,255,255,.62), #c3a36b 32%, #8d6834 100%);
+  border-right-color: rgba(138,90,18,.28);
+}
+html.light-theme .bottle-volume-top {
+  background: linear-gradient(180deg, #f8edda, #c4a36a);
+}
+html.light-theme .bottle-volume-base {
+  background: linear-gradient(180deg, #9e773e, #d7bd8c);
+}
+html.light-theme .bottle-cap::after {
+  background: linear-gradient(90deg, #c49a55, #8a5a12);
+  border-color: rgba(90,60,15,.28);
+}
+@media (max-width: 720px) {
+  .bottle-volume {
+    top: 90px;
+    width: 180px;
+    height: 260px;
+  }
+  .bottle-volume-side {
+    width: 14px;
+  }
+  .bottle-volume-top {
+    top: -11px;
+    height: 12px;
+    left: 12px;
+    width: calc(100% - 25px);
+  }
+  .bottle-volume-base {
+    bottom: -5px;
+    height: 8px;
+    left: 14px;
+    width: calc(100% - 17px);
+  }
+  .bottle-cap {
+    transform: translateX(-3px);
+  }
+  .bottle-cap::after {
+    right: -6px;
+    width: 6px;
+  }
+}
