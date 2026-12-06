@@ -56,13 +56,13 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     scene.environmentIntensity = 1.05;
 
     scene.add(new THREE.HemisphereLight(0xffe8c1, 0x21180e, 1.15));
-    const keyLight = new THREE.DirectionalLight(0xffe5b7, 2.1);
+    const keyLight = new THREE.DirectionalLight(0xffe5b7, .82);
     keyLight.position.set(-4, 5, 7);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0xd5a45c, 1.35);
+    const rimLight = new THREE.DirectionalLight(0xd5a45c, .30);
     rimLight.position.set(4, 1.5, -4);
     scene.add(rimLight);
-    const frontFill = new THREE.PointLight(0xffedcc, 4.2, 12, 2);
+    const frontFill = new THREE.PointLight(0xffedcc, 1.35, 12, 2);
     frontFill.position.set(-2.2, 1.8, 4.8);
     scene.add(frontFill);
 
@@ -117,30 +117,23 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       const r = bottomRadius;
       const shoulderX = width / 2 - shoulderInset;
       const shape = new THREE.Shape();
+
       shape.moveTo(left + r, bottom);
       shape.lineTo(right - r, bottom);
       shape.quadraticCurveTo(right, bottom, right, bottom + r);
+      shape.lineTo(right, shoulderStart);
       shape.bezierCurveTo(
-        right + .10, bottom + r + .62,
-        right + .17, shoulderStart - .40,
-        right, shoulderStart
-      );
-      shape.bezierCurveTo(
-        right, shoulderStart + .48,
-        shoulderX + .20, top - .02,
+        right, shoulderStart + .58,
+        shoulderX + .16, top,
         shoulderX, top
       );
       shape.lineTo(-shoulderX, top);
       shape.bezierCurveTo(
-        -shoulderX - .20, top - .02,
-        left, shoulderStart + .48,
+        -shoulderX - .16, top,
+        left, shoulderStart + .58,
         left, shoulderStart
       );
-      shape.bezierCurveTo(
-        left - .17, shoulderStart - .40,
-        left - .10, bottom + r + .62,
-        left, bottom + r
-      );
+      shape.lineTo(left, bottom + r);
       shape.quadraticCurveTo(left, bottom, left + r, bottom);
       return shape;
     }
@@ -160,23 +153,23 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       return geometry;
     }
 
-    const bodyWidth = 3.12;
-    const bodyHeight = 4.14;
-    const bodyDepth = .72;
-    const bodyShape = perfumeBodyShape(bodyWidth, bodyHeight, .70, .22, 1.02);
+    const bodyWidth = 3.10;
+    const bodyHeight = 4.12;
+    const bodyDepth = .66;
+    const bodyShape = perfumeBodyShape(bodyWidth, bodyHeight, .58, .34, .94);
 
     // The glass is a single closed solid with beveled front, back and side walls.
     const glassMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xd8c8a9,
-      metalness: .005,
-      roughness: .085,
-      transmission: .90,
-      thickness: .52,
-      ior: 1.48,
-      clearcoat: .78,
-      clearcoatRoughness: .08,
-      attenuationColor: new THREE.Color(0xb9975e),
-      attenuationDistance: 4.0,
+      color: 0x5b4630,
+      metalness: 0,
+      roughness: .16,
+      transmission: .48,
+      thickness: .32,
+      ior: 1.46,
+      clearcoat: .24,
+      clearcoatRoughness: .18,
+      attenuationColor: new THREE.Color(0x5a4025),
+      attenuationDistance: 2.9,
       side: THREE.DoubleSide
     });
     const glassBody = new THREE.Mesh(extruded(bodyShape, bodyDepth, true), glassMaterial);
@@ -185,37 +178,30 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
     // Narrow satin-glass facets at the outer edges preserve the old matte segmented finish.
     const matteGlassMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xc8b48c,
+      color: 0x9b8057,
       metalness: 0,
-      roughness: .82,
+      roughness: .88,
       clearcoat: 0,
       transparent: true,
-      opacity: .13,
+      opacity: .16,
       depthWrite: false,
       side: THREE.DoubleSide
     });
-    const matteGlassPanelShape = roundedRectShape(.105, 2.72, .048);
+    const matteGlassPanelShape = roundedRectShape(.085, 2.66, .042);
     [-1, 1].forEach(side => {
       const panel = new THREE.Mesh(new THREE.ShapeGeometry(matteGlassPanelShape, 12), matteGlassMaterial);
-      panel.position.set(side * 1.43, -.30, .445);
+      panel.position.set(side * 1.435, -.30, .405);
       panel.renderOrder = 2.35;
       bottle.add(panel);
     });
 
     // Liquid is an independent closed volume; its top is a real horizontal meniscus.
-    const liquidTop = 1.06;
-    const liquidShape = bottomRoundedFill(2.82, -1.88, liquidTop, .52);
-    const liquidMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xb87820,
-      metalness: 0,
-      roughness: .105,
-      transmission: 0,
-      thickness: 0,
-      ior: 1.36,
-      clearcoat: .62,
-      clearcoatRoughness: .10,
-      attenuationColor: new THREE.Color(0xb57925),
-      attenuationDistance: 2.4
+    const liquidTop = 1.05;
+    const liquidShape = bottomRoundedFill(2.72, -1.90, liquidTop, .48);
+    const liquidMaterial = new THREE.MeshStandardMaterial({
+      color: 0xa96d1f,
+      metalness: .015,
+      roughness: .24
     });
     const liquidGeometry = extruded(liquidShape, .44, false);
     const liquidBasePositions = Float32Array.from(liquidGeometry.attributes.position.array);
@@ -227,10 +213,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     function liquidWaveAt(x, time, impact = 0) {
       const edgeFade = Math.max(.18, 1 - Math.pow(Math.abs(x) / 1.42, 4));
       const travellingWave =
-        Math.sin(x * 2.10 + time * 1.32) * .044 +
-        Math.sin(x * 4.30 - time * 1.02) * .019 +
-        Math.sin(x * 1.18 + time * .66) * .012;
-      const impactRipple = Math.sin(x * 5.1 - time * 3.8) * .082 * impact;
+        Math.sin(x * 1.90 + time * .82) * .020 +
+        Math.sin(x * 3.80 - time * .67) * .009 +
+        Math.sin(x * 1.05 + time * .48) * .005;
+      const impactRipple = Math.sin(x * 4.7 - time * 3.0) * .052 * impact;
       return (travellingWave + impactRipple) * edgeFade;
     }
 
@@ -259,14 +245,12 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     liquidSurfaceGeometry.setAttribute("position", new THREE.BufferAttribute(surfacePositions, 3));
     liquidSurfaceGeometry.setIndex(surfaceIndices);
     liquidSurfaceGeometry.computeVertexNormals();
-    const liquidSurfaceMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xf0c574,
-      metalness: .005,
-      roughness: .10,
-      clearcoat: .82,
-      clearcoatRoughness: .08,
+    const liquidSurfaceMaterial = new THREE.MeshStandardMaterial({
+      color: 0xd6a34d,
+      metalness: .01,
+      roughness: .20,
       transparent: true,
-      opacity: .40,
+      opacity: .46,
       depthWrite: false,
       side: THREE.DoubleSide
     });
@@ -274,11 +258,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     liquidSurface.renderOrder = 1.5;
     bottle.add(liquidSurface);
 
-    const meniscusMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xc18a36,
-      roughness: .12,
-      metalness: .01,
-      clearcoat: .82
+    const meniscusMaterial = new THREE.MeshStandardMaterial({
+      color: 0xc28b3c,
+      roughness: .22,
+      metalness: .01
     });
     const meniscus = new THREE.Mesh(
       new THREE.TorusGeometry(1.20, .009, 8, 96),
@@ -299,13 +282,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       opacity: .72
     });
     const bubblePositions = [
-      [-.82, .16], [.55, .12], [.92, .08],
-      [-.54, .14], [.22, .18], [-.98, .10],
-      [.76, .13], [-.20, .11], [.42, .09]
+      [-.78, .14], [.56, .12], [.08, .10], [-.42, .13], [.86, .09]
     ];
     const bubbles = [];
     bubblePositions.forEach((p, index) => {
-      const radius = index % 3 === 0 ? .032 : .023;
+      const radius = index % 3 === 0 ? .020 : .014;
       const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 14, 12), bubbleMaterial);
       mesh.position.set(p[0], -1.6 + index * .24, p[1]);
       bottle.add(mesh);
@@ -314,7 +295,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
         x: p[0],
         z: p[1],
         phase: (index * .37) % 2.45,
-        speed: .18 + (index % 4) * .045,
+        speed: .095 + (index % 3) * .022,
         radius
       });
     });
@@ -332,10 +313,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#e7d2a7";
-    ctx.font = "500 116px Arial, sans-serif";
+    ctx.font = "500 132px Arial, sans-serif";
     ctx.fillText("EGI.RAI", 600, 270);
     ctx.fillStyle = "#c8a66e";
-    ctx.font = "38px Arial, sans-serif";
+    ctx.font = "34px Arial, sans-serif";
     ctx.fillText("P A R F U M", 600, 390);
     ctx.fillStyle = "#b39a70";
     ctx.font = "22px Arial, sans-serif";
@@ -343,59 +324,53 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     const labelTexture = new THREE.CanvasTexture(labelCanvas);
     labelTexture.colorSpace = THREE.SRGBColorSpace;
     labelTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    const labelShape = roundedRectShape(2.30, 1.24, .055);
-    const labelBackingMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x9d7e4f, metalness: .16, roughness: .72
+    const labelShape = roundedRectShape(2.28, 1.26, .045);
+    const labelBackingMaterial = new THREE.MeshStandardMaterial({
+      color: 0x55452f, metalness: .04, roughness: .82
     });
-    const labelBack = new THREE.Mesh(
-      extruded(labelShape, .022, false),
-      labelBackingMaterial
-    );
-    labelBack.position.set(0, -.12, .392);
+    const labelBack = new THREE.Mesh(extruded(labelShape, .012, false), labelBackingMaterial);
+    labelBack.position.set(0, -.12, .388);
     labelBack.renderOrder = 4;
     bottle.add(labelBack);
     const labelFaceMaterial = new THREE.MeshStandardMaterial({
-      map: labelTexture, roughness: .58, metalness: .06
+      map: labelTexture, roughness: .72, metalness: 0
     });
-    const label = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.22, 1.16),
-      labelFaceMaterial
-    );
-    label.position.set(0, -.12, .432);
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(2.22, 1.20), labelFaceMaterial);
+    label.position.set(0, -.12, .402);
     label.renderOrder = 5;
     bottle.add(label);
 
-    // The neck is a separate solid metal/glass connector.
-    const neckShape = roundedRectShape(.72, .50, .12);
-    const neckMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x5e4a31, metalness: .62, roughness: .34,
-      clearcoat: .6, clearcoatRoughness: .18
+    // Smooth round atomizer stem and two subtle collar rings.
+    const neckProfile = [
+      new THREE.Vector2(0, -.28),
+      new THREE.Vector2(.205, -.28),
+      new THREE.Vector2(.235, -.25),
+      new THREE.Vector2(.235, .23),
+      new THREE.Vector2(.215, .28),
+      new THREE.Vector2(0, .28)
+    ];
+    const neckMaterial = new THREE.MeshStandardMaterial({
+      color: 0x5a452d, metalness: .06, roughness: .62
     });
-    const neck = new THREE.Mesh(
-      extruded(neckShape, .60, true),
-      neckMaterial
-    );
-    neck.position.y = bodyHeight / 2 + .23;
+    const neck = new THREE.Mesh(new THREE.LatheGeometry(neckProfile, 72), neckMaterial);
+    neck.position.y = bodyHeight / 2 + .20;
     bottle.add(neck);
 
     const neckBandMaterial = new THREE.MeshStandardMaterial({
-      color: 0x947647, metalness: .78, roughness: .30
+      color: 0x896d46, metalness: .10, roughness: .72
     });
     const neckBand = new THREE.Mesh(
-      new THREE.TorusGeometry(.33, .035, 12, 64),
-      neckBandMaterial
+      new THREE.TorusGeometry(.235, .016, 10, 72), neckBandMaterial
     );
     neckBand.rotation.x = Math.PI / 2;
-    neckBand.position.set(0, bodyHeight / 2 + .045, .015);
+    neckBand.position.set(0, bodyHeight / 2 + .025, 0);
     bottle.add(neckBand);
 
-    // A visible atomizer collar directly under the cap, wider than the neck stem.
     const atomizerCollar = new THREE.Mesh(
-      new THREE.TorusGeometry(.32, .024, 12, 72),
-      neckBandMaterial
+      new THREE.TorusGeometry(.225, .014, 10, 72), neckBandMaterial
     );
     atomizerCollar.rotation.x = Math.PI / 2;
-    atomizerCollar.position.set(0, bodyHeight / 2 + .425, .012);
+    atomizerCollar.position.set(0, bodyHeight / 2 + .43, 0);
     bottle.add(atomizerCollar);
 
     // Rounded oval cap: a lathed solid with a circular top and soft shoulder radii.
@@ -411,12 +386,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       new THREE.Vector2(.36, .48),
       new THREE.Vector2(0, .48)
     ];
-    const capMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x403326,
-      metalness: .10,
-      roughness: .82,
-      clearcoat: .12,
-      clearcoatRoughness: .50
+    const capMaterial = new THREE.MeshStandardMaterial({
+      color: 0x4b3b29, metalness: .035, roughness: .86
     });
     const capGeometry = new THREE.LatheGeometry(capProfile, 128);
     const capPosition = capGeometry.attributes.position;
@@ -437,8 +408,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
     const capRimMaterial = new THREE.MeshStandardMaterial({
       color: 0x675034,
-      metalness: .20,
-      roughness: .76
+      metalness: .045,
+      roughness: .84
     });
     const capRim = new THREE.Mesh(
       new THREE.TorusGeometry(.475, .012, 8, 96),
@@ -490,13 +461,13 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = isLight ? "#513817" : "#e7d2a7";
-      ctx.font = "500 116px Arial, sans-serif";
+      ctx.font = "500 132px Arial, sans-serif";
       ctx.fillText("EGI.RAI", 600, 270);
       ctx.fillStyle = isLight ? "#8a622d" : "#c8a66e";
-      ctx.font = "38px Arial, sans-serif";
+      ctx.font = "34px Arial, sans-serif";
       ctx.fillText("P A R F U M", 600, 390);
       ctx.fillStyle = isLight ? "#7a603d" : "#b39a70";
-      ctx.font = "25px Arial, sans-serif";
+      ctx.font = "22px Arial, sans-serif";
       ctx.fillText("NO. 01 — SIGNATURE", 600, 485);
       labelTexture.needsUpdate = true;
     }
@@ -504,45 +475,42 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     function applyTheme() {
       const isLight = document.documentElement.classList.contains("light-theme");
 
-      // Keep glass clear in both themes; tint its edges and absorption, not the whole body.
-      glassMaterial.color.set(isLight ? 0xf5eddf : 0xe1d2b6);
-      glassMaterial.roughness = isLight ? .065 : .082;
-      glassMaterial.transmission = isLight ? .94 : .90;
-      glassMaterial.clearcoat = .78;
-      glassMaterial.attenuationColor.set(isLight ? 0xf0e3c9 : 0xb49360);
-      glassMaterial.attenuationDistance = isLight ? 6.2 : 4.5;
-      matteGlassMaterial.color.set(isLight ? 0x9e865c : 0xd0bc96);
-      matteGlassMaterial.opacity = isLight ? .15 : .11;
+      glassMaterial.color.set(isLight ? 0x927951 : 0x4c3928);
+      glassMaterial.roughness = isLight ? .13 : .17;
+      glassMaterial.transmission = isLight ? .62 : .42;
+      glassMaterial.clearcoat = isLight ? .30 : .20;
+      glassMaterial.attenuationColor.set(isLight ? 0xd9c49b : 0x3c2a1a);
+      glassMaterial.attenuationDistance = isLight ? 4.2 : 2.5;
+      matteGlassMaterial.color.set(isLight ? 0xb18c55 : 0x9a7950);
+      matteGlassMaterial.opacity = isLight ? .16 : .13;
 
-      liquidMaterial.color.set(isLight ? 0xc98528 : 0xa56819);
-      liquidMaterial.roughness = isLight ? .095 : .11;
-      liquidMaterial.clearcoat = isLight ? .62 : .52;
-      liquidSurfaceMaterial.color.set(isLight ? 0xf3cd82 : 0xd6a34d);
-      liquidSurfaceMaterial.opacity = isLight ? .44 : .38;
-      meniscusMaterial.color.set(isLight ? 0xe5b969 : 0xc58f3d);
-      bubbleMaterial.color.set(isLight ? 0xffe8b8 : 0xe2c184);
+      liquidMaterial.color.set(isLight ? 0xc18a38 : 0xa96b20);
+      liquidMaterial.roughness = isLight ? .22 : .25;
+      liquidSurfaceMaterial.color.set(isLight ? 0xe9bd70 : 0xc8923f);
+      liquidSurfaceMaterial.opacity = isLight ? .48 : .42;
+      meniscusMaterial.color.set(isLight ? 0xd9a858 : 0xb87e2f);
+      bubbleMaterial.color.set(isLight ? 0xffe3ad : 0xd6b477);
 
-      capMaterial.color.set(isLight ? 0xa27d45 : 0x59452f);
-      capMaterial.metalness = isLight ? .12 : .08;
-      capMaterial.roughness = isLight ? .76 : .84;
-      capRimMaterial.color.set(isLight ? 0xb08a50 : 0x665034);
-      capRimMaterial.roughness = isLight ? .74 : .82;
-      atomizerCollar.material.color.set(isLight ? 0xb18b52 : 0x806744);
-      neckMaterial.color.set(isLight ? 0xa9854e : 0x665035);
-      neckMaterial.roughness = isLight ? .56 : .62;
-      neckBandMaterial.color.set(isLight ? 0xb18b52 : 0x806744);
-      labelBackingMaterial.color.set(isLight ? 0xb89966 : 0x846b47);
-      labelBackingMaterial.roughness = isLight ? .70 : .78;
-      labelBackingMaterial.metalness = isLight ? .18 : .12;
+      capMaterial.color.set(isLight ? 0x987345 : 0x4b3b29);
+      capMaterial.roughness = isLight ? .78 : .86;
+      capRimMaterial.color.set(isLight ? 0xb18b52 : 0x675034);
+      capRimMaterial.roughness = isLight ? .80 : .86;
+      atomizerCollar.material.color.set(isLight ? 0xa6814a : 0x72583a);
+      neckMaterial.color.set(isLight ? 0xa47c42 : 0x5a452d);
+      neckMaterial.roughness = isLight ? .64 : .70;
+      neckBandMaterial.color.set(isLight ? 0xb18b52 : 0x896d46);
+      labelBackingMaterial.color.set(isLight ? 0xa98550 : 0x55452f);
+      labelBackingMaterial.roughness = isLight ? .82 : .86;
+      labelBackingMaterial.metalness = .04;
 
       keyLight.color.set(isLight ? 0xffefd3 : 0xe5c99a);
-      keyLight.intensity = isLight ? 1.0 : 1.18;
+      keyLight.intensity = isLight ? .78 : .82;
       rimLight.color.set(isLight ? 0xc69b58 : 0xa57b42);
-      rimLight.intensity = isLight ? .42 : .62;
+      rimLight.intensity = isLight ? .24 : .30;
       frontFill.color.set(isLight ? 0xfff1d8 : 0xffdfad);
-      frontFill.intensity = isLight ? 2.2 : 2.7;
-      scene.environmentIntensity = isLight ? .32 : .40;
-      renderer.toneMappingExposure = isLight ? .96 : .98;
+      frontFill.intensity = isLight ? 1.2 : 1.35;
+      scene.environmentIntensity = isLight ? .23 : .25;
+      renderer.toneMappingExposure = isLight ? .94 : .92;
 
       // A restrained warm studio environment avoids the large blown-out hotspot.
       const envGradient = envCtx.createLinearGradient(0, 0, 0, 512);
@@ -584,7 +552,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 
     // Slightly turned toward the viewer so the side wall and cap depth are visible.
-    bottle.rotation.set(.012, -.20, -.018);
+    bottle.rotation.set(.006, -.105, -.012);
     bottle.position.y = .19;
 
     function resize() {
@@ -625,10 +593,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       const t = clock.getElapsedTime();
       if (!reducedMotion) {
         const shake = Math.max(0, 1 - (t - shakeAt) / .55);
-        bottle.rotation.y += ((-.30 + pointerX * .07 + Math.sin(t * 1.8) * .012 + Math.sin(t * 28) * shake * .018) - bottle.rotation.y) * .035;
-        bottle.rotation.x += ((.018 + pointerY * .035 + Math.sin(t * 28 + .8) * shake * .012) - bottle.rotation.x) * .035;
-        bottle.rotation.z = -.025 + Math.sin(t * 1.2) * .008 + Math.sin(t * 28 + .4) * shake * .01;
-        bottle.position.y = bottle.userData.baseY + Math.sin(t * .85) * .045 + Math.sin(t * 28) * shake * .025;
+        bottle.rotation.y += ((-.105 + pointerX * .045 + Math.sin(t * .42) * .004 + Math.sin(t * 22) * shake * .009) - bottle.rotation.y) * .024;
+        bottle.rotation.x += ((.006 + pointerY * .020 + Math.sin(t * 22 + .8) * shake * .006) - bottle.rotation.x) * .024;
+        bottle.rotation.z = -.012 + Math.sin(t * .32) * .003 + Math.sin(t * 22 + .4) * shake * .005;
+        bottle.position.y = bottle.userData.baseY + Math.sin(t * .38) * .012 + Math.sin(t * 22) * shake * .012;
         // Deform the actual top edge of the closed liquid volume into travelling waves.
         const liquidAttribute = liquid.geometry.attributes.position;
         const liquidVertices = liquidAttribute.array;
@@ -661,7 +629,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
         // Bubbles rise through the perfume and loop back below the visible liquid line.
         bubbles.forEach(item => {
-          const travel = (t * item.speed * (1 + shake * 1.8) + item.phase) % 2.55;
+          const travel = (t * item.speed * (1 + shake * 1.2) + item.phase) % 2.55;
           item.mesh.position.y = -1.72 + travel;
           item.mesh.position.x = item.x + Math.sin(t * 1.35 + item.phase) * .035;
           item.mesh.position.z = item.z + Math.sin(t * .9 + item.phase) * .012;
