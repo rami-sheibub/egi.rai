@@ -2958,6 +2958,12 @@ html.light-theme .product-card .card-front {
   opacity: 0;
 }
 
+/* The moon PNG has transparent margins, so render it larger than the sun. */
+.theme-toggle .theme-knob-moon {
+  width: 34px;
+  height: 34px;
+}
+
 html.light-theme .theme-toggle .theme-slider-knob {
   transform: translateX(38px);
 }
@@ -2995,6 +3001,10 @@ html.light-theme .theme-toggle .theme-knob-sun {
   .theme-toggle .theme-knob-icon {
     width: 19px;
     height: 19px;
+  }
+  .theme-toggle .theme-knob-moon {
+    width: 30px;
+    height: 30px;
   }
   html.light-theme .theme-toggle .theme-slider-knob {
     transform: translateX(32px);
