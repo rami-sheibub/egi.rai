@@ -3274,44 +3274,29 @@ html:not(.light-theme) .product-card .product-name {
 +  .product-card .mini-perfume { filter: none !important; }
 +}
 
-/* EGI.RAI hero bottle — joined glass thickness, aligned to the original body. */
+
+/* EGI.RAI hero bottle — continuous rounded extrusion, drawn as connected vector faces. */
 .bottle-volume {
   position: absolute;
   z-index: 2;
   top: 120px;
   left: 50%;
-  width: 310px;
-  height: 410px;
+  width: 330px;
+  height: 420px;
   transform: translateX(-50%);
+  overflow: visible;
   pointer-events: none;
 }
-.bottle-volume span { position: absolute; display: block; }
-.bottle-volume-side {
-  top: 5px; left: 307px; width: 17px; height: 400px;
-  clip-path: polygon(0 0, 70% 3%, 100% 7%, 100% 93%, 70% 97%, 0 100%);
-  background: linear-gradient(90deg, rgba(220,198,158,.38), rgba(108,82,48,.94) 30%, rgba(28,21,14,.98));
-  border-right: 1px solid rgba(228,205,163,.22);
-}
-.bottle-volume-top {
-  top: -13px; left: 2px; width: 308px; height: 15px;
-  clip-path: polygon(0 100%, 4% 43%, 8% 12%, 14% 0, 86% 0, 92% 12%, 97% 43%, 100% 100%);
-  background: linear-gradient(180deg, rgba(230,213,181,.52), rgba(135,108,70,.82) 48%, rgba(55,42,27,.98));
-}
-.bottle-volume-base {
-  bottom: -7px; left: 15px; width: 309px; height: 12px;
-  clip-path: polygon(0 0, 96% 0, 100% 28%, 96% 78%, 8% 100%);
-  background: linear-gradient(180deg, rgba(20,15,10,.98), rgba(111,83,45,.92) 58%, rgba(30,22,14,.98));
-}
+.bottle-volume path { vector-effect: non-scaling-stroke; }
+.volume-rear { fill: #21180f; stroke: rgba(215,190,145,.24); stroke-width: 1; }
+.volume-top { fill: url(#heroGlassTop); stroke: rgba(226,205,164,.28); stroke-width: .8; }
+.volume-side { fill: url(#heroGlassSide); stroke: rgba(226,205,164,.22); stroke-width: .8; }
+.volume-base { fill: url(#heroGlassBase); stroke: rgba(226,205,164,.18); stroke-width: .8; }
 .bottle-body { position: relative; z-index: 3; }
-html.light-theme .bottle-volume-side {
-  background: linear-gradient(90deg, rgba(255,255,255,.72), #c3a36b 34%, #8d6834);
-  border-right-color: rgba(138,90,18,.28);
-}
-html.light-theme .bottle-volume-top { background: linear-gradient(180deg, #f8edda, #c4a36a 62%, #9a743e); }
-html.light-theme .bottle-volume-base { background: linear-gradient(180deg, #9e773e, #d7bd8c 65%, #8e672f); }
+html.light-theme .volume-rear { fill: #b18b50; stroke: rgba(138,90,18,.32); }
+html.light-theme .volume-top { fill: #d7bd8c; stroke: rgba(138,90,18,.35); }
+html.light-theme .volume-side { fill: #a17b43; stroke: rgba(138,90,18,.35); }
+html.light-theme .volume-base { fill: #9a7138; stroke: rgba(138,90,18,.32); }
 @media (max-width: 720px) {
-  .bottle-volume { top: 90px; width: 180px; height: 260px; }
-  .bottle-volume-side { top: 4px; left: 178px; width: 11px; height: 252px; }
-  .bottle-volume-top { top: -10px; left: 1px; width: 178px; height: 11px; }
-  .bottle-volume-base { bottom: -5px; left: 9px; width: 179px; height: 8px; }
+  .bottle-volume { top: 90px; width: 192px; height: 270px; }
 }
