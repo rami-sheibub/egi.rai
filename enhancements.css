@@ -3124,3 +3124,31 @@ html:not(.light-theme) .product-card .product-name {
   background: transparent !important;
   box-shadow: none !important;
 }
+
+
+/* EGI.RAI catalog correction: remove the oversized fixed bottle area.
+   Let the visual region use the card's available space again, as in the
+   original compact layout; keep the two-line scent title row consistent. */
+.product-card .product-visual {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+.product-card .product-info {
+  flex: 0 0 auto !important;
+}
+.product-card .product-name {
+  box-sizing: border-box;
+  min-height: 2.5em !important;
+  height: auto !important;
+  flex: 0 0 2.5em !important;
+}
+@media (max-width: 720px) {
+  .product-card .product-visual {
+    flex: 1 1 auto !important;
+    min-height: 145px !important;
+  }
+  .product-card .product-name {
+    min-height: 2.5em !important;
+    flex: 0 0 2.5em !important;
+  }
+}
