@@ -338,7 +338,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     ctx.font = "38px Arial, sans-serif";
     ctx.fillText("P A R F U M", 600, 390);
     ctx.fillStyle = "#b39a70";
-    ctx.font = "25px Arial, sans-serif";
+    ctx.font = "22px Arial, sans-serif";
     ctx.fillText("NO. 01 — SIGNATURE", 600, 485);
     const labelTexture = new THREE.CanvasTexture(labelCanvas);
     labelTexture.colorSpace = THREE.SRGBColorSpace;
@@ -400,16 +400,16 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
     // Rounded oval cap: a lathed solid with a circular top and soft shoulder radii.
     const capProfile = [
-      new THREE.Vector2(0, -.44),
-      new THREE.Vector2(.32, -.44),
-      new THREE.Vector2(.41, -.425),
-      new THREE.Vector2(.46, -.385),
-      new THREE.Vector2(.49, -.325),
-      new THREE.Vector2(.49, .30),
-      new THREE.Vector2(.47, .375),
-      new THREE.Vector2(.42, .425),
-      new THREE.Vector2(.33, .44),
-      new THREE.Vector2(0, .44)
+      new THREE.Vector2(0, -.48),
+      new THREE.Vector2(.34, -.48),
+      new THREE.Vector2(.44, -.465),
+      new THREE.Vector2(.49, -.425),
+      new THREE.Vector2(.52, -.36),
+      new THREE.Vector2(.52, .33),
+      new THREE.Vector2(.50, .41),
+      new THREE.Vector2(.46, .46),
+      new THREE.Vector2(.36, .48),
+      new THREE.Vector2(0, .48)
     ];
     const capMaterial = new THREE.MeshPhysicalMaterial({
       color: 0x403326,
@@ -432,7 +432,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     }
     capGeometry.computeVertexNormals();
     const cap = new THREE.Mesh(capGeometry, capMaterial);
-    cap.position.y = bodyHeight / 2 + .46 + .44;
+    cap.position.y = bodyHeight / 2 + .46 + .48;
     bottle.add(cap);
 
     const capRimMaterial = new THREE.MeshStandardMaterial({
@@ -441,7 +441,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       roughness: .76
     });
     const capRim = new THREE.Mesh(
-      new THREE.TorusGeometry(.445, .012, 8, 96),
+      new THREE.TorusGeometry(.475, .012, 8, 96),
       capRimMaterial
     );
     capRim.rotation.x = Math.PI / 2;
@@ -449,11 +449,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     bottle.add(capRim);
 
     const capTopRim = new THREE.Mesh(
-      new THREE.TorusGeometry(.36, .008, 8, 96),
+      new THREE.TorusGeometry(.39, .008, 8, 96),
       capRimMaterial
     );
     capTopRim.rotation.x = Math.PI / 2;
-    capTopRim.position.set(0, cap.position.y + .395, 0);
+    capTopRim.position.set(0, cap.position.y + .435, 0);
     bottle.add(capTopRim);
 
     // Fine curved edge reflections reveal the thickness of the front glass.
@@ -485,7 +485,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       ctx.fillStyle = isLight ? "#f5ecd9" : "#17130f";
       ctx.fillRect(0, 0, 1200, 660);
         ctx.strokeStyle = isLight ? "#9b7138" : "#b89a65";
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 3;
       ctx.strokeRect(18, 18, 1164, 624);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
