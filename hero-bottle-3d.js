@@ -149,11 +149,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       const geometry = new THREE.ExtrudeGeometry(shape, {
         depth,
         steps: 1,
-        curveSegments: 16,
+        curveSegments: 32,
         bevelEnabled: bevel,
-        bevelSegments: bevel ? 5 : 0,
-        bevelThickness: bevel ? .075 : 0,
-        bevelSize: bevel ? .055 : 0
+        bevelSegments: bevel ? 8 : 0,
+        bevelThickness: bevel ? .09 : 0,
+        bevelSize: bevel ? .075 : 0
       });
       geometry.translate(0, 0, -depth / 2);
       geometry.computeVertexNormals();
@@ -163,7 +163,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     const bodyWidth = 3.12;
     const bodyHeight = 4.14;
     const bodyDepth = .72;
-    const bodyShape = perfumeBodyShape(bodyWidth, bodyHeight, .68, .38, 1.08);
+    const bodyShape = perfumeBodyShape(bodyWidth, bodyHeight, .70, .22, 1.02);
 
     // The glass is a single closed solid with beveled front, back and side walls.
     const glassMaterial = new THREE.MeshPhysicalMaterial({
@@ -389,6 +389,15 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     neckBand.position.set(0, bodyHeight / 2 + .045, .015);
     bottle.add(neckBand);
 
+    // A visible atomizer collar directly under the cap, wider than the neck stem.
+    const atomizerCollar = new THREE.Mesh(
+      new THREE.TorusGeometry(.32, .024, 12, 72),
+      neckBandMaterial
+    );
+    atomizerCollar.rotation.x = Math.PI / 2;
+    atomizerCollar.position.set(0, bodyHeight / 2 + .425, .012);
+    bottle.add(atomizerCollar);
+
     // Rounded oval cap: a lathed solid with a circular top and soft shoulder radii.
     const capProfile = [
       new THREE.Vector2(0, -.44),
@@ -475,12 +484,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       ctx.clearRect(0, 0, labelCanvas.width, labelCanvas.height);
       ctx.fillStyle = isLight ? "#f5ecd9" : "#17130f";
       ctx.fillRect(0, 0, 1200, 660);
-      ctx.strokeStyle = isLight ? "#9b7138" : "#b89a65";
-      ctx.lineWidth = 7;
-      ctx.strokeRect(17, 17, 1166, 626);
-      ctx.strokeStyle = isLight ? "rgba(120,82,32,.48)" : "rgba(224,202,160,.55)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(40, 40, 1120, 580);
+        ctx.strokeStyle = isLight ? "#9b7138" : "#b89a65";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(18, 18, 1164, 624);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = isLight ? "#513817" : "#e7d2a7";
@@ -521,19 +527,22 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       capMaterial.roughness = isLight ? .76 : .84;
       capRimMaterial.color.set(isLight ? 0xb08a50 : 0x665034);
       capRimMaterial.roughness = isLight ? .74 : .82;
+      atomizerCollar.material.color.set(isLight ? 0xb18b52 : 0x806744);
       neckMaterial.color.set(isLight ? 0xa9854e : 0x665035);
       neckMaterial.roughness = isLight ? .56 : .62;
       neckBandMaterial.color.set(isLight ? 0xb18b52 : 0x806744);
       labelBackingMaterial.color.set(isLight ? 0xb89966 : 0x846b47);
+      labelBackingMaterial.roughness = isLight ? .70 : .78;
+      labelBackingMaterial.metalness = isLight ? .18 : .12;
 
       keyLight.color.set(isLight ? 0xffefd3 : 0xe5c99a);
       keyLight.intensity = isLight ? 1.0 : 1.18;
       rimLight.color.set(isLight ? 0xc69b58 : 0xa57b42);
       rimLight.intensity = isLight ? .42 : .62;
       frontFill.color.set(isLight ? 0xfff1d8 : 0xffdfad);
-      frontFill.intensity = isLight ? 3.2 : 4.2;
-      scene.environmentIntensity = isLight ? .38 : .52;
-      renderer.toneMappingExposure = isLight ? .96 : 1.0;
+      frontFill.intensity = isLight ? 2.2 : 2.7;
+      scene.environmentIntensity = isLight ? .32 : .40;
+      renderer.toneMappingExposure = isLight ? .96 : .98;
 
       // A restrained warm studio environment avoids the large blown-out hotspot.
       const envGradient = envCtx.createLinearGradient(0, 0, 0, 512);
