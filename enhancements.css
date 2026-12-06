@@ -2309,7 +2309,6 @@ html.light-theme .mini-label {
 }
 .product-card .product-brand {
   position: relative;
-  isolation: isolate;
   order: 2;
   min-height: 23px;
   margin: 0 !important;
