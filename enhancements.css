@@ -2872,3 +2872,36 @@ html.light-theme .to-top:hover {
     flex-basis: 46px;
   }
 }
+
+
+/* EGI.RAI catalog — subtle translucent glass cards, both themes. */
+.product-card .card-front {
+  background: linear-gradient(
+    145deg,
+    rgba(35, 28, 23, .68) 0%,
+    rgba(15, 12, 10, .82) 100%
+  ) !important;
+  border-color: rgba(201, 169, 110, .34);
+  -webkit-backdrop-filter: blur(13px) saturate(118%);
+  backdrop-filter: blur(13px) saturate(118%);
+}
+
+html.light-theme .product-card .card-front {
+  background: linear-gradient(
+    145deg,
+    rgba(253, 250, 243, .76) 0%,
+    rgba(242, 220, 176, .82) 100%
+  ) !important;
+  border-color: rgba(138, 90, 18, .34);
+  -webkit-backdrop-filter: blur(13px) saturate(118%);
+  backdrop-filter: blur(13px) saturate(118%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .product-card .card-front {
+    background: linear-gradient(145deg, #231c17 0%, #0f0c0a 100%) !important;
+  }
+  html.light-theme .product-card .card-front {
+    background: linear-gradient(145deg, #fdfaf3 0%, #f2dcb0 100%) !important;
+  }
+}
