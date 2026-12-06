@@ -2857,3 +2857,18 @@ html.light-theme .to-top:hover {
     0 6px 20px rgba(90, 60, 15, 0.15),
     0 0 25px rgba(184, 107, 31, 0.4) !important;
 }
+
+
+/* Keep the floating scroll control exactly the same size as the cart button. */
+.to-top {
+  width: 52px !important;
+  height: 52px !important;
+  flex: 0 0 52px;
+}
+@media (max-width: 600px) {
+  .to-top {
+    width: 46px !important;
+    height: 46px !important;
+    flex-basis: 46px;
+  }
+}
