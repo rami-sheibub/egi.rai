@@ -242,7 +242,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       new THREE.PlaneGeometry(2.4, 1.30),
       new THREE.MeshStandardMaterial({ map: labelTexture, roughness: .54, metalness: .08 })
     );
-    label.position.set(0, -.12, .46);
+    label.position.set(0, -.12, .535);
     label.renderOrder = 5;
     bottle.add(label);
 
