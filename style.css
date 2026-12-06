@@ -137,7 +137,7 @@ html.light-theme .header {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url('theme-night.jpg');
+  background-image: url('theme-night.jpg?v=2');
   background-size: cover;
   background-position: center;
   opacity: 0.85;
@@ -145,7 +145,7 @@ html.light-theme .header {
 }
 
 html.light-theme .logo::before {
-  background-image: url('theme-day.jpg');
+  background-image: url('theme-day.jpg?v=2');
 }
 
 /* Весь текст и маркер поднимаем поверх пейзажа */
