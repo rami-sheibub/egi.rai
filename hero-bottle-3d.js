@@ -205,13 +205,14 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     liquid.renderOrder = 1;
     bottle.add(liquid);
 
-    function liquidWaveAt(x, time) {
+    function liquidWaveAt(x, time, impact = 0) {
       const edgeFade = Math.max(.22, 1 - Math.pow(Math.abs(x) / 1.30, 4));
-      return (
+      const travellingWave =
         Math.sin(x * 2.45 + time * 1.55) * .034 +
         Math.sin(x * 4.75 - time * 1.12) * .013 +
-        Math.sin(x * 1.25 + time * .72) * .012
-      ) * edgeFade;
+        Math.sin(x * 1.25 + time * .72) * .012;
+      const impactRipple = Math.sin(x * 5.4 - time * 4.2) * .072 * impact;
+      return (travellingWave + impactRipple) * edgeFade;
     }
 
     // A thin translucent film follows the moving top edge and catches soft light.
@@ -587,7 +588,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       pointerY = ((event.clientY - rect.top) / rect.height - .5) * 2;
     });
     mount.addEventListener("pointerleave", () => { pointerX = 0; pointerY = 0; });
-    mount.addEventListener("click", () => { shakeAt = performance.now() / 1000; });
+    mount.addEventListener("click", () => { shakeAt = clock.getElapsedTime(); });
 
     const clock = new THREE.Clock();
     function animate() {
@@ -607,7 +608,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
           const baseY = liquidBasePositions[offset + 1];
           if (Math.abs(baseY - liquidTop) < .0001) {
             const x = liquidBasePositions[offset];
-            liquidVertices[offset + 1] = baseY + liquidWaveAt(x, t);
+            liquidVertices[offset + 1] = baseY + liquidWaveAt(x, t, shake);
           }
         }
         liquidAttribute.needsUpdate = true;
@@ -622,16 +623,16 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
             const x = surfaceArray[offset];
             const depthFactor = 1 - row / (surfaceRows + 1) * .22;
             surfaceArray[offset + 1] =
-              liquidTop - row * .055 + liquidWaveAt(x, t) * depthFactor;
+              liquidTop - row * .055 + liquidWaveAt(x, t, shake) * depthFactor;
           }
         }
         surfaceAttribute.needsUpdate = true;
         liquidSurface.geometry.computeVertexNormals();
-        meniscus.position.y = liquidTop + liquidWaveAt(0, t);
+        meniscus.position.y = liquidTop + liquidWaveAt(0, t, shake);
 
         // Bubbles rise through the perfume and loop back below the visible liquid line.
         bubbles.forEach(item => {
-          const travel = (t * item.speed + item.phase) % 2.55;
+          const travel = (t * item.speed * (1 + shake * 1.8) + item.phase) % 2.55;
           item.mesh.position.y = -1.72 + travel;
           item.mesh.position.x = item.x + Math.sin(t * 1.35 + item.phase) * .035;
           item.mesh.position.z = item.z + Math.sin(t * .9 + item.phase) * .012;
