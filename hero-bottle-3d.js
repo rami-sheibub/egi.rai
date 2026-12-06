@@ -322,14 +322,16 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     bottle.add(edge);
 
     // Slightly turned toward the viewer so the side wall and cap depth are visible.
-    bottle.rotation.set(.018, -.19, -.025);
-    bottle.position.y = -.56;
+    bottle.rotation.set(.018, -.30, -.025);
+    bottle.position.y = .19;
 
     function resize() {
       const width = Math.max(1, mount.clientWidth);
       const height = Math.max(1, mount.clientHeight);
       const aspect = width / height;
-      const viewHeight = Math.max(6.35, 3.75 / aspect);
+      const compact = height < 600;
+      const viewHeight = Math.max(compact ? 6.8 : 8.85, 3.75 / aspect);
+      bottle.userData.baseY = compact ? -.52 : .19;
       const viewWidth = viewHeight * aspect;
       camera.left = -viewWidth / 2;
       camera.right = viewWidth / 2;
@@ -361,10 +363,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       const t = clock.getElapsedTime();
       if (!reducedMotion) {
         const shake = Math.max(0, 1 - (t - shakeAt) / .55);
-        bottle.rotation.y += ((-.19 + pointerX * .055 + Math.sin(t * 1.8) * .012 + Math.sin(t * 28) * shake * .018) - bottle.rotation.y) * .035;
+        bottle.rotation.y += ((-.30 + pointerX * .07 + Math.sin(t * 1.8) * .012 + Math.sin(t * 28) * shake * .018) - bottle.rotation.y) * .035;
         bottle.rotation.x += ((.018 + pointerY * .035 + Math.sin(t * 28 + .8) * shake * .012) - bottle.rotation.x) * .035;
         bottle.rotation.z = -.025 + Math.sin(t * 1.2) * .008 + Math.sin(t * 28 + .4) * shake * .01;
-        bottle.position.y = -.56 + Math.sin(t * .85) * .045 + Math.sin(t * 28) * shake * .025;
+        bottle.position.y = bottle.userData.baseY + Math.sin(t * .85) * .045 + Math.sin(t * 28) * shake * .025;
         bubbles.forEach(item => {
           item.mesh.position.y = item.baseY + Math.sin(t * .75 + item.phase) * .025;
         });
