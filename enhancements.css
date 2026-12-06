@@ -3276,12 +3276,9 @@ html:not(.light-theme) .product-card .product-name {
 
 
 
-/* EGI.RAI hero bottle — extruded glass body faces.
-   These are separate solid side/top/base surfaces placed behind the intact
-   front bottle, so the liquid and label remain clipped by the original body. */
-.bottle {
-  isolation: isolate;
-}
+
+
+/* EGI.RAI hero bottle — joined glass thickness, aligned to the original body. */
 .bottle-volume {
   position: absolute;
   z-index: 2;
@@ -3298,62 +3295,53 @@ html:not(.light-theme) .product-card .product-name {
 }
 .bottle-volume-side {
   top: 5px;
-  left: calc(100% - 1px);
-  width: 23px;
-  height: calc(100% - 10px);
-  clip-path: polygon(0 0, 100% 3%, 100% 97%, 0 100%);
+  left: 307px;
+  width: 17px;
+  height: 400px;
+  clip-path: polygon(0 0, 70% 3%, 100% 7%, 100% 93%, 70% 97%, 0 100%);
   background:
-    linear-gradient(90deg, rgba(220,198,158,.28), rgba(92,70,42,.92) 28%, rgba(25,19,13,.98) 100%);
+    linear-gradient(90deg, rgba(220,198,158,.38) 0%, rgba(108,82,48,.94) 30%, rgba(28,21,14,.98) 100%);
   border-right: 1px solid rgba(228,205,163,.22);
 }
 .bottle-volume-top {
-  top: -17px;
-  left: 18px;
-  width: calc(100% - 37px);
-  height: 18px;
-  clip-path: polygon(0 100%, 8% 0, 92% 0, 100% 100%);
-  background: linear-gradient(180deg, rgba(230,213,181,.68), rgba(75,58,37,.96));
+  top: -13px;
+  left: 2px;
+  width: 308px;
+  height: 15px;
+  clip-path: polygon(
+    0 100%, 4% 43%, 8% 12%, 14% 0,
+    86% 0, 92% 12%, 97% 43%, 100% 100%
+  );
+  background: linear-gradient(180deg,
+    rgba(230,213,181,.52) 0%,
+    rgba(135,108,70,.82) 48%,
+    rgba(55,42,27,.98) 100%);
 }
 .bottle-volume-base {
   bottom: -7px;
-  left: 24px;
-  width: calc(100% - 28px);
+  left: 15px;
+  width: 309px;
   height: 12px;
-  clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
-  background: linear-gradient(180deg, rgba(20,15,10,.95), rgba(111,83,45,.92));
+  clip-path: polygon(0 0, 96% 0, 100% 28%, 96% 78%, 8% 100%);
+  background: linear-gradient(180deg,
+    rgba(20,15,10,.98) 0%,
+    rgba(111,83,45,.92) 58%,
+    rgba(30,22,14,.98) 100%);
 }
 .bottle-body {
   position: relative;
   z-index: 3;
 }
-.bottle-cap {
-  transform: translateX(-5px);
-}
-.bottle-cap::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  right: -9px;
-  width: 9px;
-  height: calc(100% - 6px);
-  border-radius: 0 5px 3px 0;
-  background: linear-gradient(90deg, #34291e, #17120d);
-  border: 1px solid rgba(220,198,158,.12);
-  border-left: 0;
-}
 html.light-theme .bottle-volume-side {
-  background: linear-gradient(90deg, rgba(255,255,255,.62), #c3a36b 32%, #8d6834 100%);
+  background: linear-gradient(90deg,
+    rgba(255,255,255,.72), #c3a36b 34%, #8d6834 100%);
   border-right-color: rgba(138,90,18,.28);
 }
 html.light-theme .bottle-volume-top {
-  background: linear-gradient(180deg, #f8edda, #c4a36a);
+  background: linear-gradient(180deg, #f8edda, #c4a36a 62%, #9a743e);
 }
 html.light-theme .bottle-volume-base {
-  background: linear-gradient(180deg, #9e773e, #d7bd8c);
-}
-html.light-theme .bottle-cap::after {
-  background: linear-gradient(90deg, #c49a55, #8a5a12);
-  border-color: rgba(90,60,15,.28);
+  background: linear-gradient(180deg, #9e773e, #d7bd8c 65%, #8e672f);
 }
 @media (max-width: 720px) {
   .bottle-volume {
@@ -3362,25 +3350,21 @@ html.light-theme .bottle-cap::after {
     height: 260px;
   }
   .bottle-volume-side {
-    width: 14px;
+    top: 4px;
+    left: 178px;
+    width: 11px;
+    height: 252px;
   }
   .bottle-volume-top {
-    top: -11px;
-    height: 12px;
-    left: 12px;
-    width: calc(100% - 25px);
+    top: -10px;
+    left: 1px;
+    width: 178px;
+    height: 11px;
   }
   .bottle-volume-base {
     bottom: -5px;
+    left: 9px;
+    width: 179px;
     height: 8px;
-    left: 14px;
-    width: calc(100% - 17px);
-  }
-  .bottle-cap {
-    transform: translateX(-3px);
-  }
-  .bottle-cap::after {
-    right: -6px;
-    width: 6px;
   }
 }
