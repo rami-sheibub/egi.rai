@@ -3288,12 +3288,10 @@ html:not(.light-theme) .product-card .product-name {
   pointer-events: none;
 }
 .bottle-volume path { vector-effect: non-scaling-stroke; }
-.volume-rear { fill: #21180f; stroke: rgba(215,190,145,.24); stroke-width: 1; }
-.volume-top { fill: url(#heroGlassTop); stroke: rgba(226,205,164,.28); stroke-width: .8; }
-.volume-side { fill: url(#heroGlassSide); stroke: rgba(226,205,164,.22); stroke-width: .8; }
-.volume-base { fill: url(#heroGlassBase); stroke: rgba(226,205,164,.18); stroke-width: .8; }
+.volume-top { fill: url(#heroGlassTop); stroke: rgba(226,205,164,.18); stroke-width: .55; opacity: .78; }
+.volume-side { fill: url(#heroGlassSide); stroke: rgba(226,205,164,.18); stroke-width: .55; opacity: .9; }
+.volume-base { fill: url(#heroGlassBase); stroke: rgba(226,205,164,.12); stroke-width: .45; opacity: .68; }
 .bottle-body { position: relative; z-index: 3; }
-html.light-theme .volume-rear { fill: #b18b50; stroke: rgba(138,90,18,.32); }
 html.light-theme .volume-top { fill: #d7bd8c; stroke: rgba(138,90,18,.35); }
 html.light-theme .volume-side { fill: #a17b43; stroke: rgba(138,90,18,.35); }
 html.light-theme .volume-base { fill: #9a7138; stroke: rgba(138,90,18,.32); }
