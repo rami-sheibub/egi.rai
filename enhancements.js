@@ -88,7 +88,7 @@
     $("#findMyScent").addEventListener("click",()=>{
       const ranked=products.map((p,i)=>({...p,_score:scoreProduct(p),_i:i}))
         .filter(p=>p._score>=0).sort((a,b)=>b._score-a._score || a._i-b._i).slice(0,3);
-      $("#finderResultGrid").innerHTML=ranked.map(p=>'<article class="finder-result" role="button" tabindex="0" data-finder-brand="'+safe(p.brand)+'" data-finder-name="'+safe(p.name)+'" aria-label="Открыть аромат '+safe(p.brand)+' — '+safe(p.name)+'"><span class="result-family">'+safe(familyLabels[p.family]||"Аромат")+'</span><h4>'+safe(p.name)+'</h4><span class="result-brand">'+safe(p.brand)+' · '+safe(p.category)+'</span><p>'+safe(p.notes||"Аромат из каталога EGI.RAI.")+'</p><span class="finder-result-action">Открыть карточку аромата</span></article>').join("");
+      $("#finderResultGrid").innerHTML=ranked.map(p=>'<article class="finder-result" role="button" tabindex="0" data-finder-brand="'+safe(p.brand)+'" data-finder-name="'+safe(p.name)+'" aria-label="Открыть аромат '+safe(p.brand)+' — '+safe(p.name)+'"><span class="result-family">'+safe(familyLabels[p.family]||"Аромат")+'</span><h4>'+safe(p.name)+'</h4><span class="result-brand">'+safe(p.brand)+' · '+safe(p.category)+'</span><p>'+safe(p.notes||"Аромат из каталога EGY.RAI.")+'</p><span class="finder-result-action">Открыть карточку аромата</span></article>').join("");
       $("#finderResults").hidden=false;
       $("#finderResults").scrollIntoView({behavior:"smooth",block:"nearest"});
     });
