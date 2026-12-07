@@ -294,7 +294,7 @@ const familyIcons = {
 };
 
   grid.innerHTML = visibleProducts.map((item) => {
-    const brand = item.brand || "Коллекция EGI.RAI";
+    const brand = item.brand || "Коллекция EGY.RAI";
     const categoryLabel = item.category.toUpperCase();
     const notes = item.notes || "Информация о нотах временно отсутствует.";
     const accentColor = familyColors[item.family] || "#c9a96e";
@@ -315,7 +315,7 @@ const familyIcons = {
               <div class="mini-body">
                 <div class="mini-liquid"></div>
                 <div class="mini-glass-back"></div>
-                <div class="mini-label"><span>E</span><i>EGI.RAI</i></div>
+                <div class="mini-label"><span>E</span><i>EGY.RAI</i></div>
                 <div class="mini-glass-front"><div class="mini-shine"></div></div>
               </div>
             </div>
@@ -804,7 +804,7 @@ if (shareFavBtn) {
   shareFavBtn.addEventListener("click", () => {
     if (favorites.length === 0) return;
     
-    let text = "Здравствуйте! Мне понравились эти ароматы из EGI.RAI:\n\n";
+    let text = "Здравствуйте! Мне понравились эти ароматы из EGY.RAI:\n\n";
     favorites.forEach((item, i) => {
       text += `${i + 1}. ${item.brand} — ${item.name}\n`;
     });
@@ -1337,13 +1337,13 @@ document.addEventListener("DOMContentLoaded", () => {
       shareUrlObject.hash = "";
       const shareUrl = shareUrlObject.toString();
       
-      const shareText = `Посмотри этот аромат в EGI.RAI: ${productBrand} — ${productName}`;
+      const shareText = `Посмотри этот аромат в EGY.RAI: ${productBrand} — ${productName}`;
 
       // 1. Пробуем Web Share API (телефоны, Safari, некоторые браузеры)
       if (navigator.share) {
         try {
           await navigator.share({
-            title: 'EGI.RAI — Ароматы',
+            title: 'EGY.RAI — Ароматы',
             text: shareText,
             url: shareUrl,
           });
