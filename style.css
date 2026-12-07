@@ -13,7 +13,7 @@
 }
 
 /* ============================================
-   EGI.RAI — ТЕМЫ, АДАПТИВ, АНИМАЦИИ (CLEAN)
+   EGY.RAI — ТЕМЫ, АДАПТИВ, АНИМАЦИИ (CLEAN)
    ============================================ */
 
 :root {
@@ -3889,7 +3889,7 @@ html.light-theme .footer-doc-link:hover {
 }
 
 
-/* EGI.RAI wordmark: the name is the only brand signature in the logo. */
+/* EGY.RAI wordmark: the name is the only brand signature in the logo. */
 .logo { font-size: 22px; }
 .logo-name { display: block; font-size: inherit; line-height: 1; letter-spacing: 1.5px; }
 @media (max-width: 760px) {
