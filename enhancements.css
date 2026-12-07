@@ -14,7 +14,7 @@
 }
 
 
-/* EGI.RAI — premium refinement layer */
+/* EGY.RAI — premium refinement layer */
 :root { --eri-glass: rgba(255,255,255,.045); --eri-gold-soft: rgba(201,169,110,.14); }
 html { scroll-behavior:smooth; }
 ::selection { background:var(--gold); color:var(--paper); }
@@ -292,7 +292,7 @@ html.light-theme .finder-toggle:hover {
 }
 
 
-/* Product details modal: same EGI.RAI palette and typography in both themes. */
+/* Product details modal: same EGY.RAI palette and typography in both themes. */
 .product-card .card-inner {
   transform: none !important;
   -webkit-transform: none !important;
@@ -1887,7 +1887,7 @@ html.light-theme .product-card .card-add-btn:focus-visible {
 }
 
 
-/* EGI.RAI — refined matte bottle finish.
+/* EGY.RAI — refined matte bottle finish.
    Adds restrained bevels and material depth without glossy highlights or glow. */
 
 /* Hero bottle: quieter, satin-frosted surfaces. */
@@ -2168,7 +2168,7 @@ html.light-theme .mini-label {
   }
 }
 
-/* EGI.RAI — smoother hero liquid motion.
+/* EGY.RAI — smoother hero liquid motion.
    Animate on the compositor instead of recalculating the liquid height every frame. */
 @keyframes heroLiquidLevelSmooth {
   0%, 100% { transform: scaleY(.982); }
@@ -2208,7 +2208,7 @@ html.light-theme .mini-label {
 .bottle.shake .bottle-liquid::before { animation-duration: 1.5s !important; }
 .bottle.shake .bottle-liquid::after { animation-duration: 1.2s !important; }
 
-/* EGI.RAI — subtle label corners and fuller, animated perfume fill. */
+/* EGY.RAI — subtle label corners and fuller, animated perfume fill. */
 /* A very small radius softens the labels without changing their shape. */
 .bottle-label { border-radius: 7px !important; }
 .bottle-label::before { border-radius: 5px !important; }
@@ -2265,7 +2265,7 @@ html.light-theme .mini-label {
 
 /* Light theme: give the opaque liquid itself a barely undulating surface.
    The translucent highlights remain secondary; this shapes the actual fill. */
-/* EGI.RAI — smooth back-and-forth liquid surface, shared by both themes. */
+/* EGY.RAI — smooth back-and-forth liquid surface, shared by both themes. */
 @keyframes liquidSurfaceWave {
   0%, 100% { clip-path: polygon(0% 1.35%, 5% 1.63%, 10% 1.88%, 15% 2.08%, 20% 2.21%, 25% 2.25%, 30% 2.21%, 35% 2.08%, 40% 1.88%, 45% 1.63%, 50% 1.35%, 55% 1.07%, 60% 0.82%, 65% 0.62%, 70% 0.49%, 75% 0.45%, 80% 0.49%, 85% 0.62%, 90% 0.82%, 95% 1.07%, 100% 1.35%, 100% 100%, 0 100%); }
   25%, 75% { clip-path: polygon(0% 2.25%, 5% 2.21%, 10% 2.08%, 15% 1.88%, 20% 1.63%, 25% 1.35%, 30% 1.07%, 35% 0.82%, 40% 0.62%, 45% 0.49%, 50% 0.45%, 55% 0.49%, 60% 0.62%, 65% 0.82%, 70% 1.07%, 75% 1.35%, 80% 1.63%, 85% 1.88%, 90% 2.08%, 95% 2.21%, 100% 2.25%, 100% 100%, 0 100%); }
@@ -2286,7 +2286,7 @@ html.light-theme .mini-label {
 }
 
 
-/* EGI.RAI catalog: full scent-name capsule + softly fading lower brand bowl. */
+/* EGY.RAI catalog: full scent-name capsule + softly fading lower brand bowl. */
 .product-card .product-info {
   gap: 5px;
 }
@@ -2359,7 +2359,7 @@ html.light-theme .product-card .product-brand::before {
 }
 
 
-/* EGI.RAI catalog: brand above the scent name, with no brand capsule. */
+/* EGY.RAI catalog: brand above the scent name, with no brand capsule. */
 .product-card .product-info { gap: 5px; }
 .product-card .product-brand {
   order: 0 !important;
@@ -2449,7 +2449,7 @@ html.light-theme .product-card .product-name {
 }
 
 
-/* EGI.RAI — unify catalog CTA typography with the site's primary buttons. */
+/* EGY.RAI — unify catalog CTA typography with the site's primary buttons. */
 .product-card .card-add-btn {
   font-family: inherit;
   font-size: 11px;
@@ -2466,7 +2466,7 @@ html.light-theme .product-card .product-name {
 }
 
 
-/* EGI.RAI — one shared CTA system based on the Telegram contact button.
+/* EGY.RAI — one shared CTA system based on the Telegram contact button.
    Keep compact controls (theme switch, option chips, close/icon buttons) independent. */
 :root {
   --eri-cta-bg: var(--paper);
@@ -2819,7 +2819,7 @@ html.light-theme #orderModal .modal-volume-field {
 }
 
 
-/* EGI.RAI — match the floating up/down scroll control to the cart button. */
+/* EGY.RAI — match the floating up/down scroll control to the cart button. */
 .to-top {
   border: 1.5px solid var(--gold) !important;
   background: linear-gradient(180deg, rgba(30, 24, 20, 0.85) 0%, rgba(15, 12, 10, 0.95) 100%) !important;
@@ -2877,7 +2877,7 @@ html.light-theme .to-top:hover {
 }
 
 
-/* EGI.RAI catalog — subtle translucent glass cards, both themes. */
+/* EGY.RAI catalog — subtle translucent glass cards, both themes. */
 .product-card .card-front {
   background: linear-gradient(
     145deg,
@@ -2910,7 +2910,7 @@ html.light-theme .product-card .card-front {
 }
 
 
-/* EGI.RAI theme switch — transparent sun/moon glyph inside the existing slider. */
+/* EGY.RAI theme switch — transparent sun/moon glyph inside the existing slider. */
 .theme-toggle .theme-slider-knob {
   display: grid;
   place-items: center;
@@ -3020,7 +3020,7 @@ html.light-theme .theme-toggle .theme-knob-sun {
   }
 }
 
-/* EGI.RAI — refined matte bottle finish: restrained metal collars and satin glass depth. */
+/* EGY.RAI — refined matte bottle finish: restrained metal collars and satin glass depth. */
 .bottle-neck {
   position: relative;
   background-image:
@@ -3096,7 +3096,7 @@ html.light-theme .mini-glass-back::before {
 
 /* Keep the bottle matte in both themes; no extra glow or stronger shine is added. */
 
-/* EGI.RAI catalog: keep every miniature bottle on the same vertical axis,
+/* EGY.RAI catalog: keep every miniature bottle on the same vertical axis,
    independent of one- or two-line product names. */
 .product-card .product-visual {
   flex: 0 0 180px !important;
@@ -3125,7 +3125,7 @@ html:not(.light-theme) .product-card .product-name {
 }
 
 
-/* EGI.RAI catalog correction: remove the oversized fixed bottle area.
+/* EGY.RAI catalog correction: remove the oversized fixed bottle area.
    Let the visual region use the card's available space again, as in the
    original compact layout; keep the two-line scent title row consistent. */
 .product-card .product-visual {
@@ -3153,7 +3153,7 @@ html:not(.light-theme) .product-card .product-name {
 }
 
 
-/* EGI.RAI — high-detail miniature bottle materials.
+/* EGY.RAI — high-detail miniature bottle materials.
 +   Fine optical edges, machined cap seams and a restrained liquid meniscus.
 +   Kept subtle so the bottle silhouette and original liquid colours remain intact. */
 +.product-card .mini-perfume {
