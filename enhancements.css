@@ -3304,3 +3304,10 @@ html:not(.light-theme) .product-card .product-name {
 @media (min-width: 601px) {
   #cartModal .order-pickup-locations .order-choice-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Mobile checkout: align the close control with the back arrow. */
+@media (max-width: 600px) {
+  #cartModal.is-checkout > .modal-content > .modal-close {
+    top: 18px;
+  }
+}
