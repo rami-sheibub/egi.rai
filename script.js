@@ -832,14 +832,17 @@ const cartContactInput = document.getElementById("cartContact");
 // Способ получения и зона доставки. Точный адрес на сайте не запрашиваем.
 const orderDeliveryPicker = document.getElementById("orderDeliveryPicker");
 const orderDeliveryZones = document.getElementById("orderDeliveryZones");
+const orderPickupLocations = document.getElementById("orderPickupLocations");
 let selectedDeliveryMethod = "pickup";
 let selectedDeliveryZone = "";
+let selectedPickupLocation = "";
 
 function setDeliveryMethod(method) {
   selectedDeliveryMethod = method === "delivery" ? "delivery" : "pickup";
   if (selectedDeliveryMethod === "pickup") selectedDeliveryZone = "";
   if (orderDeliveryPicker) orderDeliveryPicker.dataset.method = selectedDeliveryMethod;
   if (orderDeliveryZones) orderDeliveryZones.hidden = selectedDeliveryMethod !== "delivery";
+  if (orderPickupLocations) orderPickupLocations.hidden = selectedDeliveryMethod !== "pickup";
 
   if (!orderDeliveryPicker) return;
   orderDeliveryPicker.querySelectorAll("[data-delivery-method]").forEach(button => {
@@ -848,6 +851,7 @@ function setDeliveryMethod(method) {
     button.setAttribute("aria-pressed", String(active));
   });
   syncDeliveryZoneButtons();
+  syncPickupLocationButtons();
 }
 
 function syncDeliveryZoneButtons() {
@@ -855,6 +859,16 @@ function syncDeliveryZoneButtons() {
   orderDeliveryPicker.dataset.zone = selectedDeliveryZone;
   orderDeliveryPicker.querySelectorAll("[data-delivery-zone]").forEach(button => {
     const active = button.dataset.deliveryZone === selectedDeliveryZone;
+    button.classList.toggle("is-selected", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function syncPickupLocationButtons() {
+  if (!orderPickupLocations) return;
+  orderPickupLocations.dataset.location = selectedPickupLocation;
+  orderPickupLocations.querySelectorAll("[data-pickup-location]").forEach(button => {
+    const active = button.dataset.pickupLocation === selectedPickupLocation;
     button.classList.toggle("is-selected", active);
     button.setAttribute("aria-pressed", String(active));
   });
@@ -874,6 +888,15 @@ if (orderDeliveryPicker) {
     }
   });
   setDeliveryMethod("pickup");
+}
+
+if (orderPickupLocations) {
+  orderPickupLocations.addEventListener("click", event => {
+    const locationButton = event.target.closest("[data-pickup-location]");
+    if (!locationButton || selectedDeliveryMethod !== "pickup") return;
+    selectedPickupLocation = locationButton.dataset.pickupLocation;
+    syncPickupLocationButtons();
+  });
 }
 
 if (cartContactInput) {
@@ -1070,6 +1093,10 @@ if (submitCartOrderLink) {
       alert("Выберите зону доставки: по Москве или за МКАД.");
       return;
     }
+    if (selectedDeliveryMethod === "pickup" && !selectedPickupLocation) {
+      alert("Выберите адрес, где вам будет удобно забрать заказ.");
+      return;
+    }
 
     // Сборка заказа
     let itemsText = "";
@@ -1080,8 +1107,11 @@ if (submitCartOrderLink) {
       itemsText += `${i + 1}. ${item.brand} — ${item.name} (${item.volume} мл) — ${price.toLocaleString("ru-RU")} ₽\n`;
     });
 
+    const pickupAddress = selectedPickupLocation === "novochercassky"
+      ? "Новочеркасский бульвар, 20к1"
+      : "Прокатная улица, д. 2";
     const deliverySummary = selectedDeliveryMethod === "pickup"
-      ? "Самовывоз"
+      ? `Самовывоз — ${pickupAddress}`
       : selectedDeliveryZone === "moscow" ? "Доставка по Москве" : "Доставка за МКАД";
     const orderText = itemsText
       + `\nИтого: ${totalPrice.toLocaleString("ru-RU")} ₽`
