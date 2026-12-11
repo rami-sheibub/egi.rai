@@ -3501,3 +3501,33 @@ html.light-theme .notes-filter-actions #notesFilterApply:hover {
   .notes-filter-actions .button { width: 100%; min-width: 0 !important; padding: 0 10px; }
   .notes-filter-reset { min-height: 32px; padding: 0 12px; }
 }
+
+/* Fill the note list width evenly; keep each note label centered. */
+.notes-filter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 8px;
+}
+.notes-filter-option {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  box-sizing: border-box;
+  justify-content: center;
+  padding: 7px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.notes-filter-option > span:first-child {
+  width: 100%;
+  text-align: center;
+}
+@media (max-width: 420px) {
+  .notes-filter-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+}
