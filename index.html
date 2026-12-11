@@ -268,6 +268,10 @@
                 <input id="searchInput" type="search" placeholder="Поиск аромата или бренда..." aria-label="Поиск аромата">
               </label>
             </div>
+            <button class="notes-filter-trigger" id="notesFilterOpen" type="button" aria-haspopup="dialog" aria-controls="notesFilterModal" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg>
+              <span id="notesFilterButtonLabel">По нотам</span>
+            </button>
           </div>
 
           <div class="result-line">
@@ -512,6 +516,25 @@
     <button id="toTop" class="to-top" aria-label="Скролл">
       <span id="scrollIcon">&darr;</span>
     </button>
+  </div>
+
+  <div id="notesFilterModal" class="modal-overlay notes-filter-modal" role="dialog" aria-modal="true" aria-labelledby="notesFilterTitle" style="display:none;">
+    <div class="modal-content notes-filter-content">
+      <button type="button" class="modal-close" id="notesFilterClose" aria-label="Закрыть фильтр по нотам"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <p class="eyebrow" style="margin-bottom:5px;">ТОЧНЫЙ ПОДБОР</p>
+      <h3 id="notesFilterTitle" class="modal-title">Выберите ноты</h3>
+      <p class="notes-filter-description">Отметьте одну или несколько нот. В каталоге останутся ароматы, в которых присутствуют все выбранные ноты.</p>
+      <label class="notes-filter-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="notesFilterSearch" type="search" placeholder="Найти ноту..." autocomplete="off" aria-label="Поиск ноты">
+      </label>
+      <div class="notes-filter-meta"><span id="notesFilterCount">Выбрано: 0</span><button type="button" id="notesFilterReset" class="notes-filter-reset">Сбросить</button></div>
+      <div id="notesFilterList" class="notes-filter-list" aria-label="Список ароматических нот"></div>
+      <div class="notes-filter-actions">
+        <button type="button" class="button button-outline" id="notesFilterCancel">Отмена</button>
+        <button type="button" class="button button-gold" id="notesFilterApply">Показать ароматы</button>
+      </div>
+    </div>
   </div>
 
   <div id="orderModal" class="modal-overlay">
