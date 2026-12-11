@@ -3382,3 +3382,122 @@ html.light-theme .notes-filter-trigger:hover {
 html.light-theme .notes-filter-trigger:focus-visible {
   outline-color: #79521e !important;
 }
+
+/* Note-filter modal: consistent pill controls in both themes. */
+.notes-filter-search {
+  min-height: 46px;
+  padding: 0 15px;
+  border: 1px solid rgba(201,169,110,.58);
+  border-radius: 999px;
+  background: rgba(201,169,110,.055);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.08);
+}
+.notes-filter-search:focus-within {
+  border-color: var(--gold, #c9a96e);
+  box-shadow: 0 0 0 3px rgba(201,169,110,.13), inset 0 1px 3px rgba(0,0,0,.06);
+}
+html.light-theme .notes-filter-search {
+  border-color: rgba(138,90,18,.48);
+  background: #fffaf0;
+  box-shadow: inset 0 1px 2px rgba(90,60,15,.06);
+}
+html.light-theme .notes-filter-search:focus-within {
+  border-color: #98703a;
+  box-shadow: 0 0 0 3px rgba(138,90,18,.11);
+}
+.notes-filter-search input { min-height: 42px; }
+.notes-filter-list { justify-content: center; }
+.notes-filter-option {
+  justify-content: center;
+  text-align: center;
+}
+.notes-filter-option > span:first-child {
+  text-align: center;
+}
+.notes-filter-actions {
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.notes-filter-actions .button {
+  min-height: 42px;
+  padding: 0 19px;
+  border-radius: 999px !important;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: .2px;
+  box-shadow: none;
+}
+.notes-filter-actions #notesFilterCancel {
+  color: var(--gold-light, #d8bd87);
+  background: rgba(201,169,110,.07);
+  border: 1px solid rgba(201,169,110,.48);
+  font-weight: 500;
+}
+.notes-filter-actions #notesFilterCancel:hover {
+  background: rgba(201,169,110,.14);
+  border-color: var(--gold, #c9a96e);
+}
+.notes-filter-actions #notesFilterApply {
+  min-width: 148px;
+  background: var(--gold, #c9a96e);
+  border: 1px solid var(--gold, #c9a96e);
+  color: #17120a;
+  font-weight: 700;
+}
+.notes-filter-actions #notesFilterApply:hover {
+  background: var(--gold-light, #e1c995);
+  border-color: var(--gold-light, #e1c995);
+}
+.notes-filter-meta { align-items: center; }
+.notes-filter-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 13px;
+  border: 1px solid rgba(201,169,110,.48);
+  border-radius: 999px;
+  background: rgba(201,169,110,.07);
+  color: var(--gold-light, #d8bd87);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.notes-filter-reset:hover {
+  background: rgba(201,169,110,.14);
+  border-color: var(--gold, #c9a96e);
+}
+html.light-theme .notes-filter-reset {
+  color: #704813;
+  background: #f8edda;
+  border-color: rgba(138,90,18,.42);
+}
+html.light-theme .notes-filter-reset:hover {
+  background: #f0dfc1;
+  border-color: #98703a;
+}
+html.light-theme .notes-filter-actions #notesFilterCancel {
+  color: #704813;
+  background: #fffaf0;
+  border-color: rgba(138,90,18,.45);
+}
+html.light-theme .notes-filter-actions #notesFilterCancel:hover {
+  background: #f8edda;
+  border-color: #98703a;
+}
+html.light-theme .notes-filter-actions #notesFilterApply {
+  color: #fffaf0;
+  background: #98703a;
+  border-color: #98703a;
+}
+html.light-theme .notes-filter-actions #notesFilterApply:hover {
+  background: #805719;
+  border-color: #805719;
+}
+@media (max-width: 720px) {
+  .notes-filter-actions { grid-template-columns: 1fr 1fr; }
+  .notes-filter-actions .button { width: 100%; min-width: 0 !important; padding: 0 10px; }
+  .notes-filter-reset { min-height: 32px; padding: 0 12px; }
+}
