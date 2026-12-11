@@ -181,6 +181,23 @@ const scrollIcon = document.getElementById("scrollIcon");
 let activeGender = [];
 let activeBrand = "Все";
 let activeFamily = "Все"; // <-- добавили фильтр по семейству
+let activeNotes = new Set();
+let draftNotes = new Set();
+
+function extractPerfumeNotes(value) {
+  return String(value || "")
+    .replace(/(?:Верхние|Средние|Базовые)(?:\\s+ноты)?\\s*:/gi, "")
+    .replace(/Ноты\\s+сердца\\s*:/gi, "")
+    .replace(/\\([^)]*точный состав[^)]*\\)/gi, "")
+    .split(/[,،;.] +|[,،;.]/)
+    .map(note => note.trim().replace(/[.!?]+$/, ""))
+    .filter(note => note && !/^(точный состав уточняется|информация о нотах временно отсутствует)$/i.test(note));
+}
+
+function normalizePerfumeNote(value) {
+  return String(value || "").trim().toLocaleLowerCase("ru");
+}
+
 let currentLimit = 12;
 let isExpanded = false;
 
@@ -263,9 +280,11 @@ function renderProducts() {
   const products = allProducts.filter(item => {
     const matchGender = activeGender.length === 0 || activeGender.includes(item.category);
     const matchBrand = activeBrand === "Все" || item.brand === activeBrand;
-    const matchFamily = activeFamily === "Все" || item.family === activeFamily; // <-- фильтр по семейству
+    const matchFamily = activeFamily === "Все" || item.family === activeFamily;
+    const itemNotes = new Set(extractPerfumeNotes(item.notes).map(normalizePerfumeNote));
+    const matchNotes = [...activeNotes].every(note => itemNotes.has(normalizePerfumeNote(note)));
     const matchQuery = (`${item.brand} ${item.name}`).toLowerCase().includes(query);
-    return matchGender && matchBrand && matchFamily && matchQuery;
+    return matchGender && matchBrand && matchFamily && matchNotes && matchQuery;
   });
 
   resultCount.textContent = `${products.length} ${products.length === 1 ? "аромат" : "ароматов"}`;
@@ -483,6 +502,90 @@ setupCustomSelect(familyFilter, (value) => {
   currentLimit = 12;
   renderProducts();
 });
+
+// Фильтр по отдельным ароматическим нотам.
+const notesFilterOpen = document.getElementById("notesFilterOpen");
+const notesFilterModal = document.getElementById("notesFilterModal");
+const notesFilterClose = document.getElementById("notesFilterClose");
+const notesFilterCancel = document.getElementById("notesFilterCancel");
+const notesFilterList = document.getElementById("notesFilterList");
+const notesFilterSearch = document.getElementById("notesFilterSearch");
+const notesFilterCount = document.getElementById("notesFilterCount");
+const notesFilterButtonLabel = document.getElementById("notesFilterButtonLabel");
+
+const availablePerfumeNotes = [...new Map(
+  allProducts.flatMap(product => extractPerfumeNotes(product.notes))
+    .map(note => [normalizePerfumeNote(note), note])
+).values()].sort((a, b) => a.localeCompare(b, "ru"));
+
+function updateNotesFilterLabel() {
+  if (notesFilterButtonLabel) {
+    notesFilterButtonLabel.textContent = activeNotes.size
+      ? "По нотам · " + activeNotes.size
+      : "По нотам";
+  }
+  if (notesFilterOpen) notesFilterOpen.setAttribute("aria-expanded", String(notesFilterModal?.classList.contains("active") || false));
+}
+
+function renderNotesFilterList() {
+  if (!notesFilterList) return;
+  const query = (notesFilterSearch?.value || "").trim().toLocaleLowerCase("ru");
+  const filtered = availablePerfumeNotes.filter(note => note.toLocaleLowerCase("ru").includes(query));
+  notesFilterList.innerHTML = filtered.map(note => {
+    const selected = draftNotes.has(note);
+    return '<button type="button" class="notes-filter-option' + (selected ? ' is-selected' : '') +
+      '" data-note="' + escapeHtml(note) + '" aria-pressed="' + selected + '">' +
+      '<span>' + escapeHtml(note) + '</span><span class="notes-filter-check" aria-hidden="true"></span></button>';
+  }).join("");
+  if (!filtered.length) {
+    notesFilterList.innerHTML = '<p class="notes-filter-empty">Подходящих нот не найдено.</p>';
+  }
+  if (notesFilterCount) notesFilterCount.textContent = "Выбрано: " + draftNotes.size;
+}
+
+function openNotesFilter() {
+  draftNotes = new Set(activeNotes);
+  if (notesFilterSearch) notesFilterSearch.value = "";
+  renderNotesFilterList();
+  openModalEl(notesFilterModal);
+  notesFilterOpen?.setAttribute("aria-expanded", "true");
+  notesFilterClose?.focus();
+}
+
+function closeNotesFilter() {
+  closeModalEl(notesFilterModal);
+  notesFilterOpen?.setAttribute("aria-expanded", "false");
+}
+
+notesFilterOpen?.addEventListener("click", openNotesFilter);
+notesFilterClose?.addEventListener("click", closeNotesFilter);
+notesFilterCancel?.addEventListener("click", closeNotesFilter);
+notesFilterSearch?.addEventListener("input", renderNotesFilterList);
+notesFilterList?.addEventListener("click", event => {
+  const option = event.target.closest(".notes-filter-option");
+  if (!option) return;
+  const note = option.getAttribute("data-note");
+  if (draftNotes.has(note)) draftNotes.delete(note);
+  else draftNotes.add(note);
+  renderNotesFilterList();
+});
+document.getElementById("notesFilterReset")?.addEventListener("click", () => {
+  draftNotes.clear();
+  renderNotesFilterList();
+});
+document.getElementById("notesFilterApply")?.addEventListener("click", () => {
+  activeNotes = new Set(draftNotes);
+  currentLimit = 12;
+  isExpanded = false;
+  renderProducts();
+  updateNotesFilterLabel();
+  closeNotesFilter();
+});
+notesFilterModal?.addEventListener("click", event => {
+  if (event.target === notesFilterModal) closeNotesFilter();
+});
+updateNotesFilterLabel();
+
 
 
 
