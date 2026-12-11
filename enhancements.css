@@ -3361,3 +3361,24 @@ html.light-theme .notes-filter-option.is-selected { color: #704b16; background: 
   .notes-filter-option { min-height: 34px; padding: 6px 10px; font-size: 11px; }
   .notes-filter-actions { display: grid; grid-template-columns: 1fr 1.3fr; }
 }
+
+/* Improve note-filter button contrast in the light theme. */
+html.light-theme .notes-filter-trigger {
+  color: #56370f !important;
+  background: linear-gradient(180deg, #f8edda 0%, #ecd6b1 100%) !important;
+  border: 1px solid #98703a !important;
+  box-shadow: 0 2px 7px rgba(90, 60, 15, .14), inset 0 1px 0 rgba(255,255,255,.85) !important;
+  font-weight: 600;
+}
+html.light-theme .notes-filter-trigger svg {
+  color: #704813;
+}
+html.light-theme .notes-filter-trigger:hover {
+  color: #43290b !important;
+  background: linear-gradient(180deg, #f9f0e1 0%, #e5c99b 100%) !important;
+  border-color: #79521e !important;
+  box-shadow: 0 3px 9px rgba(90, 60, 15, .2), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+html.light-theme .notes-filter-trigger:focus-visible {
+  outline-color: #79521e !important;
+}
