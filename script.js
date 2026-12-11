@@ -186,10 +186,10 @@ let draftNotes = new Set();
 
 function extractPerfumeNotes(value) {
   return String(value || "")
-    .replace(/(?:Верхние|Средние|Базовые)(?:\\s+ноты)?\\s*:/gi, "")
-    .replace(/Ноты\\s+сердца\\s*:/gi, "")
-    .replace(/\\([^)]*точный состав[^)]*\\)/gi, "")
-    .split(/[,،;.] +|[,،;.]/)
+    .replace(/(?:Верхние|Средние|Базовые)(?:\s+ноты)?\s*:/gi, "")
+    .replace(/Ноты\s+сердца\s*:/gi, "")
+    .replace(/\([^)]*точный состав[^)]*\)/gi, "")
+    .split(/[,،;.]+/)
     .map(note => note.trim().replace(/[.!?]+$/, ""))
     .filter(note => note && !/^(точный состав уточняется|информация о нотах временно отсутствует)$/i.test(note));
 }
