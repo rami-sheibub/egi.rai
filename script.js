@@ -128,7 +128,7 @@ const catalog = {
     {"brand": "Entrigue Parfums", "name": "Entrigue Devil's", "family": "amber", "notes": "Верхние: яблоко, корица. Средние: карамель, кофе, специи. Базовые: ваниль, бобы тонка, амбра."},
     {"brand": "Chabrawichi", "name": "Nefertity", "family": "floral", "notes": "Верхние: гальбанум, альдегиды, лайм, лемонграсс, бергамот. Средние: лотос, мёд, специи, лилия, роза, иланг-иланг, слива. Базовые: амбра, мускус, олибанум, мирра, дубовый мох, смолы, кожа, лабданум, сандал, бензоин, пачули, ваниль."},
     {"brand": "Anna Sui", "name": "Lucky Wish / Soblazn", "family": "floral", "notes": "Верхние: ледяной лимон, танжерин, помело. Средние: бамбук, фрезия, орхидея, цветок апельсина. Базовые: мускус, сандал, амбра."},
-    {"brand": "Mesk", "name": "Mesk Classic", "family": "floral", "notes": "Восторженный, мускусный. (Точный состав уточняется)"},
+    {"brand": "Mesk Classic", "name": "Мускус", "family": "floral", "notes": "Мускус."},
     {"brand": "Quartana", "name": "ANDROMEDA", "family": "floral", "notes": "Верхние: бергамот, груша. Средние: жасмин, роза, пион. Базовые: мускус, сандал, амбра."},
     {"brand": "Marc Antoine Barrois", "name": "Ganymede", "family": "fresh", "notes": "Верхние: цитрусы. Средние: цветы. Базовые: мускус, амбра."},
     {"brand": "Nasomatto", "name": "Black Afgano", "family": "woody", "notes": "Верхние: уд, специи. Средние: кожа, смолы. Базовые: мускус, амбра."},
