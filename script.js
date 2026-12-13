@@ -99,7 +99,7 @@ const catalog = {
     {"brand": "L.V.", "name": "Pacific chill", "family": "fresh", "notes": "Верхние: мандарин, мята. Средние: жасмин, кедр. Базовые: мускус."},
     {"brand": "L.V.", "name": "Symphony", "family": "fresh", "notes": "Верхние: грейпфрут, бергамот. Средние: жасмин, амбра. Базовые: мускус."},
     {"brand": "L.V.", "name": "Imagination", "family": "fresh", "notes": "Верхние: мандарин, имбирь. Средние: жасмин, амбра. Базовые: мускус."},
-    {"brand": "Madawi", "name": "40 Years Gold Edition", "family": "amber", "notes": "Восторженный, амбровый. (Точный состав уточняется)"},
+    {"brand": "Madawi", "name": "40 Years Gold Edition", "family": "amber", "notes": "Верхние: кардамон, красные фрукты, чёрный перец. Средние: ананас, бобы тонка, жасмин. Базовые: ваниль, пачули, амбра."},
     {"brand": "Mancera", "name": "Cedrat Boise", "family": "woody", "notes": "Верхние: лимон, кедр. Средние: кожа, мускус. Базовые: сандал, амбра."},
     {"brand": "Mancera", "name": "Roses Vanille", "family": "floral", "notes": "Верхние: роза. Средние: ваниль. Базовые: мускус, сандал."},
     {"brand": "Molecules", "name": "Molecule 01", "family": "woody", "notes": "ISO E Super. Древесный, мускусный."},
@@ -127,7 +127,7 @@ const catalog = {
     {"brand": "Attar Collection", "name": "Musk Kashimir", "family": "floral", "notes": "Верхние: мускус. Средние: кашемировое дерево. Базовые: сандал, амбра."},
     {"brand": "Entrigue Parfums", "name": "Entrigue Devil's", "family": "amber", "notes": "Восторженный, амбровый. (Точный состав уточняется)"},
     {"brand": "Chabrawichi", "name": "Nefertity", "family": "floral", "notes": "Восторженный, цветочный. (Точный состав уточняется)"},
-    {"brand": "Anna Sui", "name": "Lucky Wish / Soblazn", "family": "floral", "notes": "Восторженный, цветочный. (Точный состав уточняется)"},
+    {"brand": "Anna Sui", "name": "Lucky Wish / Soblazn", "family": "floral", "notes": "Верхние: ледяной лимон, танжерин, помело. Средние: бамбук, фрезия, орхидея, цветок апельсина. Базовые: мускус, сандал, амбра."},
     {"brand": "Mesk", "name": "Mesk Classic", "family": "floral", "notes": "Восторженный, мускусный. (Точный состав уточняется)"},
     {"brand": "Quartana", "name": "ANDROMEDA", "family": "floral", "notes": "Восторженный, цветочный. (Точный состав уточняется)"},
     {"brand": "Marc Antoine Barrois", "name": "Ganymede", "family": "fresh", "notes": "Верхние: цитрусы. Средние: цветы. Базовые: мускус, амбра."},
@@ -136,9 +136,9 @@ const catalog = {
     {"brand": "Pheromone", "name": "Hormone", "family": "amber", "notes": "Восторженный, мускусный. (Точный состав уточняется)"},
     {"brand": "ZAM ZAM", "name": "ZAM ZAM Signature", "family": "amber", "notes": "Восторженный, амбровый. (Точный состав уточняется)"},
     {"brand": "Franck Boclet", "name": "Cocaine", "family": "leather", "notes": "Верхние: перец. Средние: роза, уд. Базовые: мускус, амбра."},
-    {"brand": "GABA", "name": "Hormone", "family": "amber", "notes": "Восторженный, мускусный. (Точный состав уточняется)"},
+    {"brand": "GABA", "name": "Hormone", "family": "amber", "notes": "Верхние: итальянский мандарин, апельсин, лаванда. Средние: османтус, жасмин самбак. Базовые: акигалавуд, мускус, амброксан."},
     {"brand": "Thomas Kosmala", "name": "No 4 Après l'Amour", "family": "fresh", "notes": "Верхние: цитрусы. Средние: цветы. Базовые: мускус, амбра."},
-    {"brand": "Genyum", "name": "Painter", "family": "amber", "notes": "Восторженный, амбровый. (Точный состав уточняется)"}
+    {"brand": "Genyum", "name": "Painter", "family": "amber", "notes": "Ключевые ноты: чёрный перец, ламинария (морские водоросли), ветивер, белая амбра, мускус."}
   ]
 };
 
@@ -186,7 +186,7 @@ let draftNotes = new Set();
 
 function extractPerfumeNotes(value) {
   return String(value || "")
-    .replace(/(?:Верхние|Средние|Базовые)(?:\s+ноты)?\s*:/gi, "")
+    .replace(/(?:Верхние|Средние|Базовые|Ключевые|Основные)(?:\s+ароматические)?(?:\s+ноты)?\s*:/gi, "")
     .replace(/Ноты\s+сердца\s*:/gi, "")
     .replace(/\([^)]*точный состав[^)]*\)/gi, "")
     .split(/[,،;.]+/)
@@ -697,11 +697,15 @@ function buildProductDetails(product) {
   const upper = notes.match(/Верхние(?:\s+ноты)?\s*:\s*([\s\S]*?)(?=\s*(?:Средние(?:\s+ноты)?|Ноты\s+сердца|Базовые(?:\s+ноты)?)\s*:|$)/i);
   const heart = notes.match(/(?:Средние(?:\s+ноты)?|Ноты\s+сердца)\s*:\s*([\s\S]*?)(?=\s*Базовые(?:\s+ноты)?\s*:|$)/i);
   const base = notes.match(/Базовые(?:\s+ноты)?\s*:\s*([\s\S]*?)$/i);
+  const keyNotes = notes.match(/(?:Ключевые|Основные)(?:\s+ароматические)?\s+ноты\s*:\s*([\s\S]*?)$/i);
   const sections = [
     ["Верхние ноты", upper && upper[1]],
     ["Ноты сердца", heart && heart[1]],
     ["Базовые ноты", base && base[1]]
   ].filter(([, value]) => value && value.trim());
+  if (!sections.length && keyNotes && keyNotes[1].trim()) {
+    sections.push(["Основные ноты", keyNotes[1]]);
+  }
 
   let notesMarkup = "";
   if (sections.length) {
