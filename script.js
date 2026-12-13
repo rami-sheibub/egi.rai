@@ -73,7 +73,7 @@ const catalog = {
     {"brand": "Versace", "name": "Bright Crystal", "family": "floral", "notes": "Верхние: гранат, юзу. Средние: пион, магнолия. Базовые: мускус, амбра, кедр."},
     {"brand": "Yara (Lattafa)", "name": "Yara", "family": "gourmand", "notes": "Верхние: апельсин, мандарин. Средние: жасмин, гардения. Базовые: ваниль, мускус, сандал."},
     {"brand": "YSL", "name": "Black Opium", "family": "gourmand", "notes": "Верхние: кофе, груша. Средние: жасмин, корица. Базовые: ваниль, пачули, кедр."},
-    {"brand": "Pheromone", "name": "Cleopatra", "family": "floral", "notes": "Авторская композиция. Состав не раскрывается."},
+    {"brand": "Pheromone", "name": "Cleopatra", "family": "fruity", "notes": "Верхние: персик, мандарин, арбуз. Средние: малина, жасмин, роза. Базовые: ваниль, сандал, мускус."},
     {"brand": "Killian", "name": "Princess", "family": "gourmand", "notes": "Верхние: зелёный чай. Средние: жасмин, имбирь. Базовые: ваниль, мускус."},
     {"brand": "Killian", "name": "Good Girl Gonna Be Bad", "family": "gourmand", "notes": "Верхние: кофе, миндаль. Средние: жасмин, роза. Базовые: ваниль, бобы тонка."},
     {"brand": "Trussardi", "name": "Donna", "family": "floral", "notes": "Верхние: мандарин, нероли. Средние: жасмин, роза. Базовые: мускус, кедр."},
