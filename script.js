@@ -1,3 +1,4 @@
+// Deployment refresh marker: no runtime behavior changed.
 const catalog = {
   "Мужские": [
     {"brand": "Giorgio Armani", "name": "Acqua di Giò", "family": "fresh", "notes": "Верхние: лимон, бергамот, нероли, мандарин. Средние: жасмин, розмарин, фиалка, кедр. Базовые: пачули, мускус, амбра, дубовый мох."},
